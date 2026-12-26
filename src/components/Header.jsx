@@ -1,6 +1,6 @@
 import { SHOP } from "../data/shop.js";
 import { useScrolled } from "../hooks.js";
-import { BagIcon, ChatIcon, MenuIcon, SearchIcon } from "./Icons.jsx";
+import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import NavLinks from "./NavLinks.jsx";
 
 export default function Header({ bagCount, onOpen }) {
@@ -17,7 +17,7 @@ export default function Header({ bagCount, onOpen }) {
           <img className="word" src={SHOP.logoText} alt={SHOP.name} />
         </a>
         <div>
-          <a href="#/contact" aria-label="Contact"><ChatIcon /></a>
+          <a href="#/contact" aria-label="Contact"><WhatsAppIcon /></a>
           <button type="button" aria-label={`Enquiry bag, ${bagCount} items`} onClick={() => onOpen("bag")}>
             <BagIcon /><b id="count">{bagCount || ""}</b>
           </button>

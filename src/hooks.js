@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { findProduct } from "./utils.js";
 
 /* "#/p/pink-ring" -> { page: "p", arg: "pink-ring" } */
@@ -28,6 +28,30 @@ export function useScrolled(limit = 40) {
     return () => window.removeEventListener("scroll", update);
   }, [limit]);
   return scrolled;
+}
+
+/* fades sections and cards in the first time they are scrolled into view */
+const REVEAL = "main .head, main .grid > *, .mosaic > *, .slider, .edit > div:first-child, .edit-items > *, .side, .mid > *, .duo .dark-bg > *, .contact > *, .product > *, .promise > div > *";
+
+export function useReveal(routeKey) {
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach(({ target }) => {
+        target.dataset.reveal = "in";
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(REVEAL).forEach(el => {
+      if (el.dataset.reveal === "in") return;
+      const position = [...el.parentElement.children].indexOf(el);
+      el.style.setProperty("--delay", `${(position % 4) * 90}ms`);
+      el.dataset.reveal = "";
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [routeKey]);
 }
 
 function savedBag() {

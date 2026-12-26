@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SHOP, PRODUCTS } from "../data/shop.js";
 import { external, findProduct, itemLabel, waLink } from "../utils.js";
+import { WhatsAppIcon } from "../components/Icons.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import SectionHead from "../components/SectionHead.jsx";
@@ -36,7 +37,7 @@ export default function Product({ id, onAdd }) {
             </label>
           )}
           <button type="button" className="btn dark" onClick={() => onAdd(id, size)}>Add to enquiry bag</button>
-          <a className="btn wabtn" href={waLink(`Hi! Please share the price of: ${itemLabel({ id, size })}`)} {...external}>DM us on WhatsApp</a>
+          <a className="btn wabtn" href={waLink(`Hi! Please share the price of: ${itemLabel({ id, size })}`)} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
           <details open><summary>Description</summary><p>{product.description || DESCRIPTION}</p></details>
           <details>
             <summary>How to order</summary>

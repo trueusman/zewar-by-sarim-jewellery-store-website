@@ -1,7 +1,7 @@
 import { SHOP } from "../data/shop.js";
 import { external, findProduct, itemLabel, waLink } from "../utils.js";
 import Drawer from "./Drawer.jsx";
-import { CloseIcon } from "./Icons.jsx";
+import { CloseIcon, WhatsAppIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";
 
 export default function EnquiryBag({ open, onClose, items, onRemove }) {
@@ -21,7 +21,7 @@ export default function EnquiryBag({ open, onClose, items, onRemove }) {
               </li>
             ))}
           </ul>
-          <a className="btn wabtn" href={waLink(message)} {...external}>Ask for prices on WhatsApp</a>
+          <a className="btn wabtn" href={waLink(message)} {...external}><WhatsAppIcon />Ask for prices</a>
         </>
       )}
     </Drawer>

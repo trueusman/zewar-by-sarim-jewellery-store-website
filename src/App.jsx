@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useBag, useRoute } from "./hooks.js";
+import { useBag, useReveal, useRoute } from "./hooks.js";
 import { collectionName, external, inCollection, waLink } from "./utils.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import MenuDrawer from "./components/MenuDrawer.jsx";
 import EnquiryBag from "./components/EnquiryBag.jsx";
-import { ChatIcon } from "./components/Icons.jsx";
+import { WhatsAppIcon } from "./components/Icons.jsx";
 import Home from "./pages/Home.jsx";
 import Listing from "./pages/Listing.jsx";
 import Product from "./pages/Product.jsx";
@@ -25,6 +25,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "instant" });
     setDrawer(null);
   }, [page, arg]);
+
+  useReveal(`${page}/${arg}`);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -50,7 +52,7 @@ export default function App() {
       <Footer />
       <MenuDrawer open={drawer === "menu"} onClose={() => setDrawer(null)} />
       <EnquiryBag open={drawer === "bag"} onClose={() => setDrawer(null)} items={bag.items} onRemove={bag.remove} />
-      <a className="wa" href={waLink("Hi! I am interested in your jewellery.")} {...external} aria-label="Chat on WhatsApp"><ChatIcon /></a>
+      <a className="wa" href={waLink("Hi! I am interested in your jewellery.")} {...external} aria-label="Chat on WhatsApp"><WhatsAppIcon /></a>
       <div id="toast" role="status" className={toast.show ? "on" : ""}>{toast.text}</div>
     </>
   );

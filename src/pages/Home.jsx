@@ -1,5 +1,6 @@
 import { SHOP, COLLECTIONS } from "../data/shop.js";
 import { external, inCollection, waLink } from "../utils.js";
+import { WhatsAppIcon } from "../components/Icons.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import ProductSlider from "../components/ProductSlider.jsx";
@@ -76,7 +77,7 @@ const MessageUs = () => (
       <p className="script">with elegance</p>
       <h2>Found something<br />you love?</h2>
       <p>Send us the piece on WhatsApp and we will share the price, sizes and delivery details.</p>
-      <a className="btn light" href={waLink("Hi! I would like to know more about your jewellery.")} {...external}>Message us</a>
+      <a className="btn light" href={waLink("Hi! I would like to know more about your jewellery.")} {...external}><WhatsAppIcon />Message us</a>
     </div>
     <div className="side"><img src={SHOP.rightImage} alt="" loading="lazy" /></div>
   </section>
@@ -88,7 +89,7 @@ const CustomDesign = () => (
     <div className="dark-bg">
       <h2>Have a design in mind?</h2>
       <p>Share a photo or an idea with us. We will tell you what is possible before anything is made.</p>
-      <a className="btn line" href={waLink("Hi! I have a custom design in mind.")} {...external}>Ask about a custom piece</a>
+      <a className="btn line" href={waLink("Hi! I have a custom design in mind.")} {...external}><WhatsAppIcon />Ask about a custom piece</a>
     </div>
   </section>
 );
