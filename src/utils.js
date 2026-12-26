@@ -24,3 +24,8 @@ export const collectionName = id =>
   id === "colour" ? "The Colour edit" : NAV.find(c => c.id === id)?.name ?? "Collection";
 
 export const itemLabel = ({ id, size }) => findProduct(id).name + (size ? ` (size ${size})` : "");
+
+/* WhatsApp links can only carry text, so each piece gets a link that shows its photo */
+export const priceRequest = items =>
+  "Hi! Please share the price of:\n\n" +
+  items.map((item, i) => `${items.length > 1 ? `${i + 1}. ` : ""}${itemLabel(item)}\n${SHOP.siteUrl}/p/${item.id}`).join("\n\n");

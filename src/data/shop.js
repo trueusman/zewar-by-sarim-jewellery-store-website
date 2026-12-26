@@ -10,6 +10,7 @@ const dummy = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=for
 
 export const SHOP = {
   name: "Zewar by Sarim",
+  siteUrl: "https://zewar-by-sarim.vercel.app",  // photo links in WhatsApp messages; change with the domain
   logoMark: "images/logo-mark.png",  // silver logo, made for dark backgrounds
   logoText: "images/logo-text.png",
   logoFull: "images/logo-full.png",

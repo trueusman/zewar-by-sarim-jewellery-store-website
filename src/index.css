@@ -21,7 +21,7 @@ main:focus{outline:0}
 .bar button,.bar>div a{width:44px;height:44px;display:grid;place-items:center;position:relative;padding:0}
 .bar svg{width:22px}
 .brand{display:flex;align-items:center;gap:14px}
-.brand .mark{height:56px}.brand .word{height:46px}.brand .full{width:260px}
+.brand .mark{height:56px}.brand .word{height:46px}.brand .full{width:140px}
 #count{position:absolute;top:3px;right:2px;font-size:12px;font-weight:500}
 #header nav{display:flex;justify-content:center;gap:clamp(18px,2vw,32px);padding:0 var(--pad) 12px;font:400 20px/1.4 var(--label);letter-spacing:.03em;white-space:nowrap}
 #header nav a{border-bottom:1px solid transparent}#header nav a:hover{border-color:currentColor}
