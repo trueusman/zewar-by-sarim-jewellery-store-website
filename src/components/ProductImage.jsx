@@ -1,8 +1,14 @@
+import { useState } from "react";
+
 export default function ProductImage({ product }) {
+  const [loading, setLoading] = useState(true);
   if (!product.image) return <span>Photo coming soon</span>;
+
+  const done = () => setLoading(false);
+  const className = [product.mono && "mono", loading && "loading"].filter(Boolean).join(" ");
   return (
-    <img src={product.image} alt={product.name} loading="lazy"
-      className={product.mono ? "mono" : undefined}
+    <img src={product.image} alt={product.name} loading="lazy" onLoad={done} onError={done}
+      className={className || undefined}
       style={product.focus ? { objectPosition: product.focus } : undefined} />
   );
 }
