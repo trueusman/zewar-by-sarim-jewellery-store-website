@@ -4,7 +4,7 @@ import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import NavLinks from "./NavLinks.jsx";
 import NetworkNotice from "./NetworkNotice.jsx";
 
-export default function Header({ bagCount, onOpen }) {
+export default function Header({ bagCount, current, onOpen }) {
   const scrolled = useScrolled();
   return (
     <header id="header" className={scrolled ? "solid" : ""}>
@@ -24,7 +24,7 @@ export default function Header({ bagCount, onOpen }) {
           </button>
         </div>
       </div>
-      <nav aria-label="Main"><NavLinks /></nav>
+      <nav aria-label="Main"><NavLinks current={current} /></nav>
       <NetworkNotice />
     </header>
   );

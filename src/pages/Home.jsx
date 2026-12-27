@@ -2,6 +2,7 @@ import { SHOP, COLLECTIONS } from "../data/shop.js";
 import { useDrift } from "../drift.js";
 import { external, inCollection, waLink } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
+import Hero from "../components/Hero.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import ProductSlider from "../components/ProductSlider.jsx";
@@ -21,18 +22,6 @@ function collectionTiles() {
     .filter(tile => tile.product);
 }
 const TILES = collectionTiles();
-
-const Hero = () => (
-  <section className="hero">
-    <div className="hero-art photo"><img src={SHOP.heroImage} alt="" /></div>
-    <div className="hero-copy">
-      <h1>Silver, worn<br />every day</h1>
-      <p className="sub">Made to order,<br />just for you</p>
-      <small>Rings · Earrings · Necklaces · Bracelets</small>
-      <a className="btn light" href="#/c/all">Shop silver</a>
-    </div>
-  </section>
-);
 
 /* the row is repeated so it is always wider than the screen; the copies are hidden from screen readers */
 const Collections = () => {
@@ -59,8 +48,8 @@ const Gallery = () => (
   <section className="wrap">
     <SectionHead title="Picked for you" />
     <div className="mosaic">
-      {SHOP.gallery.map(({ image, label, link }) => (
-        <a key={label} href={`#/c/${link}`}><img src={image} alt="" loading="lazy" /><span>{label}</span></a>
+      {SHOP.gallery.map(({ image, focus, label, link }) => (
+        <a key={label} href={`#/c/${link}`}><img src={image} alt="" loading="lazy" style={focus ? { objectPosition: focus } : undefined} /><span>{label}</span></a>
       ))}
     </div>
   </section>

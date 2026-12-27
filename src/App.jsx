@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useBag, useReveal, useRoute } from "./hooks.js";
 import { collectionName, external, inCollection, waLink } from "./utils.js";
+import { arrive } from "./history.js";
+import BackLink from "./components/BackLink.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import MenuDrawer from "./components/MenuDrawer.jsx";
@@ -22,7 +24,7 @@ export default function App() {
 
   useLayoutEffect(() => {
     document.body.classList.toggle("home", page === "");
-    window.scrollTo({ top: 0, behavior: "instant" });
+    arrive();
     setDrawer(null);
   }, [page, arg]);
 
@@ -47,8 +49,11 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current.focus(); }}>Skip to content</a>
-      <Header bagCount={bag.items.length} onOpen={setDrawer} />
-      <main id="main" tabIndex={-1} ref={main}>{render()}</main>
+      <Header bagCount={bag.items.length} current={page === "c" ? arg : ""} onOpen={setDrawer} />
+      <main id="main" tabIndex={-1} ref={main}>
+        {page !== "" && <BackLink page={page} arg={arg} />}
+        {render()}
+      </main>
       <Footer />
       <MenuDrawer open={drawer === "menu"} onClose={() => setDrawer(null)} />
       <EnquiryBag open={drawer === "bag"} onClose={() => setDrawer(null)} items={bag.items} onRemove={bag.remove} />

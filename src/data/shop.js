@@ -4,8 +4,8 @@
    e.g. image: "images/ring-1.jpg".
 ------------------------------------------------------------------- */
 
-/* DUMMY PHOTOS from Unsplash, loaded over the internet. Replace every
-   dummy("...") with the client's own photo before the site goes live. */
+/* DUMMY PHOTOS from Unsplash and Pexels, loaded over the internet. Replace every
+   dummy("...") and pexels.com link with the client's own photo before the site goes live. */
 const dummy = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 export const SHOP = {
@@ -18,12 +18,18 @@ export const SHOP = {
   whatsappDisplay: "0300 1527338",
   instagram: "",                   // full link; hidden while empty
   priceText: "DM for price",
-  heroImage: dummy("1620656798579-1984d9e87df7", 2000),                   // wide photo, about 2000 x 1200
+/* the big slides at the top. Wide photos, about 2000 x 1200.
+     dark: true is for a photo of a piece on a black background: it moves right and fades into the navy */
+  heroSlides: [
+    { name: "Everyday", image: dummy("1620656798579-1984d9e87df7", 2000), title: ["Silver, worn", "every day"], sub: ["Made to order,", "just for you"], button: "Shop silver", link: "all" },
+    { name: "Rings", image: dummy("1605100804763-247f67b3557e", 1800), dark: true, title: ["A ring for", "the big yes"], sub: ["Halos, solitaires", "and coloured stones"], button: "Shop rings", link: "rings" },
+    { name: "Bracelets", image: dummy("1573408301185-9146fe634ad0", 1800), dark: true, title: ["Light, held", "at the wrist"], sub: ["Links, chains", "and bangles"], button: "Shop bracelets", link: "bracelets" }
+  ],
   leftImage: dummy("1611652022419-a9419f74343d", 1000),                   // two tall photos beside "Made for you"
   rightImage: dummy("1600721391776-b5cd0e0048f9", 1000),
   collarImage: dummy("1506630448388-4e683c67ddb0", 1200),
   gallery: [                       // "Picked for you": first one is the big photo
-    { image: dummy("1531995811006-35cb42e1a022", 1200), label: "Necklaces", link: "necklaces" },
+    { image: "https://images.pexels.com/photos/19647000/pexels-photo-19647000.jpeg?auto=compress&cs=tinysrgb&w=1200", focus: "50% 45%", label: "Necklaces", link: "necklaces" },
     { image: dummy("1596944924616-7b38e7cfac36"), label: "Bracelets", link: "bracelets" },
     { image: dummy("1535632066927-ab7c9ab60908"), label: "Earrings", link: "earrings" },
     { image: dummy("1605100804763-247f67b3557e"), label: "Rings", link: "rings" },

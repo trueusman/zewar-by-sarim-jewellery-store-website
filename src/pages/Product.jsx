@@ -3,8 +3,8 @@ import { SHOP, PRODUCTS } from "../data/shop.js";
 import { external, findProduct, priceRequest, waLink } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import ProductCard from "../components/ProductCard.jsx";
-import ProductImage from "../components/ProductImage.jsx";
 import SectionHead from "../components/SectionHead.jsx";
+import ZoomPhoto from "../components/ZoomPhoto.jsx";
 import Listing from "./Listing.jsx";
 
 const RING_SIZES = Array.from({ length: 24 }, (_, i) => String(i + 7));
@@ -24,7 +24,7 @@ export default function Product({ id, onAdd }) {
   return (
     <>
       <section className="wrap page product">
-        <div className="pic big"><ProductImage product={product} /></div>
+        <ZoomPhoto product={product} />
         <div className="info">
           <h1>{product.name}</h1>
           <p className="price">{SHOP.priceText}</p>
