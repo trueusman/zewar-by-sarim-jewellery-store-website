@@ -18,8 +18,13 @@ export const SHOP = {
   whatsapp: "923001527338",        // international format, no + or 0
   whatsappDisplay: "0300 1527338",
   email: "zewarbysarim@gmail.com",  // hidden while empty
-  address: "Saddar, Karachi",      // add the shop number and market when the client sends them; hidden while empty
-  mapLink: "",                     // the shop's own Google Maps link; hidden while empty
+  /* same details as the Google Business profile; each one is hidden while empty */
+  address: "Workshop, Anum Center, Saddar, Karachi",
+  hours: ["Monday to Thursday, 11 am to 9 pm", "Friday, 3 pm to 9 pm", "Saturday, 11 am to 9 pm", "Sunday closed"],
+  mapLink: "https://maps.google.com/?cid=6487004354388328950",
+  googleReview: "https://search.google.com/local/writereview?placeid=ChIJ6S5PfEU_sz4R9oG6Nxd4Blo",
+  googleReviews: "https://search.google.com/local/reviews?placeid=ChIJ6S5PfEU_sz4R9oG6Nxd4Blo",
+  googleWidget: "c3aa15ef-5347-4b90-809c-dca34b604361",                // Elfsight widget id: the part after "elfsight-app-" in its code. While empty, only the two Google links show
   instagram: "",                   // full link; hidden while empty
   priceText: "DM for price",
   noSizeText: "Not sure, help me choose",

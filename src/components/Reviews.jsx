@@ -3,6 +3,7 @@ import { SHOP } from "../data/shop.js";
 import { useDrift } from "../drift.js";
 import { external, findProduct, waLink } from "../utils.js";
 import { WhatsAppIcon } from "./Icons.jsx";
+import GoogleReviews from "./GoogleReviews.jsx";
 import ProductImage from "./ProductImage.jsx";
 import SectionHead from "./SectionHead.jsx";
 
@@ -104,13 +105,20 @@ export default function Reviews() {
   const reviews = SHOP.reviews.length > 0 ? SHOP.reviews : SAMPLES;
   return (
     <section className="wrap">
-      {reviews.length >= 3 ? <MovingReviews reviews={reviews} /> : <FewReviews reviews={reviews} />}
+      {SHOP.googleWidget
+        ? <><SectionHead title="Customer reviews" /><GoogleReviews /></>
+        : reviews.length >= 3 ? <MovingReviews reviews={reviews} /> : <FewReviews reviews={reviews} />}
       <div className="review-ask">
         <div>
           <h3>Bought a piece from us?</h3>
-          <p>Tell us how it looks and feels. With your permission, we will share your words here.</p>
+          <p>{SHOP.googleReview ? "Tell others how it looks and feels, or read what customers say on Google." : "Tell us how it looks and feels. With your permission, we will share your words here."}</p>
         </div>
-        <a className="btn wabtn" href={ASK} {...external}><WhatsAppIcon />Write a review</a>
+        {SHOP.googleReview
+          ? <div className="review-links">
+              <a className="btn dark" href={SHOP.googleReview} {...external}>Review us on Google</a>
+              <a href={SHOP.googleReviews} {...external}>Read our Google reviews</a>
+            </div>
+          : <a className="btn wabtn" href={ASK} {...external}><WhatsAppIcon />Write a review</a>}
       </div>
     </section>
   );

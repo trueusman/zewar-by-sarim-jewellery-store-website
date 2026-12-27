@@ -290,3 +290,6 @@ img.loading{color:transparent;background:linear-gradient(100deg,var(--mist) 35%,
 @media(prefers-reduced-motion:reduce){*,*:before,*:after,::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .visit{margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}.visit address{font:400 26px/1.3 var(--display);padding:12px 0}.visit p a{text-decoration:underline;text-underline-offset:4px}
 .review-row{position:relative}.review-row .arrow{display:grid;place-content:center;z-index:2;top:calc(50% - 10px);translate:0 -50%;margin:0}
+.review-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.review-links a:not(.btn){text-decoration:underline;text-underline-offset:4px}
+.visit .btn{margin-top:20px}
+.google-reviews{padding-bottom:20px}
