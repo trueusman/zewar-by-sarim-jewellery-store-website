@@ -1,0 +1,109 @@
+import { useEffect, useRef, useState } from "react";
+
+/* Makes a row of photos drift slowly in an endless loop that can be dragged or swiped.
+   It rests while the mouse is on it, a photo has keyboard focus, or it is off screen.
+   pace: pixels per second, above 0 moves right      gap: space between photos
+   fromLeft: first photo starts at the left          scene: draws more than the row itself (chain.js) */
+export function useDrift({ pace, gap, fromLeft = false, scene }) {
+  const stage = useRef();
+  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  useEffect(() => {
+    const el = stage.current;
+    const cards = [...el.querySelectorAll("a")];
+    const picture = scene?.(el, cards);
+    let started = false;
+    let step, total, frame, last = 0, drawn = null;
+    let offset = 0, speed = 0, goal = null, hover = false, drag = null, moved = false;
+    let over = -1;
+
+    const wrap = x => ((x + total / 2) % total + total) % total - total / 2;
+    const place = i => wrap(i * step + offset);
+    const draw = dt => {
+      if (picture) return picture.draw({ offset, place, speed, dt, over, still: pausedRef.current });
+      if (offset === drawn) return;
+      drawn = offset;
+      cards.forEach((card, i) => { card.style.transform = `translate3d(${place(i)}px,0,0)`; });
+    };
+    const measure = () => {
+      step = cards[0].offsetWidth + gap;
+      total = step * cards.length;
+      if (!started && fromLeft) offset = (step - el.clientWidth) / 2;
+      started = true;
+      drawn = null;
+      picture?.measure(step);
+      draw(0);
+    };
+    const tick = now => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (goal !== null) {
+        offset += (goal - offset) * Math.min(1, dt * 7);
+        speed = 0;
+      } else if (!drag) {
+        const target = pausedRef.current || hover ? 0 : pace;
+        speed += (target - speed) * Math.min(1, dt * 2.5);
+        if (Math.abs(speed) > 0.5) offset += speed * dt;
+      }
+      draw(dt);
+      frame = requestAnimationFrame(tick);
+    };
+
+    const down = e => {
+      if (e.button) return;
+      moved = false;
+      goal = null;
+      drag = { id: e.pointerId, x: e.clientX, start: e.clientX, time: e.timeStamp };
+    };
+    const move = e => {
+      if (e.pointerType === "mouse") {
+        over = moved ? -1 : cards.indexOf(e.target.closest("a"));
+      }
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!moved && Math.abs(e.clientX - drag.start) < 6) return;
+      if (!moved) { moved = true; el.setPointerCapture(e.pointerId); }
+      const dx = e.clientX - drag.x, dt = Math.max(1, e.timeStamp - drag.time) / 1000;
+      offset += dx;
+      speed = Math.max(-1800, Math.min(1800, speed * 0.6 + (dx / dt) * 0.4));
+      drag.x = e.clientX;
+      drag.time = e.timeStamp;
+    };
+    const up = e => {
+      if (drag && e.timeStamp - drag.time > 80) speed = 0;  // held still before letting go
+      drag = null;
+    };
+    const click = e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    const enter = e => { if (e.pointerType === "mouse") hover = true; };
+    const leave = () => { hover = false; over = -1; };
+    const focus = e => {
+      if (!e.target.matches(":focus-visible")) return;
+      goal = offset - wrap(cards.indexOf(e.target) * step + offset);
+    };
+    const blur = () => { goal = null; };
+    const noDrag = e => e.preventDefault();
+
+    const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, pointerenter: enter, pointerleave: leave, focusin: focus, focusout: blur, dragstart: noDrag };
+    Object.entries(events).forEach(([name, fn]) => el.addEventListener(name, fn));
+    el.addEventListener("click", click, true);
+
+    measure();
+    const size = new ResizeObserver(measure);
+    size.observe(el);
+    const view = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    });
+    view.observe(el);
+    return () => {
+      cancelAnimationFrame(frame);
+      size.disconnect();
+      view.disconnect();
+      Object.entries(events).forEach(([name, fn]) => el.removeEventListener(name, fn));
+      el.removeEventListener("click", click, true);
+    };
+  }, [pace, gap, fromLeft, scene]);
+
+  return { stage, paused, toggle: () => setPaused(!paused) };
+}

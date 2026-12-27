@@ -2,6 +2,7 @@ import { SHOP } from "../data/shop.js";
 import { useScrolled } from "../hooks.js";
 import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import NavLinks from "./NavLinks.jsx";
+import NetworkNotice from "./NetworkNotice.jsx";
 
 export default function Header({ bagCount, onOpen }) {
   const scrolled = useScrolled();
@@ -24,6 +25,7 @@ export default function Header({ bagCount, onOpen }) {
         </div>
       </div>
       <nav aria-label="Main"><NavLinks /></nav>
+      <NetworkNotice />
     </header>
   );
 }

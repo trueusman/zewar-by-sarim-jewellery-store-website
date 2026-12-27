@@ -1,9 +1,11 @@
 import { SHOP, COLLECTIONS } from "../data/shop.js";
+import { useDrift } from "../drift.js";
 import { external, inCollection, waLink } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import ProductSlider from "../components/ProductSlider.jsx";
+import Reel from "../components/Reel.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 
 /* one photo per collection, without repeating a product where possible */
@@ -32,19 +34,26 @@ const Hero = () => (
   </section>
 );
 
-const Collections = () => (
-  <section className="wrap">
-    <SectionHead title="Shop by collection" />
-    <div className="grid">
-      {TILES.map(({ id, name, product }) => (
-        <a key={id} className="tile" href={`#/c/${id}`}>
-          <div className="pic"><ProductImage product={product} /></div>
-          <span>{name}<i>→</i></span>
-        </a>
-      ))}
-    </div>
-  </section>
-);
+/* the row is repeated so it is always wider than the screen; the copies are hidden from screen readers */
+const Collections = () => {
+  const { stage, paused, toggle } = useDrift({ pace: 38, gap: 26, fromLeft: true });
+  return (
+    <section className="wrap">
+      <SectionHead title="Shop by collection"><button type="button" onClick={toggle}>{paused ? "Play" : "Pause"}</button></SectionHead>
+      <div className="rounds" ref={stage}>
+        {[0, 1, 2].flatMap(copy => TILES.map(({ id, name, product }) => (
+          <a key={id + copy} href={`#/c/${id}`} aria-hidden={copy > 0 || undefined} tabIndex={copy > 0 ? -1 : undefined}>
+            <div>
+              <div className="pic"><ProductImage product={product} /></div>
+              <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" pathLength="1" /></svg>
+            </div>
+            <span>{name}</span>
+          </a>
+        )))}
+      </div>
+    </section>
+  );
+};
 
 const Gallery = () => (
   <section className="wrap">
@@ -114,6 +123,7 @@ export default function Home() {
       <ProductSlider title="New Arrivals" collection="new" />
       <ColourEdit />
       <ProductSlider title="Monthly Sale" collection="sale" />
+      <Reel />
       <MessageUs />
       <CustomDesign />
       {SHOP.reviews.length > 0 && <Reviews />}

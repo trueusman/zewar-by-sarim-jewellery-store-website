@@ -31,7 +31,7 @@ export function useScrolled(limit = 40) {
 }
 
 /* fades sections and cards in the first time they are scrolled into view */
-const REVEAL = "main .head, main .grid > *, .mosaic > *, .slider, .edit > div:first-child, .edit-items > *, .side, .mid > *, .duo .dark-bg > *, .contact > *, .product > *, .promise > div > *";
+const REVEAL = "main .head, main .grid > *, .rounds, .reel-head, .mosaic > *, .slider, .edit > div:first-child, .edit-items > *, .side, .mid > *, .duo .dark-bg > *, .contact > *, .product > *, .promise > div > *";
 
 export function useReveal(routeKey) {
   useLayoutEffect(() => {
