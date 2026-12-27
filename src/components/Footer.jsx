@@ -27,7 +27,7 @@ export default function Footer() {
           {SHOP.email && <a className="email" href={`mailto:${SHOP.email}`}>{SHOP.email}</a>}
         </nav>
       </div>
-      <p className="copy">© {new Date().getFullYear()} {SHOP.name}</p>
+      <p className="copy">{SHOP.address && <>Shop: {SHOP.address}<br /></>}© {new Date().getFullYear()} {SHOP.name}</p>
     </footer>
   );
 }

@@ -28,11 +28,22 @@ export default function Product({ id, onAdd }) {
           <details open>
             <summary>Description</summary>
             {product.grams && <p aria-live="polite"><b>Weight{size && ` in ${size}`}: {weightText(product, size)}{!size && ", depending on the size"}</b></p>}
-            <p>{product.description || DESCRIPTION}{product.grams && " We will confirm the exact weight with the price."}</p>
+            {product.description && <p>{product.description}</p>}
+            <p>{DESCRIPTION}{product.grams && " We will confirm the exact weight with the price."}</p>
           </details>
+          {product.wear && <details open>
+            <summary>How to wear it</summary>
+            <p>{product.wear}</p>
+          </details>}
           <details>
             <summary>How to order</summary>
-            <p>Message us on WhatsApp at {SHOP.whatsappDisplay}. We will confirm the price, payment and delivery with you before you order.</p>
+            <ol>
+              <li>Choose your size above. If you are not sure, leave it and we will help you.</li>
+              <li>Tap “DM us on WhatsApp”. The message with this piece and your size is written for you, just send it.</li>
+              <li>We reply with the price, the exact weight, payment and delivery details.</li>
+              <li>You confirm, and we prepare your order.</li>
+            </ol>
+            <p>WhatsApp: {SHOP.whatsappDisplay}</p>
           </details>
         </div>
       </section>

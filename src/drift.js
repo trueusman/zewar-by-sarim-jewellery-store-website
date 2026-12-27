@@ -1,22 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 
-/* Makes a row of photos drift slowly in an endless loop that can be dragged or swiped.
+/* Makes a row of photos or cards drift slowly in an endless loop that can be dragged or swiped.
    It rests while the mouse is on it, a photo has keyboard focus, or it is off screen.
    pace: pixels per second, above 0 moves right      gap: space between photos
-   fromLeft: first photo starts at the left          scene: draws more than the row itself (chain.js) */
-export function useDrift({ pace, gap, fromLeft = false, scene }) {
+   fromLeft: first photo starts at the left          scene: draws more than the row itself (chain.js)
+   item: selector of one card in the row          hold: true keeps it still, for example while a card is open
+   It gives back slide(1) or slide(-1), which moves the row one card right or left and then rests for a moment. */
+export function useDrift({ pace, gap, fromLeft = false, scene, item = "a", hold = false }) {
   const stage = useRef();
   const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const pausedRef = useRef(paused);
-  pausedRef.current = paused;
+  const slideRef = useRef();
+  pausedRef.current = paused || hold;
 
   useEffect(() => {
     const el = stage.current;
-    const cards = [...el.querySelectorAll("a")];
+    const cards = [...el.querySelectorAll(item)];
     const picture = scene?.(el, cards);
     let started = false;
     let step, total, frame, last = 0, drawn = null;
-    let offset = 0, speed = 0, goal = null, hover = false, drag = null, moved = false;
+    let offset = 0, speed = 0, goal = null, sliding = false, restUntil = 0, hover = false, drag = null, moved = false;
     let over = -1;
 
     const wrap = x => ((x + total / 2) % total + total) % total - total / 2;
@@ -42,8 +45,14 @@ export function useDrift({ pace, gap, fromLeft = false, scene }) {
       if (goal !== null) {
         offset += (goal - offset) * Math.min(1, dt * 7);
         speed = 0;
+        if (sliding && Math.abs(goal - offset) < 0.5) {
+          offset = goal;
+          goal = null;
+          sliding = false;
+          restUntil = now + 4000;
+        }
       } else if (!drag) {
-        const target = pausedRef.current || hover ? 0 : pace;
+        const target = pausedRef.current || hover || now < restUntil ? 0 : pace;
         speed += (target - speed) * Math.min(1, dt * 2.5);
         if (Math.abs(speed) > 0.5) offset += speed * dt;
       }
@@ -55,11 +64,12 @@ export function useDrift({ pace, gap, fromLeft = false, scene }) {
       if (e.button) return;
       moved = false;
       goal = null;
+      sliding = false;
       drag = { id: e.pointerId, x: e.clientX, start: e.clientX, time: e.timeStamp };
     };
     const move = e => {
       if (e.pointerType === "mouse") {
-        over = moved ? -1 : cards.indexOf(e.target.closest("a"));
+        over = moved ? -1 : cards.indexOf(e.target.closest(item));
       }
       if (!drag || e.pointerId !== drag.id) return;
       if (!moved && Math.abs(e.clientX - drag.start) < 6) return;
@@ -79,9 +89,15 @@ export function useDrift({ pace, gap, fromLeft = false, scene }) {
     const leave = () => { hover = false; over = -1; };
     const focus = e => {
       if (!e.target.matches(":focus-visible")) return;
-      goal = offset - wrap(cards.indexOf(e.target) * step + offset);
+      sliding = false;
+      goal = offset - wrap(cards.indexOf(e.target.closest(item)) * step + offset);
     };
-    const blur = () => { goal = null; };
+    const blur = () => { if (!sliding) goal = null; };
+    slideRef.current = direction => {
+      goal = (Math.round((sliding ? goal : offset) / step) + direction) * step;  // stops with a card in the middle
+      sliding = true;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) offset = goal;
+    };
     const noDrag = e => e.preventDefault();
 
     const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, pointerenter: enter, pointerleave: leave, focusin: focus, focusout: blur, dragstart: noDrag };
@@ -103,7 +119,7 @@ export function useDrift({ pace, gap, fromLeft = false, scene }) {
       Object.entries(events).forEach(([name, fn]) => el.removeEventListener(name, fn));
       el.removeEventListener("click", click, true);
     };
-  }, [pace, gap, fromLeft, scene]);
+  }, [pace, gap, fromLeft, scene, item]);
 
-  return { stage, paused, toggle: () => setPaused(!paused) };
+  return { stage, paused, toggle: () => setPaused(!paused), slide: direction => slideRef.current(direction) };
 }

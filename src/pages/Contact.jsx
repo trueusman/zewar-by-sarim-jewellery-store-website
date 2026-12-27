@@ -10,6 +10,13 @@ export default function Contact() {
       <p className="number">{SHOP.whatsappDisplay}</p>
       <a className="btn wabtn" href={waLink("Hi! I have a question about your jewellery.")} {...external}><WhatsAppIcon />Open WhatsApp</a>
       {SHOP.email && <p>Or email us at <a className="email" href={`mailto:${SHOP.email}`}>{SHOP.email}</a></p>}
+      {SHOP.address && <div className="visit">
+        <h2>Visit our shop</h2>
+        <address>{SHOP.address}</address>
+        {SHOP.mapLink
+          ? <a className="btn wabtn" href={SHOP.mapLink} {...external}>Open in Google Maps</a>
+          : <p><a href={waLink("Hi! I would like to visit your shop. Please send me the location.")} {...external}>Ask for the location on WhatsApp</a> before you come, and we will send you the way.</p>}
+      </div>}
     </section>
   );
 }

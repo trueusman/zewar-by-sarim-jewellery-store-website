@@ -7,6 +7,7 @@ import ProductCard from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import ProductSlider from "../components/ProductSlider.jsx";
 import Reel from "../components/Reel.jsx";
+import Reviews from "../components/Reviews.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 
 /* one photo per collection, without repeating a product where possible */
@@ -92,17 +93,6 @@ const CustomDesign = () => (
   </section>
 );
 
-const Reviews = () => (
-  <section className="wrap">
-    <SectionHead title="What our customers say" />
-    <div className="reviews">
-      {SHOP.reviews.map(({ text, name }) => (
-        <blockquote key={name + text}><b role="img" aria-label="5 stars">★★★★★</b><p>“{text}”</p><cite>{name}</cite></blockquote>
-      ))}
-    </div>
-  </section>
-);
-
 export default function Home() {
   return (
     <>
@@ -116,7 +106,7 @@ export default function Home() {
       <Reel />
       <MessageUs />
       <CustomDesign />
-      {SHOP.reviews.length > 0 && <Reviews />}
+      <Reviews />
     </>
   );
 }
