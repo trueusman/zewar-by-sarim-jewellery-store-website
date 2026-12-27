@@ -17,6 +17,7 @@ export const SHOP = {
   logoFull: "images/logo-full.png",
   whatsapp: "923001527338",        // international format, no + or 0
   whatsappDisplay: "0300 1527338",
+  email: "zewarbysarim@gmail.com",  // hidden while empty
   instagram: "",                   // full link; hidden while empty
   priceText: "DM for price",
   noSizeText: "Not sure, help me choose",
@@ -70,16 +71,15 @@ export const SIZES = {
    mono: true shows a gold-coloured dummy photo in silver tones
    focus: "50% 100%" shows the bottom of a tall photo (optional)
    views: ["images/ring-1-side.jpg", ...] are more photos of the same piece from other angles
-            a piece without views has its one photo turned in 3D instead
    detail: "50% 70%" is the spot the close-up angle shows (optional)
    description: "..." is optional                                     */
 export const PRODUCTS = [
   { id: "cushion-pendant", name: "Cushion Pendant Necklace", collection: "necklaces", type: "necklace", detail: "52% 78%", focus: "50% 100%", image: dummy("1589128777073-263566ae5e4d"), views: [dummy("1588444968576-f8fe92ce56fd")], isNew: true },
-  { id: "halo-pendant", name: "Halo Pendant Necklace", collection: "necklaces", type: "necklace", detail: "52% 78%", image: dummy("1598560917505-59a3ad559071"), isNew: true },
+  { id: "drop-necklace", name: "Crystal Drop Necklace", collection: "necklaces", type: "necklace", detail: "48% 55%", image: pexels(7134460), views: [pexels(7134458)], mono: true, isNew: true },
   { id: "curb-chain", name: "Curb Chain Necklace", collection: "necklaces", type: "necklace", image: pexels(16109177), views: [pexels(16109172), pexels(16109170), pexels(16109179)] },
   { id: "halo-studs", name: "Halo Stud Earrings", collection: "earrings", type: "studs", detail: "82% 48%", image: pexels(5370642), views: [pexels(5370644)], isNew: true },
-  { id: "blue-drops", name: "Blue Stone Drop Earrings", collection: "earrings", type: "drops", detail: "55% 45%", image: dummy("1535632066927-ab7c9ab60908"), colour: true, isNew: true },
-  { id: "red-drops", name: "Red Stone Drop Earrings", collection: "earrings", type: "drops", detail: "45% 85%", image: dummy("1629224316810-9d8805b95e76"), colour: true, sale: true },
+  { id: "blue-studs", name: "Blue Stone Stud Earrings", collection: "earrings", type: "studs", detail: "75% 52%", image: pexels(5370701), views: [pexels(5370706)], colour: true, isNew: true },
+  { id: "pink-drops", name: "Pink Stone Drop Earrings", collection: "earrings", type: "drops", detail: "75% 45%", image: pexels(11567606), views: [pexels(11567608)], colour: true, sale: true },
   { id: "classic-hoops", name: "Classic Hoop Earrings", collection: "earrings", type: "hoops", image: pexels(12194348), views: [pexels(12194347), pexels(12194345), pexels(12194346)], mono: true, isNew: true },
   { id: "oval-hoops", name: "Oval Hoop Earrings", collection: "earrings", type: "hoops", image: pexels(12194353), views: [pexels(12194352), pexels(12194354), pexels(12194351)], mono: true, sale: true },
   { id: "beaded-bracelet", name: "Beaded Slider Bracelet", collection: "bracelets", type: "bracelet", image: pexels(12194240), views: [pexels(12194241), pexels(12194239), pexels(12194238)], mono: true, isNew: true },
@@ -87,7 +87,7 @@ export const PRODUCTS = [
   { id: "rope-bracelet", name: "Rope Chain Bracelet", collection: "bracelets", type: "bracelet", image: pexels(12194337), views: [pexels(12194336), pexels(12194339), pexels(12194335)], mono: true },
   { id: "solitaire-ring", name: "Solitaire Ring", collection: "rings", type: "ring", detail: "50% 50%", image: pexels(14466158), views: [pexels(14466157)], sale: true },
   { id: "oval-ring", name: "Oval Stone Ring", collection: "rings", type: "ring", detail: "50% 48%", image: pexels(14466168), views: [pexels(14466167)], mono: true, isNew: true },
-  { id: "pink-ring", name: "Pink Stone Ring", collection: "rings", type: "ring", detail: "42% 30%", image: dummy("1603561591411-07134e71a2a9"), colour: true, isNew: true },
+  { id: "purple-ring", name: "Purple Stone Ring", collection: "rings", type: "ring", detail: "48% 45%", image: pexels(21906831), views: [pexels(21906834)], colour: true, isNew: true },
   { id: "classic-bands", name: "Classic Channel Band", collection: "rings", type: "ring", detail: "40% 60%", image: pexels(5370645), views: [pexels(5370640)] },
-  { id: "bridal-set", name: "Bridal Necklace Set", collection: "sets", type: "set", detail: "20% 60%", image: dummy("1601121141461-9d6647bca1ed"), mono: true, sale: true }
+  { id: "flower-set", name: "Flower Crystal Set", collection: "sets", type: "set", image: pexels(31459472), views: [pexels(31459471), pexels(31459468), pexels(31459470), pexels(31459469)], sale: true }
 ];

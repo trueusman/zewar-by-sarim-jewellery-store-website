@@ -6,18 +6,11 @@ const ZOOM = 2.2;  // same as .zoom.on in index.css
 const clamp = n => Math.max(0, Math.min(100, n));
 const width = (src, w) => src.replace(/([?&]w=)\d+/, `$1${w}`);
 
-/* A piece with more photos ("views" in shop.js) shows those, plus a close-up when there are fewer than four.
-   A piece with only one photo has that photo turned in 3D instead; add "views" and the turning goes away by itself. */
-const TILTS = ["", "left", "right", "above", "close"];
-const anglesOf = ({ image, views }) => {
-  if (!views?.length) return TILTS.map(tilt => ({ photo: image, tilt }));
-  const angles = [image, ...views].map(photo => ({ photo, tilt: "" }));
-  return angles.length < 4 ? [...angles, { photo: image, tilt: "close" }] : angles;
+/* The product's own photos ("views" in shop.js), plus a close-up of the first when there are fewer than four */
+const anglesOf = ({ image, views = [] }) => {
+  const angles = [image, ...views].map(photo => ({ photo, close: false }));
+  return angles.length < 4 ? [...angles, { photo: image, close: true }] : angles;
 };
-
-const Behind = ({ product: { image, focus, mono } }) => (
-  <img src={width(image, 200)} alt="" className={`behind${mono ? " mono" : ""}`} style={focus ? { objectPosition: focus } : undefined} />
-);
 
 /* The big photo on a product page.
    Click, tap or Enter: shows the next angle; the small photos pick one.
@@ -39,8 +32,7 @@ export default function ZoomPhoto({ product }) {
 
   if (!product.image) return <div className="pic big"><ProductImage product={product} /></div>;
 
-  const turns = !product.views?.length;
-  const photos = turns ? [product.image] : [product.image, ...product.views];
+  const photos = [product.image, ...(product.views || [])];
   const angles = anglesOf(product);
   const shown = photos.indexOf(angles[now].photo);  // which photo is on top
   const under = before === null ? -1 : photos.indexOf(angles[before].photo);
@@ -97,8 +89,7 @@ export default function ZoomPhoto({ product }) {
           onPointerEnter={enter} onPointerLeave={leave} onPointerDown={down} onPointerMove={move} onClick={click}>
           {photos.map((photo, i) => (i === 0 || i === shown || loadAll) && (
             <span key={photo} className={i === shown ? "now" : i === under ? "before" : undefined}>
-              {turns && <Behind product={product} />}
-              <span className={`angle ${i === shown ? angles[now].tilt : ""}`} style={closeAt}>
+              <span className={`angle${i === shown && angles[now].close ? " close" : ""}`} style={closeAt}>
                 <ProductImage product={i ? { ...product, focus: undefined } : product} src={sharp[photo] || photo} />
               </span>
             </span>
@@ -109,10 +100,9 @@ export default function ZoomPhoto({ product }) {
           onClick={() => { if (on) return setOn(false); aim(50, 50); open(); }}><SearchIcon /></button>
       </div>
       <div className="thumbs">
-        {angles.map(({ photo, tilt }, i) => (
-          <button key={photo + tilt} type="button" aria-label={`Angle ${i + 1}`} aria-current={i === now || undefined} onClick={() => show(i)}>
-            {turns && tilt && <Behind product={product} />}
-            <span className={`angle ${tilt}`} style={closeAt}>
+        {angles.map(({ photo, close }, i) => (
+          <button key={i} type="button" aria-label={`Angle ${i + 1}`} aria-current={i === now || undefined} onClick={() => show(i)}>
+            <span className={`angle${close ? " close" : ""}`} style={closeAt}>
               <img src={width(photo, 200)} alt="" className={product.mono ? "mono" : undefined}
                 style={product.focus && photo === product.image ? { objectPosition: product.focus } : undefined} />
             </span>

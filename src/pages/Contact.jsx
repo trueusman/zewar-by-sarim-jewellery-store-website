@@ -9,6 +9,7 @@ export default function Contact() {
       <p>For prices, orders and custom pieces, send us a message on WhatsApp.</p>
       <p className="number">{SHOP.whatsappDisplay}</p>
       <a className="btn wabtn" href={waLink("Hi! I have a question about your jewellery.")} {...external}><WhatsAppIcon />Open WhatsApp</a>
+      {SHOP.email && <p>Or email us at <a className="email" href={`mailto:${SHOP.email}`}>{SHOP.email}</a></p>}
     </section>
   );
 }

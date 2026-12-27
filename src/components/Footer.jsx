@@ -24,6 +24,7 @@ export default function Footer() {
           <a href="#/search">Search</a>
           {SHOP.instagram && <a href={SHOP.instagram} {...external}>Instagram</a>}
           <a href={waLink("Hi!")} {...external}>WhatsApp {SHOP.whatsappDisplay}</a>
+          {SHOP.email && <a className="email" href={`mailto:${SHOP.email}`}>{SHOP.email}</a>}
         </nav>
       </div>
       <p className="copy">© {new Date().getFullYear()} {SHOP.name}</p>
