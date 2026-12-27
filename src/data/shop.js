@@ -52,52 +52,63 @@ export const COLLECTIONS = [
 
 /* The sizes a customer can pick, by product type. These are common jewellery sizes: change them to
    what the client really makes. Delete a line and that type shows no sizes.
+   usual: the size that "grams" in the product list is for. Other sizes get their weight from it.
    Bangles: the local number, then the inside width. 2.4 means 2 and 4/16 inch, so 2.10 is bigger than 2.8.
    Rings: the local number, then the inside width. The number plus 40 is the distance around the finger in mm. */
 const ringSizes = Array.from({ length: 24 }, (_, i) => `${i + 7} / ${((i + 47) / Math.PI).toFixed(1)} mm`);  // 7 to 30
 
 export const SIZES = {
-  necklace: { label: "Chain length", options: ["14 inch", "16 inch", "18 inch", "20 inch", "22 inch", "24 inch"] },
-  set:      { label: "Necklace length", options: ["14 inch", "16 inch", "18 inch", "20 inch"] },
-  bracelet: { label: "Bracelet length", options: ["6 inch", "6.5 inch", "7 inch", "7.5 inch", "8 inch"] },
-  menChain: { label: "Chain length", options: ["18 inch", "20 inch", "22 inch", "24 inch", "26 inch"] },
-  menBracelet: { label: "Bracelet length", options: ["7.5 inch", "8 inch", "8.5 inch", "9 inch"] },
-  bangle:   { label: "Bangle size", options: ["2.2 / 54 mm", "2.4 / 57 mm", "2.6 / 60 mm", "2.8 / 64 mm", "2.10 / 67 mm"] },
-  studs:    { label: "Stud width", options: ["4 mm", "5 mm", "6 mm", "7 mm", "8 mm"] },
-  hoops:    { label: "Hoop width", options: ["15 mm", "20 mm", "25 mm", "30 mm", "40 mm", "50 mm"] },
-  drops:    { label: "Earring length", options: ["25 mm", "30 mm", "40 mm", "50 mm", "60 mm"] },
-  ring:     { label: "Ring size", options: ringSizes }
+  necklace: { label: "Chain length", usual: "18 inch", options: ["14 inch", "16 inch", "18 inch", "20 inch", "22 inch", "24 inch"] },
+  set:      { label: "Necklace length", usual: "18 inch", options: ["14 inch", "16 inch", "18 inch", "20 inch"] },
+  bracelet: { label: "Bracelet length", usual: "7.5 inch", options: ["6 inch", "6.5 inch", "7 inch", "7.5 inch", "8 inch"] },
+  menChain: { label: "Chain length", usual: "22 inch", options: ["18 inch", "20 inch", "22 inch", "24 inch", "26 inch"] },
+  menBracelet: { label: "Bracelet length", usual: "8 inch", options: ["7.5 inch", "8 inch", "8.5 inch", "9 inch"] },
+  bangle:   { label: "Bangle size", usual: "2.6 / 60 mm", options: ["2.2 / 54 mm", "2.4 / 57 mm", "2.6 / 60 mm", "2.8 / 64 mm", "2.10 / 67 mm"] },
+  studs:    { label: "Stud width", usual: "6 mm", options: ["4 mm", "5 mm", "6 mm", "7 mm", "8 mm"] },
+  hoops:    { label: "Hoop width", usual: "25 mm", options: ["15 mm", "20 mm", "25 mm", "30 mm", "40 mm", "50 mm"] },
+  menHoops: { label: "Hoop width", usual: "22 mm", options: ["16 mm", "18 mm", "20 mm", "22 mm", "25 mm"] },
+  drops:    { label: "Earring length", usual: "40 mm", options: ["25 mm", "30 mm", "40 mm", "50 mm", "60 mm"] },
+  ring:     { label: "Ring size", usual: ringSizes[14 - 7], options: ringSizes },
+  menRing:  { label: "Ring size", usual: ringSizes[22 - 7], options: ringSizes }
 };
 
 /* collection: one of the ids above      type: one of the names in SIZES
-   isNew / sale / colour / men: which lists the product also appears in
+   isNew / sale / colour: which lists the product also appears in
+   "men" pieces only show in Men and in search, never mixed with the others
    mono: true shows a gold-coloured dummy photo in silver tones
    focus: "50% 100%" shows the bottom of a tall photo (optional)
    views: ["images/ring-1-side.jpg", ...] are more photos of the same piece from other angles
    detail: "50% 70%" is the spot the close-up angle shows (optional)
-   grams: the weight shown in the description. From similar pieces on other shops, NOT weighed: replace with the client's real weights
+   grams: the weight in the usual size (see SIZES). From similar pieces on other shops, NOT weighed: replace with the client's real weights
+   fixedGrams: the part that weighs the same in every size, such as a pendant on a chain (optional)
    description: "..." is optional                                     */
 export const PRODUCTS = [
-  { id: "cushion-pendant", name: "Cushion Pendant Necklace", collection: "necklaces", type: "necklace", grams: 4, detail: "52% 78%", focus: "50% 100%", image: dummy("1589128777073-263566ae5e4d"), views: [dummy("1588444968576-f8fe92ce56fd")], isNew: true },
-  { id: "drop-necklace", name: "Crystal Drop Necklace", collection: "necklaces", type: "necklace", grams: 4.5, detail: "48% 55%", image: pexels(7134460), views: [pexels(7134458)], mono: true, isNew: true },
-  { id: "curb-chain", name: "Curb Chain Necklace", collection: "necklaces", type: "menChain", grams: 15, men: true, image: pexels(16109177), views: [pexels(16109172), pexels(16109170), pexels(16109179)] },
+  { id: "cushion-pendant", name: "Cushion Pendant Necklace", collection: "necklaces", type: "necklace", grams: 4, fixedGrams: 2, detail: "52% 78%", focus: "50% 100%", image: dummy("1589128777073-263566ae5e4d"), views: [dummy("1588444968576-f8fe92ce56fd")], isNew: true },
+  { id: "drop-necklace", name: "Crystal Drop Necklace", collection: "necklaces", type: "necklace", grams: 4.5, fixedGrams: 2.5, detail: "48% 55%", image: pexels(7134460), views: [pexels(7134458)], mono: true, isNew: true },
+  { id: "curb-chain", name: "Curb Chain Necklace", collection: "men", type: "menChain", grams: 15, image: pexels(16109177), views: [pexels(16109172), pexels(16109170), pexels(16109179)] },
   { id: "halo-studs", name: "Halo Stud Earrings", collection: "earrings", type: "studs", grams: 2.5, detail: "82% 48%", image: pexels(5370642), views: [pexels(5370644)], isNew: true },
   { id: "blue-studs", name: "Blue Stone Stud Earrings", collection: "earrings", type: "studs", grams: 2.5, detail: "75% 52%", image: pexels(5370701), views: [pexels(5370706)], colour: true, isNew: true },
   { id: "pink-drops", name: "Pink Stone Drop Earrings", collection: "earrings", type: "drops", grams: 3, detail: "75% 45%", image: pexels(11567606), views: [pexels(11567608)], colour: true, sale: true },
   { id: "classic-hoops", name: "Classic Hoop Earrings", collection: "earrings", type: "hoops", grams: 4, image: pexels(12194348), views: [pexels(12194347), pexels(12194345), pexels(12194346)], mono: true, isNew: true },
   { id: "oval-hoops", name: "Oval Hoop Earrings", collection: "earrings", type: "hoops", grams: 4, image: pexels(12194353), views: [pexels(12194352), pexels(12194354), pexels(12194351)], mono: true, sale: true },
   { id: "beaded-bracelet", name: "Beaded Slider Bracelet", collection: "bracelets", type: "bracelet", grams: 6, image: pexels(12194240), views: [pexels(12194241), pexels(12194239), pexels(12194238)], mono: true, isNew: true },
-  { id: "engraved-cuff", name: "Engraved Cuff Bangle", collection: "bracelets", type: "bangle", grams: 25, men: true, image: pexels(16304544), views: [pexels(16304598), pexels(16304546), pexels(16304537)], sale: true },
+  { id: "engraved-cuff", name: "Engraved Cuff Bangle", collection: "men", type: "bangle", grams: 25, image: pexels(16304544), views: [pexels(16304598), pexels(16304546), pexels(16304537)] },
   { id: "rope-bracelet", name: "Rope Chain Bracelet", collection: "bracelets", type: "bracelet", grams: 15, image: pexels(12194337), views: [pexels(12194336), pexels(12194339), pexels(12194335)], mono: true },
   { id: "solitaire-ring", name: "Solitaire Ring", collection: "rings", type: "ring", grams: 2.5, detail: "50% 50%", image: pexels(14466158), views: [pexels(14466157)], sale: true },
   { id: "oval-ring", name: "Oval Stone Ring", collection: "rings", type: "ring", grams: 2.5, detail: "50% 48%", image: pexels(14466168), views: [pexels(14466167)], mono: true, isNew: true },
   { id: "purple-ring", name: "Purple Stone Ring", collection: "rings", type: "ring", grams: 5.5, detail: "48% 45%", image: pexels(21906831), views: [pexels(21906834)], colour: true, isNew: true },
   { id: "classic-bands", name: "Classic Channel Band", collection: "rings", type: "ring", grams: 4, detail: "40% 60%", image: pexels(5370645), views: [pexels(5370640)] },
-  { id: "flower-set", name: "Flower Crystal Set", collection: "sets", type: "set", grams: 15, image: pexels(31459472), views: [pexels(31459471), pexels(31459468), pexels(31459470), pexels(31459469)], sale: true },
-  { id: "snake-ring", name: "Snake Ring", collection: "men", type: "ring", grams: 7, image: pexels(15709711), views: [pexels(15709716), pexels(15709714), pexels(15709720)] },
-  { id: "engraved-ring", name: "Engraved Band Ring", collection: "men", type: "ring", grams: 6, image: pexels(16274914), views: [pexels(16274925), pexels(16274923), pexels(16274922)] },
-  { id: "octopus-ring", name: "Octopus Ring", collection: "men", type: "ring", grams: 14, image: pexels(15650508), views: [pexels(15650509), pexels(15650544), pexels(15650505)] },
+  { id: "flower-set", name: "Flower Crystal Set", collection: "sets", type: "set", grams: 15, fixedGrams: 12, image: pexels(31459472), views: [pexels(31459471), pexels(31459468), pexels(31459470), pexels(31459469)], sale: true },
+  { id: "snake-ring", name: "Snake Ring", collection: "men", type: "menRing", grams: 7, image: pexels(15709711), views: [pexels(15709716), pexels(15709714), pexels(15709720)] },
+  { id: "engraved-ring", name: "Engraved Band Ring", collection: "men", type: "menRing", grams: 6, image: pexels(16274914), views: [pexels(16274925), pexels(16274923), pexels(16274922)] },
+  { id: "octopus-ring", name: "Octopus Ring", collection: "men", type: "menRing", grams: 14, image: pexels(15650508), views: [pexels(15650509), pexels(15650544), pexels(15650505)] },
   { id: "oxidised-chain", name: "Oxidised Curb Chain", collection: "men", type: "menChain", grams: 15, image: pexels(16124747), views: [pexels(16124746), pexels(16124750), pexels(16124751)] },
-  { id: "snake-pendant", name: "Snake Pendant Necklace", collection: "men", type: "menChain", grams: 11, detail: "60% 85%", image: pexels(16109229), views: [pexels(16109189)] },
-  { id: "dragon-bracelet", name: "Dragon Bracelet", collection: "men", type: "menBracelet", grams: 37, detail: "52% 25%", image: pexels(39326341), views: [pexels(39326359)] }
+  { id: "snake-pendant", name: "Snake Pendant Necklace", collection: "men", type: "menChain", grams: 11, fixedGrams: 6, detail: "60% 85%", image: pexels(16109229), views: [pexels(16109189)] },
+  { id: "dragon-bracelet", name: "Dragon Bracelet", collection: "men", type: "menBracelet", grams: 37, detail: "52% 25%", image: pexels(39326341), views: [pexels(39326359)] },
+  { id: "black-snake-ring", name: "Black Snake Ring", collection: "men", type: "menRing", grams: 7, image: pexels(16095157), views: [pexels(16095177), pexels(16095178), pexels(16095162)] },
+  { id: "cuban-chain", name: "Cuban Link Chain", collection: "men", type: "menChain", grams: 15, image: pexels(16109317), views: [pexels(16109230), pexels(16109239), pexels(16109321)] },
+  { id: "spine-pendant", name: "Spine Pendant Necklace", collection: "men", type: "menChain", grams: 13, fixedGrams: 7, image: pexels(15955366), views: [pexels(15955365), pexels(15955368), pexels(15955362)] },
+  { id: "octopus-pendant", name: "Octopus Pendant Necklace", collection: "men", type: "menChain", grams: 20, fixedGrams: 14, image: pexels(15650521), views: [pexels(15650530), pexels(15650529), pexels(15650528)] },
+  { id: "snake-hoops", name: "Snake Hoop Earrings", collection: "men", type: "menHoops", grams: 5, detail: "42% 58%", image: pexels(15799470), views: [pexels(15799473), pexels(15799484), pexels(15799483)] },
+  { id: "layered-chains", name: "Layered Chain Set", collection: "men", type: "menChain", grams: 30, detail: "50% 45%", image: pexels(16109228), views: [pexels(16109235), pexels(16109300)] }
 ];

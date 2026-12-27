@@ -1,4 +1,5 @@
 import { SHOP, SIZES } from "../data/shop.js";
+import { weightText } from "../utils.js";
 
 const FEW = 8;  // up to this many sizes are shown as buttons, more go in a menu
 
@@ -11,7 +12,7 @@ export default function SizePicker({ product, value, onChange }) {
     <label>{label}
       <select value={value} onChange={e => onChange(e.target.value)}>
         <option value="">{SHOP.noSizeText}</option>
-        {options.map(size => <option key={size}>{size}</option>)}
+        {options.map(size => <option key={size} value={size}>{size}{product.grams && ` / ${weightText(product, size)}`}</option>)}
       </select>
     </label>
   );
@@ -22,7 +23,7 @@ export default function SizePicker({ product, value, onChange }) {
       {["", ...options].map(size => (
         <label key={size}>
           <input type="radio" name="size" value={size} checked={value === size} onChange={() => onChange(size)} />
-          <span>{size || SHOP.noSizeText}</span>
+          <span>{size || SHOP.noSizeText}{size && product.grams && <small>{weightText(product, size)}</small>}</span>
         </label>
       ))}
     </fieldset>

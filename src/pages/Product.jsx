@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { SHOP, PRODUCTS } from "../data/shop.js";
-import { external, findProduct, priceRequest, waLink } from "../utils.js";
+import { SHOP } from "../data/shop.js";
+import { alsoLike, external, findProduct, priceRequest, waLink, weightText } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import SectionHead from "../components/SectionHead.jsx";
@@ -15,12 +15,6 @@ export default function Product({ id, onAdd }) {
   const product = findProduct(id);
   if (!product) return <Listing title="Product not found" items={[]} />;
 
-  const others = PRODUCTS.filter(p => p.id !== id);
-  const more = [
-    ...others.filter(p => p.collection === product.collection),
-    ...others.filter(p => p.collection !== product.collection)
-  ].slice(0, 4);
-
   return (
     <>
       <section className="wrap page product">
@@ -33,8 +27,8 @@ export default function Product({ id, onAdd }) {
           <a className="btn wabtn" href={waLink(priceRequest([{ id, size }]))} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
           <details open>
             <summary>Description</summary>
-            {product.grams && <p><b>Weight: about {product.grams} g</b></p>}
-            <p>{product.description || DESCRIPTION}{product.grams && " The weight changes a little with the size. We will confirm the exact weight with the price."}</p>
+            {product.grams && <p aria-live="polite"><b>Weight{size && ` in ${size}`}: {weightText(product, size)}{!size && ", depending on the size"}</b></p>}
+            <p>{product.description || DESCRIPTION}{product.grams && " We will confirm the exact weight with the price."}</p>
           </details>
           <details>
             <summary>How to order</summary>
@@ -44,7 +38,7 @@ export default function Product({ id, onAdd }) {
       </section>
       <section className="wrap">
         <SectionHead title="You may also like" />
-        <div className="grid">{more.map(p => <ProductCard key={p.id} product={p} />)}</div>
+        <div className="grid">{alsoLike(product).map(p => <ProductCard key={p.id} product={p} />)}</div>
       </section>
     </>
   );

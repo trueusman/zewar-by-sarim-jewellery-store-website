@@ -1,4 +1,4 @@
-import { SHOP, COLLECTIONS, PRODUCTS } from "./data/shop.js";
+import { SHOP, COLLECTIONS, PRODUCTS, SIZES } from "./data/shop.js";
 
 export const waLink = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 export const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -12,14 +12,35 @@ export const NAV = [
 
 export const findProduct = id => PRODUCTS.find(p => p.id === id);
 
+/* men's pieces are kept apart: they are only in the Men collection, not in Shop All or the other lists */
 export const inCollection = id => PRODUCTS.filter(p =>
+  p.collection === "men" ? id === "men" :
   id === "all" ||
   (id === "new" && p.isNew) ||
   (id === "sale" && p.sale) ||
   (id === "colour" && p.colour) ||
-  (id === "men" && p.men) ||
   p.collection === id
 );
+
+export const alsoLike = product => {
+  const others = inCollection(product.collection === "men" ? "men" : "all").filter(p => p.id !== product.id);
+  const same = p => p.collection === product.collection;
+  return [...others.filter(same), ...others.filter(p => !same(p))].slice(0, 4);
+};
+
+/* A bigger size uses more silver. "14 / 17.2 mm" is measured by its last part.
+   Handmade pieces differ a little, so every weight is shown as a range around the middle. */
+const SPREAD = 0.18;
+const measure = size => parseFloat(size.split(" / ").at(-1));
+const roundGrams = grams => grams < 4 ? Math.round(grams * 2) / 2 : Math.round(grams);
+
+export const weightText = ({ type, grams, fixedGrams = 0 }, size) => {
+  if (!grams) return "";
+  const { usual, options } = SIZES[type] ?? {};
+  const at = option => option ? fixedGrams + (grams - fixedGrams) * measure(option) / measure(usual) : grams;
+  const from = at(size || options?.[0]), to = at(size || options?.at(-1));
+  return `${roundGrams(from * (1 - SPREAD))} to ${roundGrams(to * (1 + SPREAD))} g`;
+};
 
 export const collectionName = id =>
   id === "colour" ? "The Colour edit" : NAV.find(c => c.id === id)?.name ?? "Collection";
