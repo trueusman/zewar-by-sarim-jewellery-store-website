@@ -31,7 +31,11 @@ export default function Product({ id, onAdd }) {
           <SizePicker product={product} value={size} onChange={setSize} />
           <button type="button" className="btn dark" onClick={() => onAdd(id, size)}>Add to enquiry bag</button>
           <a className="btn wabtn" href={waLink(priceRequest([{ id, size }]))} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
-          <details open><summary>Description</summary><p>{product.description || DESCRIPTION}</p></details>
+          <details open>
+            <summary>Description</summary>
+            {product.grams && <p><b>Weight: about {product.grams} g</b></p>}
+            <p>{product.description || DESCRIPTION}{product.grams && " The weight changes a little with the size. We will confirm the exact weight with the price."}</p>
+          </details>
           <details>
             <summary>How to order</summary>
             <p>Message us on WhatsApp at {SHOP.whatsappDisplay}. We will confirm the price, payment and delivery with you before you order.</p>
