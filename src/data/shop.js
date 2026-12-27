@@ -5,8 +5,9 @@
 ------------------------------------------------------------------- */
 
 /* DUMMY PHOTOS from Unsplash and Pexels, loaded over the internet. Replace every
-   dummy("...") and pexels.com link with the client's own photo before the site goes live. */
+   dummy("...") and pexels(...) with the client's own photo before the site goes live. */
 const dummy = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const pexels = (id, w = 800) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const SHOP = {
   name: "Zewar by Sarim",
@@ -18,6 +19,7 @@ export const SHOP = {
   whatsappDisplay: "0300 1527338",
   instagram: "",                   // full link; hidden while empty
   priceText: "DM for price",
+  noSizeText: "Not sure, help me choose",
 /* the big slides at the top. Wide photos, about 2000 x 1200.
      dark: true is for a photo of a piece on a black background: it moves right and fades into the navy */
   heroSlides: [
@@ -29,7 +31,7 @@ export const SHOP = {
   rightImage: dummy("1600721391776-b5cd0e0048f9", 1000),
   collarImage: dummy("1506630448388-4e683c67ddb0", 1200),
   gallery: [                       // "Picked for you": first one is the big photo
-    { image: "https://images.pexels.com/photos/19647000/pexels-photo-19647000.jpeg?auto=compress&cs=tinysrgb&w=1200", focus: "50% 45%", label: "Necklaces", link: "necklaces" },
+    { image: pexels(19647000, 1200), focus: "50% 45%", label: "Necklaces", link: "necklaces" },
     { image: dummy("1596944924616-7b38e7cfac36"), label: "Bracelets", link: "bracelets" },
     { image: dummy("1535632066927-ab7c9ab60908"), label: "Earrings", link: "earrings" },
     { image: dummy("1605100804763-247f67b3557e"), label: "Rings", link: "rings" },
@@ -46,25 +48,46 @@ export const COLLECTIONS = [
   { id: "sets",      name: "Locket Sets" }
 ];
 
-/* collection: one of the ids above      type: "ring" shows the size menu
+/* The sizes a customer can pick, by product type. These are common jewellery sizes: change them to
+   what the client really makes. Delete a line and that type shows no sizes.
+   Bangles: the local number, then the inside width. 2.4 means 2 and 4/16 inch, so 2.10 is bigger than 2.8.
+   Rings: the local number, then the inside width. The number plus 40 is the distance around the finger in mm. */
+const ringSizes = Array.from({ length: 24 }, (_, i) => `${i + 7} / ${((i + 47) / Math.PI).toFixed(1)} mm`);  // 7 to 30
+
+export const SIZES = {
+  necklace: { label: "Chain length", options: ["14 inch", "16 inch", "18 inch", "20 inch", "22 inch", "24 inch"] },
+  set:      { label: "Necklace length", options: ["14 inch", "16 inch", "18 inch", "20 inch"] },
+  bracelet: { label: "Bracelet length", options: ["6 inch", "6.5 inch", "7 inch", "7.5 inch", "8 inch"] },
+  bangle:   { label: "Bangle size", options: ["2.2 / 54 mm", "2.4 / 57 mm", "2.6 / 60 mm", "2.8 / 64 mm", "2.10 / 67 mm"] },
+  studs:    { label: "Stud width", options: ["4 mm", "5 mm", "6 mm", "7 mm", "8 mm"] },
+  hoops:    { label: "Hoop width", options: ["15 mm", "20 mm", "25 mm", "30 mm", "40 mm", "50 mm"] },
+  drops:    { label: "Earring length", options: ["25 mm", "30 mm", "40 mm", "50 mm", "60 mm"] },
+  ring:     { label: "Ring size", options: ringSizes }
+};
+
+/* collection: one of the ids above      type: one of the names in SIZES
    isNew / sale / colour: which lists the product also appears in
    mono: true shows a gold-coloured dummy photo in silver tones
    focus: "50% 100%" shows the bottom of a tall photo (optional)
+   views: ["images/ring-1-side.jpg", ...] are more photos of the same piece from other angles
+            a piece without views has its one photo turned in 3D instead
+   detail: "50% 70%" is the spot the close-up angle shows (optional)
    description: "..." is optional                                     */
 export const PRODUCTS = [
-  { id: "cushion-pendant", name: "Cushion Pendant Necklace", collection: "necklaces", type: "necklace", focus: "50% 100%", image: dummy("1589128777073-263566ae5e4d"), isNew: true },
-  { id: "halo-pendant", name: "Halo Pendant Necklace", collection: "necklaces", type: "necklace", image: dummy("1598560917505-59a3ad559071"), isNew: true },
-  { id: "layered-chain", name: "Layered Chain Necklace", collection: "necklaces", type: "necklace", focus: "50% 100%", image: dummy("1635767798638-3e25273a8236"), sale: true, mono: true },
-  { id: "crescent-necklace", name: "Crescent Layered Necklace", collection: "necklaces", type: "necklace", image: dummy("1599643478518-a784e5dc4c8f"), mono: true },
-  { id: "halo-studs", name: "Halo Stud Earrings", collection: "earrings", type: "earrings", image: dummy("1588444650733-d0767b753fc8"), isNew: true },
-  { id: "blue-drops", name: "Blue Stone Drop Earrings", collection: "earrings", type: "earrings", image: dummy("1535632066927-ab7c9ab60908"), colour: true, isNew: true },
-  { id: "red-drops", name: "Red Stone Drop Earrings", collection: "earrings", type: "earrings", image: dummy("1629224316810-9d8805b95e76"), colour: true, sale: true },
-  { id: "halo-bracelet", name: "Halo Link Bracelet", collection: "bracelets", type: "bracelet", image: dummy("1573408301185-9146fe634ad0"), isNew: true },
-  { id: "textured-bangle", name: "Textured Bangle", collection: "bracelets", type: "bracelet", image: dummy("1611591437281-460bfbe1220a"), sale: true, mono: true },
-  { id: "chain-bracelets", name: "Chain Bracelet Pair", collection: "bracelets", type: "bracelet", image: dummy("1602173574767-37ac01994b2a"), mono: true },
-  { id: "cushion-ring", name: "Cushion Halo Ring", collection: "rings", type: "ring", image: dummy("1586104195538-050b9f74f58e"), isNew: true },
-  { id: "solitaire-ring", name: "Solitaire Ring", collection: "rings", type: "ring", image: dummy("1605100804763-247f67b3557e"), sale: true },
-  { id: "pink-ring", name: "Pink Stone Ring", collection: "rings", type: "ring", image: dummy("1603561591411-07134e71a2a9"), colour: true, isNew: true },
-  { id: "classic-bands", name: "Classic Band Pair", collection: "rings", type: "ring", image: dummy("1622398925373-3f91b1e275f5"), mono: true },
-  { id: "bridal-set", name: "Bridal Necklace Set", collection: "sets", type: "set", image: dummy("1601121141461-9d6647bca1ed"), mono: true, sale: true }
+  { id: "cushion-pendant", name: "Cushion Pendant Necklace", collection: "necklaces", type: "necklace", detail: "52% 78%", focus: "50% 100%", image: dummy("1589128777073-263566ae5e4d"), views: [dummy("1588444968576-f8fe92ce56fd")], isNew: true },
+  { id: "halo-pendant", name: "Halo Pendant Necklace", collection: "necklaces", type: "necklace", detail: "52% 78%", image: dummy("1598560917505-59a3ad559071"), isNew: true },
+  { id: "curb-chain", name: "Curb Chain Necklace", collection: "necklaces", type: "necklace", image: pexels(16109177), views: [pexels(16109172), pexels(16109170), pexels(16109179)] },
+  { id: "halo-studs", name: "Halo Stud Earrings", collection: "earrings", type: "studs", detail: "82% 48%", image: pexels(5370642), views: [pexels(5370644)], isNew: true },
+  { id: "blue-drops", name: "Blue Stone Drop Earrings", collection: "earrings", type: "drops", detail: "55% 45%", image: dummy("1535632066927-ab7c9ab60908"), colour: true, isNew: true },
+  { id: "red-drops", name: "Red Stone Drop Earrings", collection: "earrings", type: "drops", detail: "45% 85%", image: dummy("1629224316810-9d8805b95e76"), colour: true, sale: true },
+  { id: "classic-hoops", name: "Classic Hoop Earrings", collection: "earrings", type: "hoops", image: pexels(12194348), views: [pexels(12194347), pexels(12194345), pexels(12194346)], mono: true, isNew: true },
+  { id: "oval-hoops", name: "Oval Hoop Earrings", collection: "earrings", type: "hoops", image: pexels(12194353), views: [pexels(12194352), pexels(12194354), pexels(12194351)], mono: true, sale: true },
+  { id: "beaded-bracelet", name: "Beaded Slider Bracelet", collection: "bracelets", type: "bracelet", image: pexels(12194240), views: [pexels(12194241), pexels(12194239), pexels(12194238)], mono: true, isNew: true },
+  { id: "engraved-cuff", name: "Engraved Cuff Bangle", collection: "bracelets", type: "bangle", image: pexels(16304544), views: [pexels(16304598), pexels(16304546), pexels(16304537)], sale: true },
+  { id: "rope-bracelet", name: "Rope Chain Bracelet", collection: "bracelets", type: "bracelet", image: pexels(12194337), views: [pexels(12194336), pexels(12194339), pexels(12194335)], mono: true },
+  { id: "solitaire-ring", name: "Solitaire Ring", collection: "rings", type: "ring", detail: "50% 50%", image: pexels(14466158), views: [pexels(14466157)], sale: true },
+  { id: "oval-ring", name: "Oval Stone Ring", collection: "rings", type: "ring", detail: "50% 48%", image: pexels(14466168), views: [pexels(14466167)], mono: true, isNew: true },
+  { id: "pink-ring", name: "Pink Stone Ring", collection: "rings", type: "ring", detail: "42% 30%", image: dummy("1603561591411-07134e71a2a9"), colour: true, isNew: true },
+  { id: "classic-bands", name: "Classic Channel Band", collection: "rings", type: "ring", detail: "40% 60%", image: pexels(5370645), views: [pexels(5370640)] },
+  { id: "bridal-set", name: "Bridal Necklace Set", collection: "sets", type: "set", detail: "20% 60%", image: dummy("1601121141461-9d6647bca1ed"), mono: true, sale: true }
 ];

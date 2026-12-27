@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { external, waLink } from "../utils.js";
-import { WhatsAppIcon } from "./Icons.jsx";
 
 const SLIDES = SHOP.heroSlides;
 const WIPE = 1400;  // a little longer than the "wipe" animation in index.css
@@ -59,10 +57,7 @@ export default function Hero() {
             <div className="hero-copy">
               <Title className="title">{title.map(line => <span key={line}><b>{line}</b></span>)}</Title>
               <p className="sub">{sub[0]}<br />{sub[1]}</p>
-              <div className="hero-buttons">
-                <a className="btn light" href={`#/c/${link}`}>{button}</a>
-                <a className="btn line" href={waLink("Hi! I would like to know more about your jewellery.")} {...external}><WhatsAppIcon />DM for price</a>
-              </div>
+              <a className="btn light" href={`#/c/${link}`}>{button}</a>
             </div>
           </div>
         );

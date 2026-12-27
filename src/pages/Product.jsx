@@ -4,10 +4,10 @@ import { external, findProduct, priceRequest, waLink } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import SectionHead from "../components/SectionHead.jsx";
+import SizePicker from "../components/SizePicker.jsx";
 import ZoomPhoto from "../components/ZoomPhoto.jsx";
 import Listing from "./Listing.jsx";
 
-const RING_SIZES = Array.from({ length: 24 }, (_, i) => String(i + 7));
 const DESCRIPTION = "Each piece is made in silver and finished by hand. Choose your size, tell us if it is a gift, and we will prepare it for you.";
 
 export default function Product({ id, onAdd }) {
@@ -28,14 +28,7 @@ export default function Product({ id, onAdd }) {
         <div className="info">
           <h1>{product.name}</h1>
           <p className="price">{SHOP.priceText}</p>
-          {product.type === "ring" && (
-            <label>Ring size
-              <select value={size} onChange={e => setSize(e.target.value)}>
-                <option value="">Not sure, help me choose</option>
-                {RING_SIZES.map(s => <option key={s}>{s}</option>)}
-              </select>
-            </label>
-          )}
+          <SizePicker product={product} value={size} onChange={setSize} />
           <button type="button" className="btn dark" onClick={() => onAdd(id, size)}>Add to enquiry bag</button>
           <a className="btn wabtn" href={waLink(priceRequest([{ id, size }]))} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
           <details open><summary>Description</summary><p>{product.description || DESCRIPTION}</p></details>
