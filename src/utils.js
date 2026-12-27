@@ -17,6 +17,7 @@ export const inCollection = id => PRODUCTS.filter(p =>
   (id === "new" && p.isNew) ||
   (id === "sale" && p.sale) ||
   (id === "colour" && p.colour) ||
+  (id === "men" && p.men) ||
   p.collection === id
 );
 

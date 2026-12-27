@@ -59,7 +59,7 @@ const ColourEdit = () => (
   <section className="dark-bg edit">
     <div>
       <h2>The Colour edit</h2>
-      <p>Blue, pink and red stones, for the days that need a little more.</p>
+      <p>Blue, pink and purple stones, for the days that need a little more.</p>
       <a className="btn line" href="#/c/colour">View the edit</a>
     </div>
     <div className="edit-items">
@@ -110,6 +110,7 @@ export default function Home() {
       <Collections />
       <Gallery />
       <ProductSlider title="New Arrivals" collection="new" />
+      <ProductSlider title="For Men" collection="men" />
       <ColourEdit />
       <ProductSlider title="Monthly Sale" collection="sale" />
       <Reel />
