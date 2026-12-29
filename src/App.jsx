@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useBag, useReveal, useRoute } from "./hooks.js";
 import { collectionName, external, inCollection, waLink } from "./utils.js";
+import { COLLECTIONS } from "./data/shop.js";
 import { arrive } from "./history.js";
 import BackLink from "./components/BackLink.jsx";
 import Header from "./components/Header.jsx";
@@ -39,7 +40,7 @@ export default function App() {
   };
 
   const pages = {
-    c: () => <Listing title={collectionName(arg)} items={inCollection(arg)} />,
+    c: () => <Listing title={collectionName(arg)} note={COLLECTIONS.find(c => c.id === arg)?.note} items={inCollection(arg)} />,
     p: () => <Product key={arg} id={arg} onAdd={addToBag} />,
     search: () => <Search key={arg} query={arg} />,
     contact: () => <Contact />
@@ -55,7 +56,7 @@ export default function App() {
         {render()}
       </main>
       <Footer />
-      <MenuDrawer open={drawer === "menu"} onClose={() => setDrawer(null)} />
+      <MenuDrawer current={page === "c" ? arg : ""} open={drawer === "menu"} onClose={() => setDrawer(null)} />
       <EnquiryBag open={drawer === "bag"} onClose={() => setDrawer(null)} items={bag.items} onRemove={bag.remove} />
       <a className="wa" href={waLink("Hi! I am interested in your jewellery.")} {...external} aria-label="Chat on WhatsApp"><WhatsAppIcon /></a>
       <div id="toast" role="status" className={toast.show ? "on" : ""}>{toast.text}</div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { CloseIcon } from "./Icons.jsx";
 
-export default function Drawer({ title, side, open, onClose, children }) {
+export default function Drawer({ title, side, open, onClose, head, children }) {
   const dialog = useRef();
   useEffect(() => {
     if (open && !dialog.current.open) dialog.current.showModal();
@@ -12,7 +12,7 @@ export default function Drawer({ title, side, open, onClose, children }) {
     <dialog ref={dialog} className={`drawer ${side}`} aria-label={title} onClose={onClose}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="dhead">
-        <h2>{title}</h2>
+        {head ?? <h2>{title}</h2>}
         <button type="button" aria-label="Close" onClick={onClose}><CloseIcon /></button>
       </div>
       {children}

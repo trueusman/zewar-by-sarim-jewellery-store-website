@@ -13,7 +13,7 @@ const SAMPLES = import.meta.env.DEV ? [
   { rating: 5, product: "solitaire-ring", name: "Ayesha K.", city: "Karachi", text: "I was not sure about my size, so they helped me on WhatsApp first. The ring fits perfectly and the stone catches the light beautifully." },
   { rating: 5, product: "snake-ring", name: "Hamza R.", city: "Karachi", text: "Heavier than I expected, in a good way. The detail on the scales is really clean." },
   { rating: 4, product: "flower-set", name: "Maryam S.", city: "Karachi", text: "Bought it for my sister's nikah. The set looked lovely with her dress. Delivery took a little longer than I hoped, but they kept me updated." },
-  { rating: 5, product: "cuban-chain", name: "Bilal A.", city: "Karachi", text: "Simple, solid and sits flat. I wear it every day." },
+  { rating: 5, product: "curb-bracelet", name: "Bilal A.", city: "Karachi", text: "Simple, solid and sits flat. I wear it every day." },
   { rating: 5, product: "blue-studs", name: "Zainab M.", city: "Karachi", text: "Small but they sparkle. A gift for my mother and she has not taken them off." },
   { rating: 4, product: "beaded-bracelet", name: "Hira T.", city: "Karachi", text: "The slider makes it easy to adjust. I would love a slightly thicker version too." }
 ].map(review => ({ ...review, sample: true })) : [];

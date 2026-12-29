@@ -7,12 +7,13 @@ export default function SizePicker({ product, value, onChange }) {
   const sizes = SIZES[product.type];
   if (!sizes) return null;
   const { label, options } = sizes;
+  const weighs = product.grams || product.weight;
 
   if (options.length > FEW) return (
     <label>{label}
       <select value={value} onChange={e => onChange(e.target.value)}>
         <option value="">{SHOP.noSizeText}</option>
-        {options.map(size => <option key={size} value={size}>{size}{product.grams && ` / ${weightText(product, size)}`}</option>)}
+        {options.map(size => <option key={size} value={size}>{size}{weighs && ` / ${weightText(product, size)}`}</option>)}
       </select>
     </label>
   );
@@ -23,7 +24,7 @@ export default function SizePicker({ product, value, onChange }) {
       {["", ...options].map(size => (
         <label key={size}>
           <input type="radio" name="size" value={size} checked={value === size} onChange={() => onChange(size)} />
-          <span>{size || SHOP.noSizeText}{size && product.grams && <small>{weightText(product, size)}</small>}</span>
+          <span>{size || SHOP.noSizeText}{size && weighs && <small>{weightText(product, size)}</small>}</span>
         </label>
       ))}
     </fieldset>

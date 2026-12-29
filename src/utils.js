@@ -34,7 +34,8 @@ const SPREAD = 0.18;
 const measure = size => parseFloat(size.split(" / ").at(-1));
 const roundGrams = grams => grams < 4 ? Math.round(grams * 2) / 2 : Math.round(grams);
 
-export const weightText = ({ type, grams, fixedGrams = 0 }, size) => {
+export const weightText = ({ type, grams, fixedGrams = 0, weight }, size) => {
+  if (weight) return weight;
   if (!grams) return "";
   const { usual, options } = SIZES[type] ?? {};
   const at = option => option ? fixedGrams + (grams - fixedGrams) * measure(option) / measure(usual) : grams;

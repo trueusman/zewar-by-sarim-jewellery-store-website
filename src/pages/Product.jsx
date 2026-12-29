@@ -13,6 +13,7 @@ const DESCRIPTION = "Each piece is made in silver and finished by hand. Choose y
 export default function Product({ id, onAdd }) {
   const [size, setSize] = useState("");
   const product = findProduct(id);
+  const weight = product && weightText(product, size);
   if (!product) return <Listing title="Product not found" items={[]} />;
 
   return (
@@ -27,9 +28,9 @@ export default function Product({ id, onAdd }) {
           <a className="btn wabtn" href={waLink(priceRequest([{ id, size }]))} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
           <details open>
             <summary>Description</summary>
-            {product.grams && <p aria-live="polite"><b>Weight{size && ` in ${size}`}: {weightText(product, size)}{!size && ", depending on the size"}</b></p>}
+            {weight && <p aria-live="polite"><b>Weight{size && ` in ${size}`}: {weight}{!size && !product.weight && ", depending on the size"}</b></p>}
             {product.description && <p>{product.description}</p>}
-            <p>{DESCRIPTION}{product.grams && " We will confirm the exact weight with the price."}</p>
+            <p>{DESCRIPTION}{weight && " We will confirm the exact weight with the price."}</p>
           </details>
           {product.wear && <details open>
             <summary>How to wear it</summary>
