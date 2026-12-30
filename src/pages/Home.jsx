@@ -1,14 +1,19 @@
 import { SHOP, COLLECTIONS } from "../data/shop.js";
 import { useDrift } from "../drift.js";
-import { external, inCollection, waLink } from "../utils.js";
+import { inCollection } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
+import CustomDesign from "../components/CustomDesign.jsx";
+import Gallery from "../components/Gallery.jsx";
 import Hero from "../components/Hero.jsx";
+import Perks from "../components/Perks.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import ProductSlider from "../components/ProductSlider.jsx";
 import Reel from "../components/Reel.jsx";
 import Reviews from "../components/Reviews.jsx";
 import SectionHead from "../components/SectionHead.jsx";
+import Stones from "../components/Stones.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 /* one photo per collection, without repeating a product where possible */
 function collectionTiles() {
@@ -45,22 +50,12 @@ const Collections = () => {
   );
 };
 
-const Gallery = () => (
-  <section className="wrap">
-    <SectionHead title="Picked for you" />
-    <div className="mosaic">
-      {SHOP.gallery.map(({ image, focus, label, link }) => (
-        <a key={label} href={`#/c/${link}`}><img src={image} alt="" loading="lazy" style={focus ? { objectPosition: focus } : undefined} /><span>{label}</span></a>
-      ))}
-    </div>
-  </section>
-);
-
 const ColourEdit = () => (
   <section className="dark-bg edit">
     <div>
       <h2>The Colour edit</h2>
       <p>Blue, green, pink and purple stones, for the days that need a little more.</p>
+      <Stones />
       <a className="btn line" href="#/c/colour">View the edit</a>
     </div>
     <div className="edit-items">
@@ -76,20 +71,9 @@ const MessageUs = () => (
       <p className="script">with elegance</p>
       <h2>Found something<br />you love?</h2>
       <p>Send us the piece on WhatsApp and we will share the price, sizes and delivery details.</p>
-      <a className="btn light" href={waLink("Hi! I would like to know more about your jewellery.")} {...external}><WhatsAppIcon />Message us</a>
+      <WhatsAppLink className="btn light" text="Hi! I would like to know more about your jewellery."><WhatsAppIcon />Message us</WhatsAppLink>
     </div>
     <div className="side"><img src={SHOP.rightImage} alt="" loading="lazy" /></div>
-  </section>
-);
-
-const CustomDesign = () => (
-  <section className="duo">
-    <div className="side"><img src={SHOP.collarImage} alt="" loading="lazy" /></div>
-    <div className="dark-bg">
-      <h2>Have a design in mind?</h2>
-      <p>Share a photo or an idea with us. We will tell you what is possible before anything is made.</p>
-      <a className="btn line" href={waLink("Hi! I have a custom design in mind.")} {...external}><WhatsAppIcon />Ask about a custom piece</a>
-    </div>
   </section>
 );
 
@@ -105,6 +89,7 @@ export default function Home() {
       <ProductSlider title="Monthly Sale" collection="sale" />
       <Reel />
       <MessageUs />
+      <Perks />
       <CustomDesign />
       <Reviews />
     </>

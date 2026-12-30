@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "./Icons.jsx";
 import GoogleReviews from "./GoogleReviews.jsx";
 import ProductImage from "./ProductImage.jsx";
 import SectionHead from "./SectionHead.jsx";
+import SlidingTitle from "./SlidingTitle.jsx";
 
 /* Made-up reviews and names, only to see the design while working on the site (npm run dev).
    The live site never shows them: it only shows the real ones in SHOP.reviews. */
@@ -103,23 +104,26 @@ const FewReviews = ({ reviews }) => {
 
 export default function Reviews() {
   const reviews = SHOP.reviews.length > 0 ? SHOP.reviews : SAMPLES;
+  const google = Boolean(SHOP.googleWidget);
+  const ask = (
+    <div className="review-ask">
+      <div>
+        <h3>Bought a piece from us?</h3>
+        <p>{SHOP.googleReview ? "Tell others how it looks and feels, or read what customers say on Google." : "Tell us how it looks and feels. With your permission, we will share your words here."}</p>
+      </div>
+      {SHOP.googleReview
+        ? <div className="review-links">
+            <a className="btn dark" href={SHOP.googleReview} {...external}>Review us on Google</a>
+            <a href={SHOP.googleReviews} {...external}>Read our Google reviews</a>
+          </div>
+        : <a className="btn wabtn" href={ASK} {...external}><WhatsAppIcon />Write a review</a>}
+    </div>
+  );
   return (
     <section className="wrap">
-      {SHOP.googleWidget
-        ? <><SectionHead title="Customer reviews" /><GoogleReviews /></>
-        : reviews.length >= 3 ? <MovingReviews reviews={reviews} /> : <FewReviews reviews={reviews} />}
-      <div className="review-ask">
-        <div>
-          <h3>Bought a piece from us?</h3>
-          <p>{SHOP.googleReview ? "Tell others how it looks and feels, or read what customers say on Google." : "Tell us how it looks and feels. With your permission, we will share your words here."}</p>
-        </div>
-        {SHOP.googleReview
-          ? <div className="review-links">
-              <a className="btn dark" href={SHOP.googleReview} {...external}>Review us on Google</a>
-              <a href={SHOP.googleReviews} {...external}>Read our Google reviews</a>
-            </div>
-          : <a className="btn wabtn" href={ASK} {...external}><WhatsAppIcon />Write a review</a>}
-      </div>
+      {google
+        ? <><SlidingTitle title="Customer reviews" /><GoogleReviews />{ask}</>
+        : <>{reviews.length >= 3 ? <MovingReviews reviews={reviews} /> : <FewReviews reviews={reviews} />}{ask}</>}
     </section>
   );
 }

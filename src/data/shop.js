@@ -44,16 +44,47 @@ export const SHOP = {
   leftImage: dummy("1611652022419-a9419f74343d", 1000),                   // two tall photos beside "Made for you"
   rightImage: dummy("1600721391776-b5cd0e0048f9", 1000),
   collarImage: dummy("1506630448388-4e683c67ddb0", 1200),
-  gallery: [                       // "Picked for you": first one is the big photo
-    { image: pexels(19647000, 1200), focus: "50% 45%", label: "Necklaces", link: "necklaces" },
-    { image: dummy("1596944924616-7b38e7cfac36"), label: "Bracelets", link: "bracelets" },
-    { image: dummy("1535632066927-ab7c9ab60908"), label: "Earrings", link: "earrings" },
-    { image: dummy("1605100804763-247f67b3557e"), label: "Rings", link: "rings" },
-    { image: dummy("1598560917505-59a3ad559071"), label: "Pendants", link: "necklaces" }
+  /* "Picked for you": whole sets, one after the other. id: the product the photos lead to (link: another one).
+     The first photo shows the full set; 4 or 5 photos each. focus: which part shows when the photo is open.
+     closed: where the piece is from the left, so it is still seen when the photo is only a narrow strip */
+  gallery: [
+    { id: "flower-set", name: "Flower crystal", photos: [
+      { image: pexels(31459472), focus: "50% 45%", closed: "42%", label: "Full set" },
+      { image: pexels(31459471), focus: "50% 64%", closed: "50%", label: "Necklace" },
+      { image: pexels(31459470), focus: "50% 36%", closed: "46%", label: "Ring" },
+      { image: pexels(31459468), focus: "50% 54%", closed: "31%", label: "Earrings" },
+      { image: pexels(31459469), focus: "50% 46%", closed: "42%", label: "Bracelet" }
+    ] },
+    { id: "vine-set", name: "Blue vine", photos: [
+      { image: "images/products/vine-set-1.jpg", focus: "50% 55%", closed: "50%", label: "Full set" },
+      { image: "images/products/vine-set-2.jpg", focus: "50% 50%", closed: "50%", label: "Necklace" },
+      { image: "images/products/vine-ring-1.jpg", focus: "50% 50%", closed: "53%", label: "Ring", link: "vine-ring" },
+      { image: "images/products/vine-set-3.jpg", focus: "50% 55%", closed: "46%", label: "Earrings" }
+    ] },
+    { id: "black-stone-set", name: "Black stone", photos: [
+      { image: pexels(20719544), focus: "50% 62%", closed: "47%", label: "Full set" },
+      { image: "images/dummy/black-stone-set-necklace.jpg", focus: "50% 50%", closed: "52%", label: "Necklace" },
+      { image: "images/dummy/black-stone-set-earrings.jpg", focus: "50% 50%", closed: "80%", label: "Earrings" },
+      { image: "images/dummy/black-stone-set-tikka.jpg", focus: "50% 40%", closed: "72%", label: "Maang tikka" }
+    ] }
   ],
   /* customer reviews: real ones only, with the customer's permission. product is the id of the piece (optional)
        { name: "...", city: "...", rating: 5, product: "snake-ring", text: "..." } */
-  reviews: []
+  reviews: [],
+  /* The stone game: a visitor cracks a stone and finds a discount. One stone for each browser.
+       on: false hides the whole game            wait: seconds before the small card comes up
+       days: how long the discount can be used
+       discounts: chance is how many out of 100 visitors find it */
+  game: {
+    on: true, wait: 10, days: 7,
+    discounts: [
+      { percent: 10, chance: 45 },
+      { percent: 15, chance: 28 },
+      { percent: 20, chance: 15 },
+      { percent: 25, chance: 8 },
+      { percent: 30, chance: 4 }
+    ]
+  }
 };
 
 /* note: a line under the title of that page (optional) */
@@ -90,7 +121,7 @@ export const SIZES = {
    The first four are the ones seen first, so keep them different from each other. Use the ids from PRODUCTS below. */
 export const NEW_ARRIVALS = [
   "vine-set", "turkish-fan-necklace", "leaf-ring", "flower-link-bracelet",
-  "green-square-necklace", "vine-ring", "pearl-stone-necklace", "blue-studs",
+  "red-cross-kara", "three-tone-hoops", "green-square-necklace", "vine-ring", "pearl-stone-necklace", "blue-studs",
   "black-stone-set", "turquoise-square-necklace", "teardrop-bracelet", "turkish-drop-necklace"
 ];
 
@@ -114,6 +145,11 @@ export const PRODUCTS = [
     description: "A four-petal flower set with clear stones, joined by twisted links and four small flowers. The chain at the back has extra links to adjust the length." },
   { id: "vine-set", name: "Blue Stone Vine Set", collection: "sets", type: "set", weight: "25 to 28 g", detail: "50% 58%", ...own("vine-set"), colour: true,
     description: "A pendant and matching drop earrings. Curved vines hold a deep blue pear-shaped stone, with small clear stones on the leaves and a clear drop below." },
+  { id: "red-cross-kara", name: "Red Stone Cross Kara", tags: "ruby", collection: "bracelets", type: "bangle", weight: "22 to 26 g", detail: "52% 42%", ...own("red-cross-kara"), colour: true,
+    description: "A wide kara with rows of round red stones that cross over panels filled with small clear stones. It opens at a folding clasp, so it goes on without pushing it over the hand.",
+    wear: "It is wide and full of stones, so wear it alone on one wrist." },
+  { id: "three-tone-hoops", name: "Three Tone Engraved Hoops", tags: "gold rose pink white", collection: "earrings", type: "hoops", weight: "3 to 4 g", detail: "73% 50%", ...own("three-tone-hoops"),
+    description: "Wide, softly waved hoops with stars and fine lines cut into the metal. The colour changes from rose to gold to silver, and the inside is polished. They close with a hinged hook." },
   { id: "vine-ring", name: "Blue Stone Vine Ring", collection: "rings", type: "ring", weight: "4 to 6 g", detail: "53% 45%", ...own("vine-ring"), colour: true,
     description: "Vines and leaves wrap around a deep blue pear-shaped stone, with small clear stones along the leaves. It matches our Blue Stone Vine Set." },
   { id: "leaf-ring", name: "Green Stone Leaf Ring", tags: "gold", collection: "rings", type: "ring", weight: "5 to 7 g", detail: "56% 27%", ...own("leaf-ring"), colour: true,

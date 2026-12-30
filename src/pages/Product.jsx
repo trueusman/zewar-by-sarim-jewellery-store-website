@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Prize } from "../game.js";
 import { SHOP } from "../data/shop.js";
-import { alsoLike, external, findProduct, priceRequest, waLink, weightText } from "../utils.js";
+import { alsoLike, dayText, findProduct, priceRequest, weightText } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import HeartButton from "../components/HeartButton.jsx";
 import ProductCard from "../components/ProductCard.jsx";
@@ -8,11 +9,13 @@ import SectionHead from "../components/SectionHead.jsx";
 import SizePicker from "../components/SizePicker.jsx";
 import ZoomPhoto from "../components/ZoomPhoto.jsx";
 import Listing from "./Listing.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 const DESCRIPTION = "Each piece is made in silver and finished by hand. Choose your size, tell us if it is a gift, and we will prepare it for you.";
 
 export default function Product({ id, onAdd }) {
   const [size, setSize] = useState("");
+  const prize = useContext(Prize);
   const product = findProduct(id);
   const weight = product && weightText(product, size);
   if (!product) return <Listing title="Product not found" items={[]} />;
@@ -26,7 +29,8 @@ export default function Product({ id, onAdd }) {
           <p className="price">{SHOP.priceText}</p>
           <SizePicker product={product} value={size} onChange={setSize} />
           <button type="button" className="btn dark" onClick={() => onAdd(id, size)}>Add to enquiry bag</button>
-          <a className="btn wabtn" href={waLink(priceRequest([{ id, size }]))} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
+          <WhatsAppLink className="btn wabtn" text={priceRequest([{ id, size }])}><WhatsAppIcon />DM us on WhatsApp</WhatsAppLink>
+          {prize && <p className="bag-prize">Your {prize.percent}% discount is added to the message. Valid until {dayText(prize.until)}.</p>}
           <HeartButton id={id} text />
           <details open>
             <summary>Description</summary>

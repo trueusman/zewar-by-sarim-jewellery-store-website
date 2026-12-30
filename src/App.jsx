@@ -1,8 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useBag, useReveal, useRoute, useSaved } from "./hooks.js";
-import { collectionName, external, findProduct, inCollection, waLink } from "./utils.js";
-import { COLLECTIONS } from "./data/shop.js";
+import { collectionName, findProduct, inCollection } from "./utils.js";
+import { COLLECTIONS, SHOP } from "./data/shop.js";
+import { flyToBag } from "./motion.js";
 import { arrive } from "./history.js";
+import { Prize, useGame } from "./game.js";
 import BackLink from "./components/BackLink.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -10,17 +12,24 @@ import MenuDrawer from "./components/MenuDrawer.jsx";
 import EnquiryBag from "./components/EnquiryBag.jsx";
 import { Saved } from "./components/HeartButton.jsx";
 import { WhatsAppIcon } from "./components/Icons.jsx";
+import WhatsAppLink from "./components/WhatsAppLink.jsx";
+import StoneCard from "./components/StoneCard.jsx";
 import Home from "./pages/Home.jsx";
 import Listing from "./pages/Listing.jsx";
 import Product from "./pages/Product.jsx";
 import Search from "./pages/Search.jsx";
 import Contact from "./pages/Contact.jsx";
 
+const StoneGame = lazy(() => import("./components/StoneGame.jsx"));  // fetched only when somebody plays
+
 export default function App() {
   const { page, arg } = useRoute();
   const bag = useBag();
   const saved = useSaved();
-  const [drawer, setDrawer] = useState(null); // "menu", "bag" or null
+  const game = useGame();
+  const [drawer, setDrawer] = useState(null); // "menu", "bag", "game" or null
+  const shut = name => setDrawer(now => now === name ? null : now);  // a closing drawer must not close the next one
+  const play = SHOP.game.on ? () => setDrawer("game") : null;
   const [toast, setToast] = useState({ text: "", show: false });
   const timer = useRef();
   const main = useRef();
@@ -36,7 +45,9 @@ export default function App() {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const addToBag = (id, size) => {
-    setToast({ text: bag.add(id, size) ? "Added to your bag" : "Already in your bag", show: true });
+    const added = bag.add(id, size);
+    if (added) flyToBag(findProduct(id).image, main.current.querySelector(".info .btn.dark"));
+    setToast({ text: added ? "Added to your bag" : "Already in your bag", show: true });
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(t => ({ ...t, show: false })), 2200);
   };
@@ -46,24 +57,26 @@ export default function App() {
     p: () => <Product key={arg} id={arg} onAdd={addToBag} />,
     search: () => <Search key={arg} query={arg} />,
     saved: () => <Listing title="Saved" items={saved.ids.map(findProduct)}
-      empty={<p className="empty">Nothing saved yet. Press the heart on a piece to keep it here. <a href="#/c/all">See all jewellery</a></p>} />,
+      empty={<p className="empty">Nothing saved yet. Open a piece and press Save to keep it here. <a href="#/c/all">See all jewellery</a></p>} />,
     contact: () => <Contact />
   };
   const render = Object.hasOwn(pages, page) ? pages[page] : () => <Home />;
 
   return (
-    <Saved.Provider value={saved}>
+    <Saved.Provider value={saved}><Prize.Provider value={game.usable}>
       <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current.focus(); }}>Skip to content</a>
       <Header page={page} arg={arg} bagCount={bag.items.length} savedCount={saved.ids.length} onOpen={setDrawer} />
       <main id="main" tabIndex={-1} ref={main}>
         {page !== "" && <BackLink page={page} arg={arg} />}
         {render()}
       </main>
-      <Footer />
-      <MenuDrawer current={page === "c" ? arg : ""} open={drawer === "menu"} onClose={() => setDrawer(null)} />
-      <EnquiryBag open={drawer === "bag"} onClose={() => setDrawer(null)} items={bag.items} onRemove={bag.remove} />
-      <a className="wa" href={waLink("Hi! I am interested in your jewellery.")} {...external} aria-label="Chat on WhatsApp"><WhatsAppIcon /></a>
+      <Footer onPlay={play} />
+      <MenuDrawer current={page === "c" ? arg : ""} open={drawer === "menu"} onPlay={play} onClose={() => shut("menu")} />
+      <EnquiryBag open={drawer === "bag"} onClose={() => shut("bag")} items={bag.items} onRemove={bag.remove} />
+      {SHOP.game.on && !game.prize && !game.cardHidden && <StoneCard busy={!!drawer} onPlay={play} onHide={game.hideCard} />}
+      {drawer === "game" && <Suspense><StoneGame game={game} onClose={() => { game.hideCard(); setDrawer(null); }} /></Suspense>}
+      <WhatsAppLink className="wa" text="Hi! I am interested in your jewellery." aria-label="Chat on WhatsApp"><WhatsAppIcon /></WhatsAppLink>
       <div id="toast" role="status" className={toast.show ? "on" : ""}>{toast.text}</div>
-    </Saved.Provider>
+    </Prize.Provider></Saved.Provider>
   );
 }

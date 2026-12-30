@@ -1,14 +1,13 @@
 import { flushSync } from "react-dom";
 import { SHOP } from "../data/shop.js";
 import { useScrolled } from "../hooks.js";
+import { calm } from "../motion.js";
 import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import NetworkNotice from "./NetworkNotice.jsx";
 import WideHeader from "./WideHeader.jsx";
 
 /* where the big photo has gone behind the header */
 const heroEnd = () => (document.querySelector(".hero")?.offsetHeight ?? 0) - document.getElementById("header").offsetHeight;
-
-const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* the search icon on phones: the search page glides in with the cursor already in the field.
    All in one step, because iPhones open the keyboard only during the tap itself. */

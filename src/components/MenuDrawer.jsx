@@ -1,13 +1,17 @@
+import { useContext } from "react";
+import { Prize } from "../game.js";
 import { COLLECTIONS, SHOP } from "../data/shop.js";
-import { external, inCollection, NAV, waLink } from "../utils.js";
+import { external, inCollection, NAV } from "../utils.js";
 import Drawer from "./Drawer.jsx";
 import { ArrowIcon, CloseIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";
 import SearchBox from "./SearchBox.jsx";
+import WhatsAppLink from "./WhatsAppLink.jsx";
 
 const LISTS = NAV.filter(link => !COLLECTIONS.some(c => c.id === link.id));  // Shop All, New Arrivals, Monthly Sale
 
-export default function MenuDrawer({ open, onClose, current }) {
+export default function MenuDrawer({ open, onClose, onPlay, current }) {
+  const prize = useContext(Prize);
   const here = id => id === current ? "page" : undefined;
 
   return (
@@ -30,7 +34,8 @@ export default function MenuDrawer({ open, onClose, current }) {
         </div>
       </nav>
       <div className="menu-foot">
-        <a className="btn line" href={waLink("Hi! I have a question about your jewellery.")} {...external}><WhatsAppIcon />Chat on WhatsApp</a>
+        {onPlay && <button className="menu-game" onClick={onPlay}><img src="/images/stones/rough.webp" alt="" width="56" height="56" loading="lazy" />{prize ? `Your discount: ${prize.percent}% off` : "Crack the stone, find a discount"}</button>}
+        <WhatsAppLink className="btn line" text="Hi! I have a question about your jewellery."><WhatsAppIcon />Chat on WhatsApp</WhatsAppLink>
         <p>{SHOP.address}</p>
         <p className="menu-links">
           <a href="#/saved" onClick={onClose}>Saved</a>

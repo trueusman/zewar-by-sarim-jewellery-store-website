@@ -1,6 +1,7 @@
 import { SHOP } from "../data/shop.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import { external, waLink } from "../utils.js";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export default function Contact() {
   return (
@@ -8,7 +9,7 @@ export default function Contact() {
       <h1>Contact us</h1>
       <p>For prices, orders and custom pieces, send us a message on WhatsApp.</p>
       <p className="number">{SHOP.whatsappDisplay}</p>
-      <a className="btn wabtn" href={waLink("Hi! I have a question about your jewellery.")} {...external}><WhatsAppIcon />Open WhatsApp</a>
+      <WhatsAppLink className="btn wabtn" text="Hi! I have a question about your jewellery."><WhatsAppIcon />Open WhatsApp</WhatsAppLink>
       {SHOP.email && <p>Or email us at <a className="email" href={`mailto:${SHOP.email}`}>{SHOP.email}</a></p>}
       {SHOP.address && <div className="visit">
         <h2>Visit our workshop</h2>

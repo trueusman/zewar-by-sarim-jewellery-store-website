@@ -47,6 +47,11 @@ export const collectionName = id =>
 
 export const itemLabel = ({ id, size }) => findProduct(id).name + (size ? ` (size ${size})` : "");
 
+/* what a visitor found in the stone game, as it is written to Sarim */
+export const dayText = time => new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+export const discountText = ({ percent, code, until }) =>
+  `My discount: ${percent}% off any piece\nCode: ${code}\nValid until: ${dayText(until)}`;
+
 /* WhatsApp links can only carry text, so each piece gets a link that shows its photo */
 export const priceRequest = items =>
   "Hi! Please share the price of:\n\n" +

@@ -1,0 +1,48 @@
+/* The look of the Google reviews. GoogleReviews.jsx puts this inside the Elfsight widget.
+   Only the es-… names are used: the other class names change when Elfsight updates.
+   The "Free Google Reviews Widget" link belongs to the free plan and stays as it is. */
+.es-widget-background-content{padding:0!important}
+.es-review-container,.es-review-background-container,.es-review-container .es-background-container{border-radius:0!important;box-shadow:none!important}
+/* the cards stay in the middle while there are only one or two */
+.es-grid-layout{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),380px))!important;justify-content:center!important;gap:20px!important}
+.es-review-background-container{padding:28px!important;background:#fff!important;border:1px solid var(--line)!important}
+.es-review-author-name{font:400 20px/1.3 var(--label)!important;letter-spacing:.02em;color:var(--ink)!important}
+.es-review-info-date{font:400 17px/1.3 var(--text)!important;color:var(--steel)!important;opacity:1!important}
+.es-text-shortener,.es-review-content-text-container{font:400 21px/1.5 var(--text)!important;color:var(--ink)!important;text-wrap:pretty}
+.es-rating-item-filled svg,.es-rating-item-filled svg *{fill:var(--ink)!important;color:var(--ink)!important}
+.es-rating-item-unfilled svg,.es-rating-item-unfilled svg *{fill:var(--chandi)!important;color:var(--chandi)!important}
+.es-verified-badge{display:none!important}
+.es-review-content{margin-top:12px!important}
+.es-reviews-images-container{display:flex!important;flex-wrap:wrap;gap:10px!important}
+.es-reviews-images-container>.es-reviews-images-image-container{flex:none!important;width:120px!important;height:120px!important}
+.es-reviews-images-image-container,.es-reviews-images-image,.es-reviews-images-skeleton{border-radius:0!important}
+@media(max-width:460px){.es-review-background-container{padding:24px!important}}
+
+/* ---------- how a card arrives: it opens from the middle, the stars light up one by one,
+   the words and the photo follow, and a silver light passes over it once ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .es-review-container{--ease:cubic-bezier(.22,.8,.25,1)}
+  .es-review-container:not([data-in]){opacity:0}
+  .es-review-container[data-in]{animation:z-open 1s var(--ease) both}
+  .es-review-container[data-in] .es-review-author-block-container{animation:z-fade .6s .45s ease both}
+  .es-review-container[data-in] .es-rating-item-filled svg{animation:z-star .5s var(--ease) both;animation-delay:calc(.7s + var(--n,0)*.13s)}
+  .es-rating-item:nth-child(2){--n:1}.es-rating-item:nth-child(3){--n:2}.es-rating-item:nth-child(4){--n:3}.es-rating-item:nth-child(5){--n:4}
+  .es-review-container[data-in] .es-review-content{animation:z-words .9s 1.25s var(--ease) both}
+  .es-reviews-images-container>.es-reviews-images-image-container{overflow:hidden}
+  .es-review-container[data-in] .es-reviews-images-container{animation:z-photo .9s 1.5s var(--ease) both}
+  .es-review-container[data-in] .es-reviews-images-image{animation:z-zoom 1.4s 1.5s var(--ease) backwards}
+  .es-review-background-container{position:relative;overflow:hidden}
+  .es-review-background-container:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#0000 38%,#c3c9d38c 48%,#fffc 51%,#c3c9d38c 54%,#0000 64%);transform:translateX(-101%)}
+  .es-review-container[data-in] .es-review-background-container:after{animation:z-light 1.5s 2.2s cubic-bezier(.45,0,.25,1) both}
+}
+@keyframes z-open{from{clip-path:inset(0 50%);opacity:0}30%{opacity:1}to{clip-path:inset(0)}}
+@keyframes z-fade{from{opacity:0}}
+@keyframes z-star{from{opacity:0;transform:scale(.3) rotate(-70deg)}60%{opacity:1;transform:scale(1.25)}}
+@keyframes z-words{from{opacity:0;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes z-photo{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes z-zoom{from{transform:scale(1.3)}}
+@keyframes z-light{to{transform:translateX(101%)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .es-reviews-images-image{transition:transform .6s cubic-bezier(.22,.8,.25,1)}
+  .es-reviews-images-image-container:hover .es-reviews-images-image{transform:scale(1.08)}
+}

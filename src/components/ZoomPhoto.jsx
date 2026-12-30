@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLight } from "../light.js";
 import { SearchIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";
 
@@ -24,11 +25,13 @@ export default function ZoomPhoto({ product }) {
   const [sharp, setSharp] = useState({});
   const [loadAll, setLoadAll] = useState(false);
 
-  /* the first photo gets the connection to itself */
+  /* the first photo gets the connection to itself; on slow internet the others wait for a tap */
+  const light = useLight();
   useEffect(() => {
+    if (light) return;
     const timer = setTimeout(() => setLoadAll(true), 1200);
     return () => clearTimeout(timer);
-  }, []);
+  }, [light]);
 
   if (!product.image) return <div className="pic big"><ProductImage product={product} /></div>;
 

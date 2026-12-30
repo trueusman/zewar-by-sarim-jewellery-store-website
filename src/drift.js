@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { useLight } from "./light.js";
+import { calm } from "./motion.js";
 
 /* Makes a row of photos or cards drift slowly in an endless loop that can be dragged or swiped.
+   It stands still on slow internet, because every new photo has to be fetched; the visitor can still press Play.
    It rests while the mouse is on it, a photo has keyboard focus, or it is off screen.
    pace: pixels per second, above 0 moves right      gap: space between photos
    fromLeft: first photo starts at the left          scene: draws more than the row itself (chain.js)
@@ -8,7 +11,9 @@ import { useEffect, useRef, useState } from "react";
    It gives back slide(1) or slide(-1), which moves the row one card right or left and then rests for a moment. */
 export function useDrift({ pace, gap, fromLeft = false, scene, item = "a", hold = false }) {
   const stage = useRef();
-  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const light = useLight();
+  const [choice, setChoice] = useState(null);  // what the visitor pressed: true is Pause, false is Play
+  const paused = choice ?? (light || calm());
   const pausedRef = useRef(paused);
   const slideRef = useRef();
   pausedRef.current = paused || hold;
@@ -121,5 +126,5 @@ export function useDrift({ pace, gap, fromLeft = false, scene, item = "a", hold 
     };
   }, [pace, gap, fromLeft, scene, item]);
 
-  return { stage, paused, toggle: () => setPaused(!paused), slide: direction => slideRef.current(direction) };
+  return { stage, paused, toggle: () => setChoice(!paused), slide: direction => slideRef.current(direction) };
 }

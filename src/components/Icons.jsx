@@ -4,6 +4,7 @@ const Icon = ({ children }) => (
 
 export const MenuIcon = () => <Icon><path d="M4 8h16M4 16h16" /></Icon>;
 export const CloseIcon = () => <Icon><path d="M5 5l14 14M19 5L5 19" /></Icon>;
+export const SoundIcon = ({ off }) => <Icon><path d={"M4 9.5v5h3.500L12 18.500v-13L7.500 9.500H4z" + (off ? "M16 9.500l5 5M21 9.500l-5 5" : "M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11")} /></Icon>;
 export const SearchIcon = () => <Icon><circle cx="11" cy="11" r="6" /><path d="M16 16l5 5" /></Icon>;
 export const HeartIcon = () => <Icon><path d="M12 20S4 15.2 4 9.4A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8 2.2C20 15.2 12 20 12 20z" /></Icon>;
 export const ArrowIcon = () => <Icon><path d="M4 12h16m-6-6 6 6-6 6" /></Icon>;

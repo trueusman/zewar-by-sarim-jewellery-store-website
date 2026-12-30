@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { changePage } from "./motion.js";
 import { findProduct } from "./utils.js";
 
 /* "#/p/pink-ring" -> { page: "p", arg: "pink-ring" } */
@@ -11,8 +12,16 @@ function readHash() {
 
 export function useRoute() {
   const [route, setRoute] = useState(readHash);
+  const shown = useRef(route);
   useEffect(() => {
-    const update = () => setRoute(readHash());
+    const update = e => {
+      const from = shown.current, to = readHash();
+      if (from.page === to.page && from.arg === to.arg) return;
+      shown.current = to;
+      /* the search icon announces its own move and draws it at once (Header.jsx) */
+      if (e.isTrusted) changePage(from, to, () => setRoute(readHash()));
+      else setRoute(to);
+    };
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
@@ -32,7 +41,7 @@ export function useScrolled(limit, page) {
 }
 
 /* fades sections and cards in the first time they are scrolled into view */
-const REVEAL = "main .head, main .grid > *, .rounds, .reel-head, .mosaic > *, .slider, .edit > div:first-child, .edit-items > *, .side, .mid > *, .duo .dark-bg > *, .contact > *, .product > *, .promise > div > *";
+const REVEAL = "main .head, .sliding, main .grid > *, .rounds, .reel-head, .picks, .slider, .edit > div:first-child, .edit-items > *, .side, .mid > *, .perks > *, .duo .dark-bg > *, .contact > *, .product > *, .promise > div > *";
 
 export function useReveal(routeKey) {
   useLayoutEffect(() => {

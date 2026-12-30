@@ -1,10 +1,14 @@
+import { useContext } from "react";
+import { Prize } from "../game.js";
 import { SHOP } from "../data/shop.js";
-import { external, findProduct, itemLabel, priceRequest, waLink } from "../utils.js";
+import { findProduct, itemLabel, priceRequest } from "../utils.js";
 import Drawer from "./Drawer.jsx";
 import { CloseIcon, WhatsAppIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";
+import WhatsAppLink from "./WhatsAppLink.jsx";
 
 export default function EnquiryBag({ open, onClose, items, onRemove }) {
+  const prize = useContext(Prize);
   return (
     <Drawer title="Enquiry bag" side="right" open={open} onClose={onClose}>
       {items.length === 0 ? (
@@ -20,7 +24,8 @@ export default function EnquiryBag({ open, onClose, items, onRemove }) {
               </li>
             ))}
           </ul>
-          <a className="btn wabtn" href={waLink(priceRequest(items))} {...external}><WhatsAppIcon />Ask for prices</a>
+          {prize && <p className="bag-prize">Your {prize.percent}% discount is added to this message.</p>}
+          <WhatsAppLink className="btn wabtn" text={priceRequest(items)}><WhatsAppIcon />Ask for prices</WhatsAppLink>
         </>
       )}
     </Drawer>

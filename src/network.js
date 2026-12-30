@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { SHOP } from "./data/shop.js";
+import { reportSlow } from "./light.js";
 
 const PATIENCE = 5000;  // how long a visible photo may take before we check the internet
 const RECHECK = 5000;   // pause between two checks
@@ -76,6 +77,7 @@ export function useNetwork() {
       checking = false;
       lastCheck = Date.now();
       if (stopped) return;
+      reportSlow(result !== "good");
       if (result === "offline") return show("offline");
       if (current === "offline") { retryFailedPhotos(); waitingSince = 0; return show("back"); }
       if (result === "slow" && photoMissing()) { retryFailedPhotos(); return show("slow"); }
@@ -97,7 +99,7 @@ export function useNetwork() {
     };
 
     const goOnline = () => check();
-    const goOffline = () => show("offline");
+    const goOffline = () => { reportSlow(true); show("offline"); };
     const timer = setInterval(tick, 1000);
     window.addEventListener("offline", goOffline);
     window.addEventListener("online", goOnline);

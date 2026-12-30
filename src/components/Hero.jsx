@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
+import { useLight } from "../light.js";
 
 const SLIDES = SHOP.heroSlides;
 const WIPE = 1400;  // a little longer than the "wipe" animation in index.css
@@ -14,6 +15,7 @@ const wantsOpening = () => !opened && !matchMedia("(prefers-reduced-motion: redu
    sets the time). With reduced motion it does not run, so they stay put. */
 export default function Hero() {
   const [{ now, before }, setSlide] = useState({ now: 0, before: null });
+  const light = useLight();
   const [loadAll, setLoadAll] = useState(false);
   const [opening, setOpening] = useState(() => wantsOpening() && "wait");
   const hero = useRef();
@@ -50,11 +52,12 @@ export default function Hero() {
     return () => window.removeEventListener("scroll", fade);
   }, []);
 
-  /* the first photo gets the connection to itself */
+  /* the first photo gets the connection to itself; on slow internet the others wait for a swipe */
   useEffect(() => {
+    if (light) return;
     const timer = setTimeout(() => setLoadAll(true), 2500);
     return () => clearTimeout(timer);
-  }, []);
+  }, [light]);
 
   useEffect(() => {
     if (before === null) return;
@@ -105,7 +108,7 @@ export default function Hero() {
           </div>
         );
       })}
-      <i key={now} className="hero-clock" onAnimationEnd={() => go(now + 1)} />
+      {!light && <i key={now} className="hero-clock" onAnimationEnd={() => go(now + 1)} />}
     </section>
   );
 }

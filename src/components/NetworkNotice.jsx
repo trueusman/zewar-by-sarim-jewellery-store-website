@@ -3,7 +3,7 @@ import { useNetwork } from "../network.js";
 import { CloseIcon } from "./Icons.jsx";
 
 const MESSAGES = {
-  slow: "Your internet is slow. Photos are taking longer to load.",
+  slow: "Your internet is slow. Some moving parts are resting so the photos can load first.",
   offline: "No internet connection. Photos will load when you are back online.",
   back: "You are back online."
 };
