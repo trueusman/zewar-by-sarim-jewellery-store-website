@@ -55,22 +55,23 @@ export function hitSound(audio, hit, at = audio.currentTime + .005) {
 
 /* ---------- The Snap Edit: recordings of our own small orchestra (tools/sound makes them) ---------- */
 /* strings, drums and tune run in circles together and come in one after another with the scroll; stones holds five short calls */
-const PARTS = ["strings", "drums", "tune", "stones", "snap"];
+const PARTS = ["strings", "drums", "tune", "snap", "stones"];   // fetched in this order
 const ROUND = 32 * 60 / 116 / 2, CALL = 1.8;                  // seconds: four bars, and the room each call has in its file
 const SET = .7, HOLD = .787;                                 // HOLD: one held breath before the snap
 const recorded = {};
 let audio, stage, tunes, calls, ending, loops, layers = {}, asked = false;
 
-export function loadMusic() {
+export async function loadMusic() {
   if (asked) return;
   asked = true;
   const reader = new (window.OfflineAudioContext ?? window.webkitOfflineAudioContext)(2, 1, 44100);
-  PARTS.forEach(async part => {
+  for (const part of PARTS) {
+    if (recorded[part]) continue;
     try {
       const data = await (await fetch(`/sound/${part}.mp3`)).arrayBuffer();
       recorded[part] = await new Promise((done, fail) => reader.decodeAudioData(data, done, fail));
     } catch { asked = false; }                               // the next visit to the page tries again
-  });
+  }
 }
 /* the dry click of the fingers */
 function click(audio, out, at) {
@@ -138,19 +139,22 @@ function quietEnding() {
   setTimeout(() => old.disconnect(), 1000);
 }
 function startLoops() {
-  const at = audio.currentTime + .04;
   layers = {};
-  loops = ["strings", "drums", "tune"].map(part => {
-    const level = audio.createGain();
-    level.gain.value = 0;
-    level.connect(tunes);
-    layers[part] = { level, now: 0 };
-    const sound = play(part, level, at, 0);
-    sound.loop = true;
-    sound.loopStart = .1;                                     // each file holds a little more than its round, so the seam cannot be heard
-    sound.loopEnd = .1 + ROUND * (part === "tune" ? 2 : 1);
-    return sound;
-  });
+  loops = [];
+  loops.from = audio.currentTime + .04;
+}
+/* a part that arrives later joins in at the right place */
+function join(part) {
+  const at = Math.max(loops.from, audio.currentTime + .02), long = ROUND * (part === "tune" ? 2 : 1), gone = at - loops.from;
+  const level = audio.createGain();
+  level.gain.value = 0;
+  level.connect(tunes);
+  layers[part] = { level, now: 0 };
+  const sound = play(part, level, at, gone < .1 ? gone : .1 + (gone - .1) % long);
+  sound.loop = true;
+  sound.loopStart = .1;                                     // each file holds a little more than its round, so the seam cannot be heard
+  sound.loopEnd = .1 + long;
+  loops.push(sound);
 }
 function stopLoops() {
   loops?.forEach(sound => sound.stop());
@@ -172,12 +176,14 @@ export function followMusic(p, rest) {
       return;
     }
     if (!loops) {
-      if (!recorded.strings || !recorded.drums || !recorded.tune) return;
+      if (!recorded.strings) return;
       startLoops();
     }
     const calmer = p >= SET;                                  // all stones sit: the same music, a little calmer
     const wanted = { strings: .75 + rise(p, 0, .4) * .25, drums: rise(p, .14, .3) * (calmer ? .6 : 1), tune: rise(p, .3, .46) * (calmer ? .7 : 1) };
     for (const part in wanted) {
+      if (!recorded[part]) continue;
+      if (!layers[part]) join(part);
       const layer = layers[part];
       if (Math.abs(layer.now - wanted[part]) < .01) continue;
       layer.now = wanted[part];

@@ -40,11 +40,14 @@ export function snapScene(canvas, small, few) {
   /* the stones are drawn live, so they turn smoothly. Where a phone cannot, or finds it heavy, ready pictures take over */
   let painter = gemPainter(), before = 0, heavy = 0, detail = small ? .75 : 1;
 
-  const ready = Promise.all([
-    ...NAMES.map((name, i) => load(`/images/snap/${name}.webp`).then(img => { stones[i] = img; })),
-    load(`${folder}empty.webp`).then(img => { empty = img; if (img) dust = grains(img, small ? 900 : 2400); }),
-    ...hand(i => i % KEYS === 0)
-  ]).then(() => { if (!few && !over) return Promise.all(hand(i => i % KEYS)); });
+  /* in the order the visitor needs them: the empty glove, then the closing hand (ready), then its pictures in between */
+  const first = load(`${folder}empty.webp`).then(img => { empty = img; if (img) dust = grains(img, small ? 900 : 2400); });
+  const ready = first.then(() => Promise.all(hand(i => i % KEYS === 0)));
+  const rest = () => { if (!few && !over) return Promise.all(hand(i => i % KEYS)); };
+  /* the ready pictures of the stones are only fetched where they are needed */
+  let fetched;
+  const flat = () => fetched ??= Promise.all(NAMES.map((name, i) => load(`/images/snap/${name}.webp`).then(img => { stones[i] = img; })));
+  if (!painter) flat();
   function hand(wanted) {
     return Array.from({ length: HANDS }, (_, i) => i).filter(wanted).map(i => load(`${folder}hand${i}.webp`).then(img => { hands[i] = img; }));
   }
@@ -136,7 +139,7 @@ export function snapScene(canvas, small, few) {
       /* too slow for this phone: first coarser stones, then the ready pictures */
       heavy = passed > .04 ? heavy + 1 : Math.max(0, heavy - .5);
       if (heavy > 8 && detail > .5) { detail = .5; heavy = 0; }
-      if (heavy > 8 || painter.lost) { painter.end(); painter = null; }
+      if (heavy > 8 || painter.lost) flat().then(() => { painter?.end(); painter = null; });
     }
     pen.setTransform(sharp, 0, 0, sharp, 0, 0);
     pen.clearRect(0, 0, W, H);
@@ -231,5 +234,5 @@ export function snapScene(canvas, small, few) {
   }
   const strip = (img, y, h, g) => pen.drawImage(img, 0, y * img.height, img.width, h * img.height, g.x, g.y + y * g.h, g.w, h * g.h + .4);
 
-  return { ready, measure, draw, end: () => { over = true; painter?.end(); [empty, ...hands, ...stones].forEach(img => img?.close?.()); } };
+  return { ready, rest, measure, draw, end: () => { over = true; painter?.end(); [empty, ...hands, ...stones].forEach(img => img?.close?.()); } };
 }

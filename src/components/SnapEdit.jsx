@@ -10,8 +10,8 @@ const SPRING = 7;  // lower: softer and later behind the scroll
 const photo = image => `/images/snap/p/${image}.webp`;
 
 /* a piece from the shop opens its page; one that is only shown here opens WhatsApp */
-const Piece = ({ image, name, link }) => {
-  const inside = <><img src={photo(image)} alt="" loading="lazy" width="480" height="480" /><b>{name}</b><i>{link ? "See this piece" : "Ask on WhatsApp"}</i></>;
+const Piece = ({ image, name, link, show }) => {
+  const inside = <><img src={show ? photo(image) : undefined} alt="" loading="lazy" width="480" height="480" /><b>{name}</b><i>{link ? "See this piece" : "Ask on WhatsApp"}</i></>;
   return link
     ? <a href={`#/p/${link}`}>{inside}</a>
     : <WhatsAppLink text={`Hi! I saw the ${name} in ${SHOP.snap.title}. Can you make one like this for me?`} aria-label={`${name}, ask on WhatsApp`}>{inside}</WhatsAppLink>;
@@ -19,10 +19,10 @@ const Piece = ({ image, name, link }) => {
 
 /* all the pieces together: every colour is one line, a column on wide screens and a row on phones. The list goes blue, red, green, purple, yellow */
 const COLOURS = ["blue", "red", "green", "purple", "yellow"];
-const Pieces = () => (
+const Pieces = ({ show = true }) => (
   <div className="snap-pieces">
-    <div className="snap-heads" aria-hidden="true">{COLOURS.map(name => <span key={name} style={{ backgroundImage: `url(/images/snap/${name}.webp)` }} />)}</div>
-    <ul>{SHOP.snap.pieces.map((piece, i) => <li key={piece.image} style={{ "--n": i * 7 % 15 }}><Piece {...piece} /></li>)}</ul>
+    <div className="snap-heads" aria-hidden="true">{COLOURS.map(name => <span key={name} style={show ? { backgroundImage: `url(/images/snap/${name}.webp)` } : undefined} />)}</div>
+    <ul>{SHOP.snap.pieces.map((piece, i) => <li key={piece.image} style={{ "--n": i * 7 % 15 }}><Piece {...piece} show={show} /></li>)}</ul>
   </div>
 );
 
@@ -33,7 +33,10 @@ export default function SnapEdit() {
   const [awake, setAwake] = useState(() => navigator.userActivation?.hasBeenActive ?? false);  // a browser plays nothing before the first click
   const sample = useRef(0);  // the music also plays for a moment when it is switched on
   const [still] = useState(calm);  // decided once, so the page never changes its height under the visitor
+  const [photos, setPhotos] = useState(false);  // the photos of the pieces wait until the glove is here
   const box = useRef();
+  const photosRef = useRef(photos);
+  photosRef.current = photos;
   const silent = useRef(quiet);
   silent.current = quiet;
 
@@ -106,7 +109,7 @@ export default function SnapEdit() {
       place = goal;
       if (!silent.current) followMusic(at, now < sample.current ? 0 : now - moved);
       /* the photos are unpacked before the snap brings them all up at once */
-      if (at > .55 && !unpacked) { unpacked = true; pieces.querySelectorAll("img").forEach(img => { img.loading = "eager"; img.decode().catch(() => {}); }); }
+      if (at > .55 && photosRef.current && !unpacked) { unpacked = true; pieces.querySelectorAll("img").forEach(img => { img.loading = "eager"; img.decode().catch(() => {}); }); }
       title.style.opacity = Math.max(0, 1 - at / .1);
       scene.draw(at, now / 1000, snapped ? (now - snapped) / 1000 : -1);
     };
@@ -119,6 +122,7 @@ export default function SnapEdit() {
       cues = [...module.SEATED.map((p, i) => [p, i]), [module.SNAP, "snap"]];
       measure();
       watch.observe(section);
+      scene.ready.then(() => { if (gone) return; setPhotos(true); scene.rest(); });
       isLight() ? scene.ready.then(loadMusic) : loadMusic();  // on slow internet the pictures come first
     }, { rootMargin: "1200px" });
     const watch = new IntersectionObserver(([entry]) => {
@@ -151,7 +155,7 @@ export default function SnapEdit() {
         <a className="snap-back" href="#/">Back to the shop</a>
         <button type="button" className="snap-sound" onClick={switchSound}><SoundIcon off={!playing} />{playing ? "Turn music off" : "Play music"}</button>
         <p className="snap-end" aria-hidden="true">{end}</p>
-        <Pieces />
+        <Pieces show={photos} />
       </div>
     </section>
   );

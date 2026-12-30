@@ -148,14 +148,14 @@ export function gemPainter() {
 
   return {
     draw(stone, size, angle, lean = 0) {
-      if (canvas.width !== size) canvas.width = canvas.height = size;
+      if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
       paint(stone, 0, size, angle, lean);
       return canvas;
     },
     /* several stones in one go, side by side in cells of the same width: much lighter than one picture per stone.
        Each [stone, size, angle] stands at the lower left of its cell */
     row(list, cell) {
-      if (canvas.width !== cell * list.length) { canvas.width = cell * list.length; canvas.height = cell; }
+      if (canvas.width !== cell * list.length || canvas.height !== cell) { canvas.width = cell * list.length; canvas.height = cell; }
       list.forEach((item, i) => item && paint(item[0], i * cell, item[1], item[2], 0));
       return canvas;
     },
