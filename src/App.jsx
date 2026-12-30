@@ -19,6 +19,7 @@ import Listing from "./pages/Listing.jsx";
 import Product from "./pages/Product.jsx";
 import Search from "./pages/Search.jsx";
 import Contact from "./pages/Contact.jsx";
+import SnapEdit from "./components/SnapEdit.jsx";
 
 const StoneGame = lazy(() => import("./components/StoneGame.jsx"));  // fetched only when somebody plays
 
@@ -58,7 +59,8 @@ export default function App() {
     search: () => <Search key={arg} query={arg} />,
     saved: () => <Listing title="Saved" items={saved.ids.map(findProduct)}
       empty={<p className="empty">Nothing saved yet. Open a piece and press Save to keep it here. <a href="#/c/all">See all jewellery</a></p>} />,
-    contact: () => <Contact />
+    contact: () => <Contact />,
+    snap: () => <SnapEdit />
   };
   const render = Object.hasOwn(pages, page) ? pages[page] : () => <Home />;
 
@@ -67,13 +69,13 @@ export default function App() {
       <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current.focus(); }}>Skip to content</a>
       <Header page={page} arg={arg} bagCount={bag.items.length} savedCount={saved.ids.length} onOpen={setDrawer} />
       <main id="main" tabIndex={-1} ref={main}>
-        {page !== "" && <BackLink page={page} arg={arg} />}
+        {page !== "" && page !== "snap" && <BackLink page={page} arg={arg} />}
         {render()}
       </main>
       <Footer onPlay={play} />
       <MenuDrawer current={page === "c" ? arg : ""} open={drawer === "menu"} onPlay={play} onClose={() => shut("menu")} />
       <EnquiryBag open={drawer === "bag"} onClose={() => shut("bag")} items={bag.items} onRemove={bag.remove} />
-      {SHOP.game.on && !game.prize && !game.cardHidden && <StoneCard busy={!!drawer} onPlay={play} onHide={game.hideCard} />}
+      {SHOP.game.on && !game.prize && !game.cardHidden && page !== "snap" && <StoneCard busy={!!drawer} onPlay={play} onHide={game.hideCard} />}
       {drawer === "game" && <Suspense><StoneGame game={game} onClose={() => { game.hideCard(); setDrawer(null); }} /></Suspense>}
       <WhatsAppLink className="wa" text="Hi! I am interested in your jewellery." aria-label="Chat on WhatsApp"><WhatsAppIcon /></WhatsAppLink>
       <div id="toast" role="status" className={toast.show ? "on" : ""}>{toast.text}</div>

@@ -635,3 +635,55 @@ footer>*{max-width:1280px;margin-inline:auto}
 @media(max-width:760px){.head:has(.set-names){flex-wrap:wrap}.set-names{width:100%;justify-content:space-between;gap:12px}}
 @media(prefers-reduced-motion:reduce){.mosaic,.mosaic *{transition:none!important}}
 @keyframes mosaic-time{from{transform:scaleX(0)}}
+
+/* ---------- The Snap Edit: five stones, a glove, one snap (SnapEdit.jsx, snap.js) ---------- */
+.snap{position:relative;height:740vh;margin-top:calc(var(--head,0px)*-1);color:#fff;background:#000}
+.snap+*,body:has(.snap) footer{margin-top:0!important}
+.snap-back{position:absolute;z-index:1;left:var(--pad);top:calc(var(--head,0px) + 6px);display:flex;align-items:center;min-height:44px;font:400 17px/1 var(--label);text-decoration:underline;text-underline-offset:5px}
+.snap-sound{display:flex;align-items:center;gap:8px;position:absolute;z-index:1;right:var(--pad);top:calc(var(--head,0px) + 6px);min-height:44px;padding:0;font:400 17px/1 var(--label);text-decoration:underline;text-underline-offset:5px}.snap-sound svg{width:20px;flex:none}
+@media(max-width:760px){.snapped .snap-sound{visibility:hidden}}
+.snap.still .snap-back{position:static;justify-content:center;margin-bottom:14px}
+.snap-door{display:flex;align-items:center;justify-content:center;gap:clamp(20px,6vw,90px);margin-top:44px;padding:26px var(--pad);color:#fff;background:radial-gradient(ellipse 60% 120% at 40% 50%,#26344f,#0a0b12)}
+.snap-door img{width:clamp(130px,17vw,220px);height:auto}
+.snap-door span{display:grid;justify-items:start;gap:10px;color:#c3c9d3}
+.snap-door b{font:400 clamp(28px,4vw,46px)/1.1 var(--section);letter-spacing:.04em;color:#fff}
+.snap-door i{margin-top:12px;font-style:normal}
+.snap :focus-visible{outline-color:#fff}
+.snap-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.snap canvas{position:absolute;inset:0;width:100%;height:100%}
+.snap-title{position:absolute;inset:calc(var(--head,90px) + 9svh) var(--pad) auto;text-align:center;pointer-events:none}
+.snap h2{font-size:clamp(34px,5.4vw,68px)}
+.snap p{color:#c3c9d3}
+.snap-title p,.snap.still>p{margin-top:12px}
+.snap-end{position:absolute;inset:calc(var(--head,90px) + 14px) var(--pad) auto;text-align:center;font:400 clamp(20px,2.4vw,30px)/1.2 var(--section);letter-spacing:.04em;opacity:0;transition:opacity .4s}
+.snapped .snap-end{opacity:1;transition:opacity .8s .7s}
+/* all the pieces fill the screen as one wall of photos. --h: the height left for them */
+.snap-pieces{--cols:5;--rows:3;--gap:clamp(6px,.8vw,12px);--top:calc(var(--head,90px) + 54px);--stones:52px;--h:calc(100svh - var(--top) - var(--stones) - 22px);width:min(100% - var(--pad)*2,1360px);margin:auto}
+.snap-stage .snap-pieces{position:absolute;left:0;right:0;top:var(--top)}
+.snap-pieces ul{list-style:none;margin:0;padding:0;display:grid;grid-template:repeat(var(--rows),minmax(0,1fr))/repeat(var(--cols),minmax(0,1fr));gap:var(--gap);height:min(var(--h),860px)}
+.snap-heads{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);justify-items:center;height:var(--stones)}
+.snap-heads span{width:44px;height:44px;background:0 0/2400% 100% no-repeat}
+.snap-pieces li{min-height:0}
+.snap-pieces a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:10px 14px;overflow:hidden;color:#fff;text-align:left}
+.snap-pieces a:before{content:"";position:absolute;z-index:1;inset:58% 0 0;background:linear-gradient(#0000,#000000b0 65%,#000000d0)}
+.snap-pieces a:after{content:"";position:absolute;z-index:1;inset:0;border:1px solid #c3c9d355;transition:border-color .3s}
+.snap-pieces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snap-pieces b,.snap-pieces i{position:relative;z-index:2}
+.snap-pieces b{font:400 clamp(16px,1.45vw,21px)/1.2 var(--section);letter-spacing:.02em}
+/* what a click does: only while the pointer or the keyboard is on the photo */
+.snap-pieces i{display:none;margin-top:2px;font:400 15px/1.25 var(--text);color:#d9dde5}
+.snap-pieces a:focus-visible i{display:block}
+/* before the snap they wait, small, at the foot of the glove; then they come up one after another */
+.snap-stage li{visibility:hidden;opacity:0;transform:translate(var(--x,0),var(--y,0)) scale(.12) rotate(-50deg);transition:transform .35s ease-in,opacity .25s .08s,visibility 0s .35s}
+.snapped .snap-stage li{visibility:visible;opacity:1;transform:none;transition:transform 1s calc(.22s + var(--n)*45ms) cubic-bezier(.2,1.1,.36,1),opacity .3s calc(.22s + var(--n)*45ms),visibility 0s}
+.snap-stage .snap-heads{opacity:0;transition:opacity .3s}
+.snapped .snap-stage .snap-heads{opacity:1;transition:opacity .7s 1s}
+@media(hover:hover) and (pointer:fine){.snap-pieces img{transition:transform .8s cubic-bezier(.22,.8,.25,1)}.snap-pieces a:hover img{transform:scale(1.05)}.snap-pieces a:hover:after{border-color:#e9ebef}.snap-pieces a:hover i{display:block}}
+body:has(.snapped) .wa{display:none}
+@media(max-width:760px){.snap{height:640vh}.snap-end{text-align:right;font-size:17px;line-height:32px}body:has(.snap) .wa{display:none}}
+/* upright screens: a row for every colour */
+@media(max-width:1000px) and (orientation:portrait){.snap-pieces{--cols:3;--rows:5;--stones:0px}.snap-heads{display:none}.snap-pieces ul{grid-auto-flow:column;height:min(var(--h),1000px)}}
+@media(max-width:600px) and (orientation:portrait){.snap-pieces a{padding:7px 8px}.snap-pieces b{font-size:14px;line-height:1.15;letter-spacing:0}}
+@media(max-height:480px) and (orientation:landscape){.snap-pieces{--top:calc(var(--head,60px) + 42px);--stones:0px;--h:calc(100svh - var(--top) - 10px)}.snap-heads{display:none}.snap-pieces a{padding:5px 9px}.snap-pieces b{font-size:14px}}
+.snap.still{height:auto;padding:56px var(--pad);text-align:center;background:#000}
+.snap-hand{width:min(300px,62vw);height:auto;margin:14px auto 24px}

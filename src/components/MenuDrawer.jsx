@@ -23,6 +23,7 @@ export default function MenuDrawer({ open, onClose, onPlay, current }) {
       <nav aria-label="Menu" onClick={e => { if (e.target.closest("a")) onClose(); }}>
         <div className="menu-lists">
           {LISTS.map(({ id, name }) => <a key={id} href={`#/c/${id}`} aria-current={here(id)}>{name}</a>)}
+          <a href="#/snap">{SHOP.snap.title}</a>
         </div>
         <div className="menu-tiles">
           {COLLECTIONS.map(({ id, name }, i) => (

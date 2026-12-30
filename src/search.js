@@ -12,6 +12,7 @@ const WORDS = {
   earring: "earring earing eirring eiring airring erring jhumka jhumki jhumke jhumkay jumka jumki bali baliyan baaliyan baali bala top topas kante kanta bunde bunda aweeze awezay kaan ear eir",
   stud: "stud",
   hoop: "hoop",
+  nosepin: "nosepin nose pin nath nathli nathni koka laung naak",
   bracelet: "bracelet braclet braslet bracelate brecelet braslate bracket breslet bangle bangel cuff kara karra karay kada kangan kangna choori churi chori chooriyan churiyan kalai wrist hand haath hath",
   set: "set jora jori matching bridal dulhan barat walima",
   stone: "stone gem gemstone crystal cristal diamond dimond daimond zircon zirconia zarkon zircone cz nagina nageena nag pathar patthar heera heere hira moissanite sparkle shiny",
@@ -39,7 +40,6 @@ const WORDS = {
   new: "new latest naya nayi naye nai arrival trending",
   sale: "sale discount offer sasta sasti cheap deal",
   /* not in the shop: listed so that a search says "not available" instead of guessing another word */
-  nosepin: "nosepin nose pin nath nathli nathni koka laung naak",
   anklet: "anklet anklate payal paayal pazeb pajeb toe bichiya",
   tikka: "tikka teeka maang matha jhoomar bindiya",
   brooch: "brooch broach",
@@ -69,11 +69,11 @@ const KIND = {
   necklace: "necklace chain", set: "set necklace earring pendant",
   bracelet: "bracelet", menBracelet: "bracelet", bangle: "bracelet",
   studs: "earring stud", hoops: "earring hoop", drops: "earring drop",
-  ring: "ring", menRing: "ring"
+  ring: "ring", menRing: "ring", nosePin: "nosepin"
 };
 
 /* how a kind is written in "We do not keep earrings for men" */
-const PLURAL = { ring: "rings", necklace: "necklaces", chain: "neck chains", pendant: "lockets", earring: "earrings", stud: "earrings", hoop: "earrings", drop: "earrings", bracelet: "bracelets", set: "sets" };
+const PLURAL = { ring: "rings", necklace: "necklaces", chain: "neck chains", pendant: "lockets", earring: "earrings", stud: "earrings", nosepin: "nose pins", hoop: "earrings", drop: "earrings", bracelet: "bracelets", set: "sets" };
 const KINDS = new Set(Object.values(KIND).join(" ").split(" "));
 
 const meanings = new Map();  // word -> its meanings
@@ -138,6 +138,7 @@ export function searchProducts(query) {
   if (!typed.length) return { items: PRODUCTS, exact: true };
   let wanted = typed.map(understand).filter(list => list.size);  // unknown words are left out
   if (wanted.some(list => list.has("bracelet"))) wanted = wanted.filter(list => !(list.size === 1 && list.has("chain")));
+  if (wanted.some(list => list.has("nosepin"))) wanted = wanted.filter(list => !(list.size === 1 && list.has("ring")));  // "nose ring"
   if (!wanted.length) return { items: [], exact: false };
 
   /* "men" and "ladies" are never mixed, even when nothing fits every word */

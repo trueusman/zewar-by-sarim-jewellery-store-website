@@ -42,6 +42,7 @@ export default function WideHeader({ page, arg, bagCount, savedCount, onOpen }) 
           <div className="drop-list"><div>{LIST.map(link)}</div></div>
         </div>
         {REST.map(link)}
+        <a href="#/snap" aria-current={page === "snap" ? "page" : undefined}>{SHOP.snap.title}</a>
       </nav>
       <SearchBox key={page + arg} className="wide-search" initial={page === "search" ? arg : ""} placeholder="Search jewellery..." 
         after={<button className="go" aria-label="Search"><SearchIcon /></button>} />

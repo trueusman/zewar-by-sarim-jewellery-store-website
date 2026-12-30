@@ -1,0 +1,150 @@
+import { useEffect, useRef, useState } from "react";
+import { SHOP } from "../data/shop.js";
+import { isLight } from "../light.js";
+import { calm } from "../motion.js";
+import { followMusic, hushSnap, playSnap } from "../sound.js";
+import { SoundIcon } from "./Icons.jsx";
+import WhatsAppLink from "./WhatsAppLink.jsx";
+
+const photo = image => `/images/snap/p/${image}.webp`;
+
+/* a piece from the shop opens its page; one that is only shown here opens WhatsApp */
+const Piece = ({ image, name, link }) => {
+  const inside = <><img src={photo(image)} alt="" loading="lazy" width="480" height="480" /><b>{name}</b><i>{link ? "See this piece" : "Ask on WhatsApp"}</i></>;
+  return link
+    ? <a href={`#/p/${link}`}>{inside}</a>
+    : <WhatsAppLink text={`Hi! I saw the ${name} in ${SHOP.snap.title}. Can you make one like this for me?`} aria-label={`${name}, ask on WhatsApp`}>{inside}</WhatsAppLink>;
+};
+
+/* all the pieces together: every colour is one line, a column on wide screens and a row on phones. The list goes blue, red, green, purple, yellow */
+const COLOURS = ["blue", "red", "green", "purple", "yellow"];
+const Pieces = () => (
+  <div className="snap-pieces">
+    <div className="snap-heads" aria-hidden="true">{COLOURS.map(name => <span key={name} style={{ backgroundImage: `url(/images/snap/${name}.webp)` }} />)}</div>
+    <ul>{SHOP.snap.pieces.map((piece, i) => <li key={piece.image} style={{ "--n": i * 7 % 15 }}><Piece {...piece} /></li>)}</ul>
+  </div>
+);
+
+/* its own page, #/snap. Five stones, a glove and one snap, moved by the scroll (snap.js draws it). The music is on at every
+   visit. Slow internet gets the small pictures; visitors who asked for less movement get a still picture with the same pieces. */
+export default function SnapEdit() {
+  const [quiet, setQuiet] = useState(false);
+  const [awake, setAwake] = useState(() => navigator.userActivation?.hasBeenActive ?? false);  // a browser plays nothing before the first click
+  const sample = useRef(0);  // the music also plays for a moment when it is switched on
+  const [still] = useState(calm);  // decided once, so the page never changes its height under the visitor
+  const box = useRef();
+  const silent = useRef(quiet);
+  silent.current = quiet;
+
+  useEffect(() => {
+    if (awake) return;
+    const wake = event => {
+      if (!navigator.userActivation?.hasBeenActive || (event.type === "keydown" && event.target.closest?.(".snap-sound"))) return;
+      sample.current = performance.now() + 2500;
+      setAwake(true);
+    };
+    window.addEventListener("click", wake);
+    window.addEventListener("keydown", wake);
+    return () => { window.removeEventListener("click", wake); window.removeEventListener("keydown", wake); };
+  }, [awake]);
+  const playing = awake && !quiet;
+  const switchSound = () => {
+    if (awake || quiet) {
+      if (playing) hushSnap();
+      else sample.current = performance.now() + 2500;
+      setQuiet(playing);
+    }
+  };
+
+  useEffect(() => {
+    if (still) return;
+    const section = box.current, canvas = section.querySelector("canvas"), pieces = section.querySelector(".snap-pieces"), title = section.querySelector(".snap-title");
+    let scene, frame = 0, gone = false, loading = false, at = null, snapped = 0, last = 0, cues = [], place = null, moved = -1e9;
+
+    const scroll = () => {
+      const { top, height } = section.getBoundingClientRect();
+      const s = Math.min(1, Math.max(0, -top / (height - canvas.clientHeight)));
+      /* the closing hand gets a bigger share of the way, so its music has time */
+      return s < .58 ? s / .58 * .7 : s < .82 ? .7 + (s - .58) / .24 * .1 : .8 + (s - .82) / .18 * .2;
+    };
+    const measure = () => {
+      const head = document.getElementById("header")?.offsetHeight ?? 0;
+      section.style.setProperty("--head", `${head}px`);
+      scene?.measure(head);
+      /* where each piece comes from: the foot of the glove */
+      const stage = pieces.parentElement;
+      pieces.querySelectorAll("li").forEach(li => {
+        let x = li.offsetWidth / 2, y = li.offsetHeight / 2;
+        for (let el = li; el && el !== stage; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+        li.style.setProperty("--x", `${stage.clientWidth / 2 - x}px`);
+        li.style.setProperty("--y", `${stage.clientHeight * .92 - y}px`);
+      });
+    };
+    const tick = now => {
+      frame = requestAnimationFrame(tick);
+      const goal = scroll(), dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      const was = at;
+      at = at === null ? goal : at + (goal - at) * Math.min(1, dt * 9);
+      if (Math.abs(goal - at) < .0004) at = goal;
+      if (at >= scene.SNAP && !snapped) {
+        snapped = now;
+        section.classList.add("snapped");
+      } else if (at < scene.SNAP - .015 && snapped) {
+        snapped = 0;
+        section.classList.remove("snapped");
+      }
+      /* only the last of the sounds that were passed, and none when the visitor jumps to another place */
+      const cue = was !== null && goal - was < .3 && cues.findLast(([p]) => was < p && at >= p);
+      if (cue && !silent.current) playSnap(cue[1]);
+      if (place !== null && goal !== place) moved = now;
+      place = goal;
+      if (!silent.current) followMusic(at, now < sample.current ? 0 : now - moved);
+      title.style.opacity = Math.max(0, 1 - at / .1);
+      scene.draw(at, now / 1000, snapped ? (now - snapped) / 1000 : -1);
+    };
+    const near = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting || loading) return;
+      loading = true;
+      const module = await import("../snap.js").catch(() => null);
+      if (!module || gone) return;
+      scene = { ...module.snapScene(canvas, innerWidth < 700 || isLight()), SNAP: module.SNAP };
+      cues = [...module.SEATED.map((p, i) => [p, i]), [module.SNAP, "snap"]];
+      measure();
+      watch.observe(section);
+    }, { rootMargin: "1200px" });
+    const watch = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!entry.isIntersecting) hushSnap();
+      if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    });
+    const size = new ResizeObserver(measure);
+    near.observe(section);
+    size.observe(canvas);
+    return () => { gone = true; hushSnap(); scene?.end(); cancelAnimationFrame(frame); near.disconnect(); watch.disconnect(); size.disconnect(); };
+  }, [still]);
+
+  const { title, line, end } = SHOP.snap;
+  if (still) return (
+    <section className="snap still">
+      <a className="snap-back" href="#/">Back to the shop</a>
+      <h2>{title}</h2>
+      <p>{line}</p>
+      <img className="snap-hand" src="/images/snap/s/hand13.webp" alt="" loading="lazy" width="380" height="535" />
+      <Pieces />
+    </section>
+  );
+  return (
+    <section className="snap" ref={box} aria-label={title}>
+      <div className="snap-stage">
+        <canvas aria-hidden="true" />
+        <div className="snap-title"><h2>{title}</h2><p>{line} Scroll to begin.</p></div>
+        <a className="snap-back" href="#/">Back to the shop</a>
+        <button type="button" className="snap-sound" onClick={switchSound}><SoundIcon off={!playing} />{playing ? "Turn music off" : "Play music"}</button>
+        <p className="snap-end" aria-hidden="true">{end}</p>
+        <Pieces />
+      </div>
+    </section>
+  );
+}

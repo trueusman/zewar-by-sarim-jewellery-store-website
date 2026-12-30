@@ -64,6 +64,14 @@ const ColourEdit = () => (
   </section>
 );
 
+/* the way into The Snap Edit, which is a page of its own */
+const SnapDoor = () => (
+  <a className="snap-door" href="#/snap">
+    <img src="/images/snap/s/hand0.webp" alt="" loading="lazy" width="380" height="535" />
+    <span><b>{SHOP.snap.title}</b>Five stones, one glove, one snap.<i className="btn line">Start</i></span>
+  </a>
+);
+
 const MessageUs = () => (
   <section className="trio">
     <div className="side"><img src={SHOP.leftImage} alt="" loading="lazy" /></div>
@@ -83,6 +91,7 @@ export default function Home() {
       <Hero />
       <Collections />
       <Gallery />
+      <SnapDoor />
       <ProductSlider title="New Arrivals" collection="new" />
       <ProductSlider title="For Men" collection="men" />
       <ColourEdit />

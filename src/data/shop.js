@@ -44,6 +44,30 @@ export const SHOP = {
   leftImage: dummy("1611652022419-a9419f74343d", 1000),                   // two tall photos beside "Made for you"
   rightImage: dummy("1600721391776-b5cd0e0048f9", 1000),
   collarImage: dummy("1506630448388-4e683c67ddb0", 1200),
+  /* THE SNAP EDIT, a page of its own (#/snap): five stones, a glove and the pieces that come up at the snap.
+     image: a file in public/images/snap/p. link: the product it opens. Without a link the piece is shown only here
+     (licence-free stock photos from Pexels, not Sarim's own work) and a click asks for one like it on WhatsApp.
+     The order is one row for each kind, one column for each stone: blue, red, green, purple, yellow */
+  snap: {
+    title: "The Snap Edit", line: "Five stones. One snap.", end: "Pick your colour",
+    pieces: [
+      { image: "blue-ring", name: "Blue ring", link: "vine-ring" },
+      { image: "nose-pin", name: "Red nose pin", link: "flower-nose-pin" },
+      { image: "green-ring", name: "Green ring", link: "leaf-ring" },
+      { image: "purple-ring", name: "Purple ring", link: "purple-ring" },
+      { image: "yellow-ring", name: "Yellow ring", link: "yellow-stone-ring" },
+      { image: "blue-necklace", name: "Blue necklace", link: "vine-set" },
+      { image: "red-kara", name: "Red kara", link: "red-cross-kara" },
+      { image: "green-necklace", name: "Green necklace", link: "green-halo-necklace" },
+      { image: "purple-necklace", name: "Purple necklace", link: "purple-stone-necklace" },
+      { image: "yellow-necklace", name: "Yellow necklace", link: "yellow-stone-necklace" },
+      { image: "blue-drops", name: "Blue earrings", link: "blue-stone-drops" },
+      { image: "red-studs", name: "Red earrings", link: "red-stone-studs" },
+      { image: "green-bangles", name: "Green bangles", link: "green-stone-bangles" },
+      { image: "purple-drops", name: "Purple earrings", link: "purple-stone-drops" },
+      { image: "yellow-drops", name: "Yellow earrings", link: "yellow-stone-drops" }
+    ]
+  },
   /* "Picked for you": whole sets, one after the other. id: the product the photos lead to (link: another one).
      The first photo shows the full set; 4 or 5 photos each. focus: which part shows when the photo is open.
      closed: where the piece is from the left, so it is still seen when the photo is only a narrow strip */
@@ -120,7 +144,7 @@ export const SIZES = {
 /* New Arrivals, on the homepage and on its own page: the best pieces, in this order.
    The first four are the ones seen first, so keep them different from each other. Use the ids from PRODUCTS below. */
 export const NEW_ARRIVALS = [
-  "vine-set", "turkish-fan-necklace", "leaf-ring", "flower-link-bracelet",
+  "vine-set", "turkish-fan-necklace", "leaf-ring", "flower-link-bracelet", "yellow-stone-necklace", "red-stone-studs",
   "red-cross-kara", "three-tone-hoops", "green-square-necklace", "vine-ring", "pearl-stone-necklace", "blue-studs",
   "black-stone-set", "turquoise-square-necklace", "teardrop-bracelet", "turkish-drop-necklace"
 ];
@@ -244,4 +268,25 @@ export const PRODUCTS = [
   { id: "black-snake-ring", name: "Black Snake Ring", collection: "men", type: "menRing", grams: 7, image: pexels(16095157), views: [pexels(16095177), pexels(16095178), pexels(16095162)],
     description: "The snake ring in a deep black finish, with scales all the way round and the head resting on the tail.",
     wear: "A quieter choice than the silver one. Wear it alone or next to a plain band." },
+
+  /* more colours, also shown in The Snap Edit; dummy photos from Pexels, weights are a guess */
+  { id: "yellow-stone-necklace", name: "Yellow Stone Necklace", tags: "white wedding", collection: "necklaces", type: "necklace", grams: 28, fixedGrams: 8, detail: "58% 84%", focus: "50% 100%", ...stock("yellow-stone-necklace", 2), colour: true,
+    description: "Yellow stones in different shapes run along both sides, joined by small clear stones, with one large drop in the centre. The Yellow Stone Drop Earrings go with it." },
+  { id: "yellow-stone-drops", name: "Yellow Stone Drop Earrings", tags: "white wedding", collection: "earrings", type: "drops", grams: 6, detail: "63% 82%", ...stock("yellow-stone-drops", 2), colour: true,
+    description: "A square yellow stone at the ear, a small clear row below it and a large yellow drop at the end. They go with the Yellow Stone Necklace." },
+  { id: "yellow-stone-ring", name: "Yellow Stone Ring", tags: "engagement", collection: "rings", type: "ring", grams: 2.5, detail: "50% 47%", ...stock("yellow-stone-ring", 2), colour: true,
+    description: "One pear-shaped yellow stone on a slim, plain band. Small, bright and easy to wear every day." },
+  { id: "purple-stone-necklace", name: "Purple Stone Necklace", tags: "white wedding", collection: "necklaces", type: "necklace", grams: 45, fixedGrams: 10, detail: "53% 58%", ...stock("purple-stone-necklace", 2), colour: true,
+    description: "Rows of purple and clear stones on both sides meet at one deep violet-blue stone in the centre. A grand piece for weddings." },
+  { id: "purple-stone-drops", name: "Purple Stone Drop Earrings", collection: "earrings", type: "drops", grams: 3, detail: "35% 50%", ...stock("purple-stone-drops", 2), colour: true,
+    description: "Small rough purple stones on a fine chain, one below the other. Light on the ear, and they move as you walk." },
+  { id: "green-stone-bangles", name: "Green Stone Bangles", tags: "white wedding", collection: "bracelets", type: "bangle", grams: 40, detail: "45% 78%", ...stock("green-stone-bangles", 2), colour: true,
+    description: "Wide bangles with rows of small green stones between lace-like borders of clear stones. Shown as a pair; the weight is for one." },
+  { id: "red-stone-studs", name: "Red Stone Stud Earrings", collection: "earrings", type: "studs", grams: 2.5, detail: "35% 50%", ...stock("red-stone-studs", 2), colour: true,
+    description: "Two pear-shaped red stones, each held by three small round prongs. Simple enough for every day, bright enough for a party." },
+  { id: "blue-stone-drops", name: "Blue Stone Drop Earrings", tags: "white flower", collection: "earrings", type: "drops", grams: 12, detail: "30% 68%", ...stock("blue-stone-drops", 2), colour: true,
+    description: "Smooth deep blue drops hang from small stars covered in clear stones, with a dark finish between them." },
+  { id: "flower-nose-pin", name: "Red Stone Flower Nose Pin", tags: "gold", collection: "earrings", type: "nosePin", grams: 2, detail: "48% 48%", ...stock("flower-nose-pin"), colour: true,
+    description: "A round flower with fine rope edges and one red stone in the centre. Shown in a gold-coloured finish.",
+    wear: "Tell us on WhatsApp which side you wear it on, and whether your nose is pierced." }
 ];

@@ -1,6 +1,6 @@
 /* Draws cut stones the way light really moves through them: every pixel follows a ray that enters the stone,
    bounces between its flat faces and leaves towards the lights. A stone is only a list of planes
-   (direction and distance), so there are no 3D files to download. Used by Stones.jsx. */
+   (direction and distance), so there are no 3D files to download. Used by Stones.jsx and snap.js. */
 const MAX = 64;
 
 const VERTEX = "attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
@@ -98,6 +98,7 @@ export const CUTS = {
   round: brilliant(() => 1),
   oval: brilliant(a => Math.hypot(.86 * Math.cos(a), 1.12 * Math.sin(a))),
   pear: brilliant(a => Math.max(.8 - .3 * Math.sin(a), 1.2 * Math.sin(a))),
+  cushion: brilliant(a => .98 * (Math.abs(Math.cos(a)) ** 1.5 + Math.abs(Math.sin(a)) ** 1.5) ** (1 / 1.5)),
   emerald: steps(.82, 1.06, 1.12)
 };
 
