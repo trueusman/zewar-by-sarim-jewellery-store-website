@@ -49,7 +49,8 @@ export const SHOP = {
      (licence-free stock photos from Pexels, not Sarim's own work) and a click asks for one like it on WhatsApp.
      The order is one row for each kind, one column for each stone: blue, red, green, purple, yellow */
   snap: {
-    title: "The Snap Edit", line: "Five stones. One snap.", end: "Pick your colour",
+    title: import.meta.env?.DEV ? "The Avengers Theme" : "The Snap Edit",  // a test name, only on this computer; the live site never gets it
+    line: "Five stones. One snap.", end: "Pick your colour",
     pieces: [
       { image: "blue-ring", name: "Blue ring", link: "vine-ring" },
       { image: "nose-pin", name: "Red nose pin", link: "flower-nose-pin" },
