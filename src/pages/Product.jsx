@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SHOP } from "../data/shop.js";
 import { alsoLike, external, findProduct, priceRequest, waLink, weightText } from "../utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
+import HeartButton from "../components/HeartButton.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 import SizePicker from "../components/SizePicker.jsx";
@@ -26,6 +27,7 @@ export default function Product({ id, onAdd }) {
           <SizePicker product={product} value={size} onChange={setSize} />
           <button type="button" className="btn dark" onClick={() => onAdd(id, size)}>Add to enquiry bag</button>
           <a className="btn wabtn" href={waLink(priceRequest([{ id, size }]))} {...external}><WhatsAppIcon />DM us on WhatsApp</a>
+          <HeartButton id={id} text />
           <details open>
             <summary>Description</summary>
             {weight && <p aria-live="polite"><b>Weight{size && ` in ${size}`}: {weight}{!size && !product.weight && ", depending on the size"}</b></p>}

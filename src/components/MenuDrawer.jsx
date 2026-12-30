@@ -1,30 +1,21 @@
 import { COLLECTIONS, SHOP } from "../data/shop.js";
 import { external, inCollection, NAV, waLink } from "../utils.js";
 import Drawer from "./Drawer.jsx";
-import { SearchIcon, WhatsAppIcon } from "./Icons.jsx";
+import { ArrowIcon, CloseIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";
+import SearchBox from "./SearchBox.jsx";
 
 const LISTS = NAV.filter(link => !COLLECTIONS.some(c => c.id === link.id));  // Shop All, New Arrivals, Monthly Sale
 
 export default function MenuDrawer({ open, onClose, current }) {
   const here = id => id === current ? "page" : undefined;
 
-  const search = e => {
-    e.preventDefault();
-    const text = new FormData(e.target).get("q").trim();
-    if (!text) return;
-    location.hash = `#/search/${encodeURIComponent(text)}`;
-    e.target.reset();
-    onClose();
-  };
-
   return (
     <Drawer title="Menu" side="left menu" open={open} onClose={onClose}
       head={<a className="menu-brand" href="#/" onClick={onClose}><img src={SHOP.logoMark} alt="" /><img src={SHOP.logoText} alt={`${SHOP.name}, home`} /></a>}>
-      <form className="menu-search" role="search" onSubmit={search}>
-        <input name="q" type="search" placeholder="Men rings, blue stone, sets" aria-label="Search" enterKeyHint="search" />
-        <button aria-label="Search"><SearchIcon /></button>
-      </form>
+      <SearchBox key={open} className="menu-search" placeholder="Men rings, blue stone, sets" onGo={onClose} 
+        before={<button className="swap" aria-label="Search"><SearchIcon /><ArrowIcon /></button>}
+        after={<button type="reset" className="clear" aria-label="Clear"><CloseIcon /></button>} />
       <nav aria-label="Menu" onClick={e => { if (e.target.closest("a")) onClose(); }}>
         <div className="menu-lists">
           {LISTS.map(({ id, name }) => <a key={id} href={`#/c/${id}`} aria-current={here(id)}>{name}</a>)}
@@ -42,6 +33,7 @@ export default function MenuDrawer({ open, onClose, current }) {
         <a className="btn line" href={waLink("Hi! I have a question about your jewellery.")} {...external}><WhatsAppIcon />Chat on WhatsApp</a>
         <p>{SHOP.address}</p>
         <p className="menu-links">
+          <a href="#/saved" onClick={onClose}>Saved</a>
           <a href="#/contact" onClick={onClose}>Contact and hours</a>
           {SHOP.googleReviews && <a href={SHOP.googleReviews} {...external}>Google reviews</a>}
         </p>

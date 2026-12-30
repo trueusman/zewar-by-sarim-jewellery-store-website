@@ -1,4 +1,4 @@
-import { SHOP, COLLECTIONS, PRODUCTS, SIZES } from "./data/shop.js";
+import { SHOP, COLLECTIONS, PRODUCTS, NEW_ARRIVALS, SIZES } from "./data/shop.js";
 
 export const waLink = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 export const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -13,10 +13,9 @@ export const NAV = [
 export const findProduct = id => PRODUCTS.find(p => p.id === id);
 
 /* men's pieces are kept apart: they are only in the Men collection, not in Shop All or the other lists */
-export const inCollection = id => PRODUCTS.filter(p =>
+export const inCollection = id => id === "new" ? NEW_ARRIVALS.map(findProduct).filter(Boolean) : PRODUCTS.filter(p =>
   p.collection === "men" ? id === "men" :
   id === "all" ||
-  (id === "new" && p.isNew) ||
   (id === "sale" && p.sale) ||
   (id === "colour" && p.colour) ||
   p.collection === id

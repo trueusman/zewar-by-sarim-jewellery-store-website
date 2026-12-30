@@ -15,7 +15,7 @@ main:focus{outline:0}
 .btn:hover{opacity:.82}
 .light{background:#fff;color:var(--ink)}.line{border-color:#ffffff80;color:#fff}.dark{background:var(--midnight);color:#fff}.wabtn{background:#fff;color:var(--ink);border-color:var(--ink)}
 
-#header{position:sticky;top:0;z-index:10;background:var(--midnight);color:#fff;border-bottom:1px solid #c3c9d340;transition:background .25s,color .25s}
+#header{position:sticky;top:0;z-index:10;background:var(--midnight);color:#fff;border-bottom:1px solid #c3c9d34d;transition:background .35s}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px var(--pad)}
 .bar>div{display:flex;gap:6px}.bar>div:last-child{justify-content:flex-end}
 .bar button,.bar>div a{width:44px;height:44px;display:grid;place-items:center;position:relative;padding:0}
@@ -23,36 +23,75 @@ main:focus{outline:0}
 .brand{display:flex;align-items:center;gap:14px}
 .brand .mark{height:56px}.brand .word{height:46px}.brand .full{width:140px}
 #count{position:absolute;top:3px;right:2px;font-size:12px;font-weight:500}
-#header nav{display:flex;justify-content:center;gap:clamp(18px,2vw,32px);padding:0 var(--pad) 12px;font:400 20px/1.4 var(--label);letter-spacing:.03em;white-space:nowrap}
-/* the line grows from the left and leaves to the right; the open page keeps its line */
-#header nav a{position:relative;padding-bottom:3px}
-#header nav a:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,.8,.25,1)}
-#header nav a:hover:after,#header nav a:focus-visible:after,#header nav a[aria-current]:after{transform:scaleX(1);transform-origin:left}
+/* the one-line header for wide screens: logo on the left, then links, search and icons */
+.wide{display:none}
+@media(min-width:1251px){
+  .bar{display:none}
+  .wide{display:flex;align-items:center;gap:clamp(20px,2.4vw,44px);height:92px;padding:0 var(--pad)}
+  #header{border-bottom:0;background:radial-gradient(ellipse 60% 130% at 45% 0,#1b2743,var(--midnight))}
+  #header:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--steel),var(--chandi) 25%,#fff 50%,var(--chandi) 75%,var(--steel))}
+  .wide-brand{display:flex;align-items:center;gap:10px;flex:none}
+  .wide-brand img{height:42px}.wide-brand img+img{height:38px}
+  .wide nav{display:flex;align-items:center;gap:clamp(18px,1.9vw,34px);font:400 16px/1.4 var(--display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .wide nav button{display:flex;align-items:center;gap:7px;padding:0;letter-spacing:inherit;text-transform:inherit}
+  .drop svg{flex:none;width:12px;transition:transform .2s cubic-bezier(.22,.8,.25,1)}.drop.open svg{transform:rotate(180deg)}
+  /* a short line, soft at both ends, grows from the middle; the open page keeps its line */
+  .wide nav a,.wide nav button{position:relative;padding:6px 0}
+  .wide nav a:after,.wide nav button:after{content:"";position:absolute;left:50%;bottom:-3px;width:52px;height:2px;margin-left:-26px;background:linear-gradient(90deg,#fff0,#fff,#fff0);transform:scaleX(0);transition:transform .45s cubic-bezier(.22,.8,.25,1)}
+  .wide nav a:hover:after,.wide nav a:focus-visible:after,.wide nav [aria-current]:after,.wide nav [data-here]:after,.drop.open button:after{transform:none}
+  .drop{position:relative}
+  /* the space above the list is part of it, so the mouse can cross without closing it */
+  .drop-list{position:absolute;top:100%;left:-24px;padding-top:27px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s ease-out,transform .18s cubic-bezier(.22,.8,.25,1),visibility .18s}
+  .drop.open .drop-list{visibility:visible;opacity:1;transform:none}
+  .drop-list>div{display:grid;justify-items:start;gap:4px;padding:18px 48px 20px 24px;background:var(--midnight);border:1px solid #c3c9d34d;box-shadow:0 14px 30px #0f172955}
+  /* only the icon at rest. A click draws a line from it to the left, then the words can be typed on the line.
+     The box is as wide as the line at once (nothing shows yet) and shrinks back after the line has gone, so nothing beside it moves */
+  .wide-search{display:flex;flex:0 1 auto;width:42px;min-width:42px;margin-left:auto;transition:width 0s .4s}
+  .wide-search:focus-within,.wide-search:has(input:not(:placeholder-shown)){width:300px;transition-delay:0s}
+  .wide-search:before{content:"";position:absolute;inset:auto 0 2px;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.22,.8,.25,1)}
+  .wide-search:focus-within:before,.wide-search:has(input:not(:placeholder-shown)):before{transform:none}
+  .wide-search input{flex:1;width:0;min-width:0;height:42px;padding:0;border:0;outline:0;appearance:none;background:none;font-size:18px;opacity:0;transition:opacity .15s}
+  .wide-search:focus-within input,.wide-search input:not(:placeholder-shown){padding-left:4px;opacity:1;transition:opacity .25s .22s}
+  .wide-search input::placeholder{color:#dfe3ea;opacity:1}
+  .wide-search .go{flex:none;width:42px;height:42px;padding:10px}.wide-search .go svg{display:block;width:22px}
+  .wide-search .found-list{animation-delay:.25s;animation-fill-mode:backwards}
+  .wide input::-webkit-search-cancel-button{margin-right:14px;filter:brightness(0) invert(1)}.wide :focus-visible{outline-color:#fff}.wide .found-list :focus-visible{outline-color:var(--steel)}
+  .wide-icons{display:flex;gap:4px;flex:none}
+  .wide-icons>*{min-width:40px;height:44px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+  .wide-icons svg{width:23px}.wide-icons .wa-icon{width:21px}.wide-icons>*{position:relative}.wide-icons b{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:linear-gradient(135deg,#fff,var(--chandi));color:var(--ink);font:500 15px/19px var(--text);text-align:center}
+}
+/* room for a bigger logo and links */
+@media(min-width:1360px){.wide-brand img{height:52px}.wide-brand img+img{height:46px}}
+@media(min-width:1600px){.wide nav{font-size:18px}}
 .home #header{position:fixed;left:0;right:0}
-.home #header:not(.solid){background:transparent;color:#fff;border-color:#ffffff40}
+/* on the big photo it is completely clear. Once the page moves, the photo's colour (--tint, from Hero.jsx)
+   comes in a little behind the links */
+.home #header:not(.past){background:transparent;border-color:#ffffff40}
+.home #header:not(.past) .drop-list>div{background:var(--tint,var(--midnight))}
+.home #header.solid:not(.past){background:color-mix(in srgb,var(--tint,var(--midnight)) 62%,transparent)}
 
 .hero{position:relative;height:min(820px,86svh);min-height:540px;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 70% 40%,#4b566b,#1c2740 48%,#0f1729)}
 .hero-art{position:absolute;inset:0}
 .hero-art img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
-.slide:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0f1729e6,#0f1729cc 13%,#0f172900 27%),linear-gradient(75deg,#0f1729b3,#0f172900 55%)}
-.hero-copy{position:absolute;z-index:1;left:var(--pad);bottom:54px;max-width:520px}
+.slide:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#1a1518b8,#1a15188c 11%,#1a151800 30%),linear-gradient(75deg,#0f1729b3,#0f172900 55%)}
+.hero-copy{position:absolute;z-index:1;left:var(--pad);bottom:54px;max-width:520px;-webkit-mask-image:linear-gradient(#0000 calc(var(--hide,0px) - 26px),#000 var(--hide,0px));mask-image:linear-gradient(#0000 calc(var(--hide,0px) - 26px),#000 var(--hide,0px))}
 .hero .title{font:400 clamp(44px,5.6vw,76px)/1.05 var(--display);letter-spacing:0}
 .title span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.title b{display:block;font-weight:400}
 .script{font:400 clamp(48px,4.7vw,60px)/1.1 var(--script)}
 .sub{font:italic 400 clamp(26px,2.8vw,36px)/1.25 var(--text)}
 .hero .sub{position:relative;margin:22px 0 14px;padding-left:56px}
-.hero .sub:before{content:"";position:absolute;left:0;top:50%;width:38px;border-top:1px solid var(--chandi)}
+/* the star of the logo */
+.hero .sub:before{content:"";position:absolute;left:0;top:calc(50% - 17px);width:34px;height:34px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23e9ebef' stroke-width='1.2'%3E%3Cpath d='M7 7h20v20H7zM17 2.9 31.1 17 17 31.1 2.9 17z'/%3E%3Cpath d='m17 12.5 4.5 4.5-4.5 4.5-4.5-4.5z' fill='%23e9ebef' stroke='none'/%3E%3C/svg%3E")}
 .hero-copy .btn{margin-top:28px}
 .slide{position:absolute;inset:0;visibility:hidden;background:radial-gradient(ellipse at 70% 45%,#27324b,#0f1729 62%)}
 .slide.was{visibility:visible;z-index:1}.slide.on{visibility:visible;z-index:2;animation:wipe 1.3s cubic-bezier(.77,0,.175,1) both}.slide.first{animation:none}
+/* the background goes from a little lighter to darker, like the light in these photos */
+.dark-slide{background:linear-gradient(color-mix(in srgb,var(--shade),#fff 3%),color-mix(in srgb,var(--shade),#000 45%))}
+.dark-slide:after{background:linear-gradient(#000000b8,#0009 11%,#0000 26%),linear-gradient(75deg,#0000008c,#0000 50%)}
 .dark-photo{left:26%}.dark-photo img{object-position:50% 50%}
 .dark-photo{-webkit-mask-image:linear-gradient(90deg,#0000,#000 38%);mask-image:linear-gradient(90deg,#0000,#000 38%)}
-.hero-tabs{position:absolute;z-index:3;right:var(--pad);bottom:44px;display:flex;align-items:end;gap:22px}
-.hero-tabs button{position:relative;min-width:112px;height:44px;padding:12px 0 0;text-align:left;font:400 18px/1.2 var(--label);letter-spacing:.03em;color:#ffffffc9;transition:color .3s}
-.hero-tabs button:before,.hero-tabs i{content:"";position:absolute;inset:0 0 auto;height:1px;background:#ffffff59}
-.hero-tabs i{height:2px;background:#fff;transform:scaleX(0);transform-origin:left}
-.hero-tabs .on{color:#fff}.hero-tabs .on i{animation:fill 7s linear both}.hero.paused .on i{animation-play-state:paused}
-.hero-tabs .hero-pause{min-width:44px;width:44px;padding:0;display:grid;place-items:center}.hero-tabs .hero-pause:before{content:none}.hero-pause svg{width:20px}
+/* never seen: its "fill" animation is the clock that changes the slides (Hero.jsx) */
+.hero-clock{position:absolute;width:1px;height:1px;opacity:0;animation:fill 7s linear both}
 
 .wrap{padding:clamp(44px,5vw,70px) var(--pad) 10px}
 .page{min-height:55vh}
@@ -160,20 +199,18 @@ dialog::backdrop{background:#0f1729b3}
 .wa{position:fixed;right:18px;bottom:18px;z-index:9;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px #0004}.wa svg{width:30px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:12px 24px;transition:transform .3s;z-index:20;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
 
-@media(max-width:1200px){#header nav{display:none}}
 @media(max-width:1000px){
-  .hero-copy{right:var(--pad);bottom:96px}
-  .hero-tabs{left:var(--pad);bottom:18px}.hero-tabs button{flex:1;min-width:0}.hero-tabs .hero-pause{flex:none}
+  .hero-copy{right:var(--pad);bottom:28px}
 }
 @media(max-width:760px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
   .card h3,.mosaic span{font-size:17px;letter-spacing:0}.mosaic span{left:12px;bottom:10px}
   .track{grid-auto-columns:62%}.arrow{display:none}
   .brand{gap:8px}.brand .mark{height:42px}.brand .word{height:32px}.bar{padding:8px}.bar>div{gap:0}
-  .hero .sub{padding-left:44px;margin:16px 0 0}.hero .sub:before{width:30px}
+  .hero .sub{padding-left:44px;margin:16px 0 0}.hero .sub:before{top:calc(50% - 15px);width:30px;height:30px}
   .hero-copy .btn{margin-top:20px}
   .dark-photo{inset:56px 0 40%}.dark-photo{-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}
-  .hero-tabs{gap:12px}.hero-tabs button{font-size:16px}
+  
   .mosaic{grid-template-columns:1fr 1fr;gap:12px}.mosaic a:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:1}
   .edit,.trio,.duo,.product{grid-template-columns:minmax(0,1fr)}
   .edit{gap:32px}.edit-items{gap:10px}
@@ -183,7 +220,7 @@ dialog::backdrop{background:#0f1729b3}
 }
 
 .mono{filter:grayscale(1) brightness(1.06)}
-.hero-art img{filter:saturate(.7)}
+.hero-art img{filter:saturate(.7)}.hero-art .mono{filter:grayscale(1)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- WhatsApp icon ---------- */
@@ -193,7 +230,7 @@ dialog::backdrop{background:#0f1729b3}
 /* ---------- animation ---------- */
 @keyframes settle{from{transform:scale(1.1)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@keyframes grow{from{transform:scaleX(0)}}
+@keyframes star-in{from{opacity:0;transform:rotate(-135deg) scale(.5)}}
 @keyframes ring{from{box-shadow:0 0 0 0 #25d36699}to{box-shadow:0 0 0 18px #25d36600}}
 @keyframes from-left{from{transform:translateX(-100%)}}
 @keyframes from-right{from{transform:translateX(100%)}}
@@ -205,7 +242,25 @@ dialog::backdrop{background:#0f1729b3}
 .hero-art img{will-change:transform}.slide.on img,.slide.was img{animation:settle 9s cubic-bezier(.22,.6,.2,1) both}
 .on .title b{animation:line-up 1.1s .55s cubic-bezier(.22,.8,.25,1) both}.on .title span+span b{animation-delay:.68s}
 .on .sub,.on .hero-copy .btn{animation:rise 1.1s .85s cubic-bezier(.22,.8,.25,1) both}.on .hero-copy .btn{animation-delay:1.02s}
-.hero .sub:before{transform-origin:left}.on .sub:before{animation:grow 1.1s 1.2s cubic-bezier(.22,.8,.25,1) both}
+.on .sub:before{animation:star-in 1.1s 1.2s cubic-bezier(.22,.8,.25,1) both}
+
+/* the opening: the outline of the logo (a square and a diamond) opens from the size it has on the loading screen until it covers the photo.
+   --r: from the middle to the points of the diamond      --e: how far the silver edge stands out */
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
+@keyframes star-open{from{--r:66px}to{--r:calc(50vw + 45vh)}}
+@keyframes from-big{from{transform:scale(1.22)}}
+.star,.star>div,.star img{position:absolute;inset:0}
+.star{overflow:hidden;--r:calc(50vw + 45vh);animation:star-open 2.2s cubic-bezier(.77,0,.175,1) both}
+.star:before{--e:2px;content:"";position:absolute;inset:0;background:var(--chandi)}
+.star>div{--e:0px}
+.star:before,.star>div{--p:calc(var(--r) + var(--e));--s:calc(var(--r)*.7 + var(--e));--n:calc(var(--r)*.3 + var(--e)*.42);
+  clip-path:polygon(50% calc(50% - var(--p)),calc(50% + var(--n)) calc(50% - var(--s)),calc(50% + var(--s)) calc(50% - var(--s)),calc(50% + var(--s)) calc(50% - var(--n)),calc(50% + var(--p)) 50%,calc(50% + var(--s)) calc(50% + var(--n)),calc(50% + var(--s)) calc(50% + var(--s)),calc(50% + var(--n)) calc(50% + var(--s)),50% calc(50% + var(--p)),calc(50% - var(--n)) calc(50% + var(--s)),calc(50% - var(--s)) calc(50% + var(--s)),calc(50% - var(--s)) calc(50% + var(--n)),calc(50% - var(--p)) 50%,calc(50% - var(--s)) calc(50% - var(--n)),calc(50% - var(--s)) calc(50% - var(--s)),calc(50% - var(--n)) calc(50% - var(--s)))}
+.hero .star img{animation:from-big 2.2s cubic-bezier(.77,0,.175,1) both}
+
+.opening .slide:first-child .hero-art>img{animation:none}.opening:not(.settled) .slide:first-child .hero-art>img{opacity:0}
+.opening .slide:first-child.on .title b{animation-delay:1.05s}.opening .slide:first-child.on .title span+span b{animation-delay:1.18s}
+.opening .slide:first-child.on .sub{animation-delay:1.35s}.opening .slide:first-child.on .sub:before{animation-delay:1.7s}.opening .slide:first-child.on .hero-copy .btn{animation-delay:1.52s}
+.opening.wait .slide:first-child *,.opening.wait .slide:first-child .sub:before{animation-play-state:paused}
 
 [data-reveal]{opacity:0;translate:0 18px}
 [data-reveal=in]{opacity:1;translate:none;transition:opacity 1.1s cubic-bezier(.3,0,.3,1) var(--delay,0s),translate 1.2s cubic-bezier(.22,.8,.25,1) var(--delay,0s)}
@@ -299,8 +354,15 @@ img.loading{color:transparent;background:linear-gradient(100deg,var(--mist) 35%,
 .drawer.menu[open]{display:flex;flex-direction:column}
 .menu .dhead{position:sticky;top:0;z-index:2;margin:0;padding:14px 12px 14px 20px;background:var(--midnight)}
 .menu-brand{display:flex;align-items:center;gap:10px}.menu-brand img:first-child{width:44px}.menu-brand img:last-child{width:126px}
-.menu-search{display:flex;margin:4px 20px 0;border:1px solid var(--steel);transition:border-color .25s}.menu-search:focus-within{border-color:var(--chandi)}
-.menu-search input{flex:1;min-width:0;border:0;padding:11px 0 11px 16px;background:none;color:#fff;outline:0;appearance:none}.menu-search input::placeholder{color:var(--chandi);opacity:1}
+/* white field: with the cursor or text in it the search icon turns into an arrow that starts the search, and a clear button comes in */
+.menu-search{display:flex;align-items:center;margin:4px 20px 0;border-radius:4px;background:#fff;color:var(--ink)}.menu-search:focus-within{outline:2px solid var(--chandi);outline-offset:2px}
+.menu-search input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;outline:0;appearance:none}.menu-search input::placeholder{color:var(--steel);opacity:1}.menu-search input::-webkit-search-cancel-button{display:none}
+.menu-search .swap{display:grid;width:48px;height:48px;padding:13px}.swap svg{grid-area:1/1;width:22px;stroke-width:1.7;transition:transform .35s cubic-bezier(.22,.8,.25,1),opacity .2s}
+.swap svg+svg{opacity:0;transform:rotate(-80deg)}
+.menu-search:focus-within .swap svg,.menu-search:has(input:not(:placeholder-shown)) .swap svg{opacity:0;transform:rotate(80deg)}
+.menu-search:focus-within .swap svg+svg,.menu-search:has(input:not(:placeholder-shown)) .swap svg+svg{opacity:1;transform:none}
+.menu-search .clear{padding:13px;transition:transform .25s cubic-bezier(.22,.8,.25,1),opacity .2s,visibility .25s}.menu-search .clear svg{stroke-width:1.8}
+.menu-search input:placeholder-shown~.clear{visibility:hidden;opacity:0;transform:scale(.6)}
 .menu nav{padding:0 20px}
 .menu-lists{padding:8px 0 20px}
 .drawer .menu-lists a{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff24;font:400 20px/1.3 var(--label);letter-spacing:.03em}
@@ -328,3 +390,45 @@ img.loading{color:transparent;background:linear-gradient(100deg,var(--mist) 35%,
 .not-here h2{font:400 26px/1.25 var(--display);letter-spacing:0;overflow-wrap:anywhere}.not-here p{padding-top:6px;color:var(--steel)}.not-here p a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.not-here{padding:26px 20px}.not-here .btn{width:100%}}
 .note{margin:-8px 0 28px;color:var(--steel);text-wrap:pretty}
+
+/* localhost only: buttons to compare the hero openings */
+
+/* the list below a search field */
+.search-box{position:relative}
+.found-list{position:absolute;z-index:5;top:calc(100% + 8px);left:0;right:0;max-height:min(560px,70dvh);overflow:auto;overscroll-behavior:contain;padding:18px 18px 12px;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 34px #0f172930;animation:list-in .18s cubic-bezier(.22,.8,.25,1)}
+@keyframes list-in{from{opacity:0;transform:translateY(-6px)}}
+.wide-search .found-list{left:auto;width:360px}
+.found-list h2{padding-bottom:8px;font:400 18px/1.3 var(--display);letter-spacing:0;overflow-wrap:anywhere}.found-list div p{padding-bottom:4px;color:var(--steel);font-size:18px}
+.trending{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.trending a{padding:7px 13px;border:1px solid var(--line);border-radius:18px;font-size:17px;line-height:1.3;transition:border-color .2s}
+.hit{display:flex;align-items:center;gap:14px;margin:0 -10px;padding:7px 10px;border-radius:6px;transition:background .15s}
+.hit .thumb{flex:none;width:58px;height:58px;border-radius:4px}.hit span:last-child{min-width:0;display:grid;gap:2px}.hit b{font:400 18px/1.25 var(--display)}.hit i{color:var(--steel);font-size:17px;line-height:1.2}
+.found-list .all{display:block;padding:10px 0;font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.hit:focus-visible{background:var(--mist);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.hit:hover{background:var(--mist)}.trending a:hover{border-color:var(--ink)}.found-list .all:hover{text-decoration-color:currentColor}}
+
+/* the heart that saves a piece */
+.like{--heart:#ff5b89;position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;color:var(--ink)}
+.like:after{content:"";position:absolute;inset:-4px}  /* a bigger area for fingers */
+.like span{position:relative;display:grid;place-items:center;width:20px;height:20px}
+.like svg{grid-area:1/1;width:100%;fill:currentColor}.like[aria-pressed=true] svg{fill:var(--heart)}
+.like .sparks{position:absolute;width:58px;max-width:none;overflow:visible;fill:none!important;stroke:var(--heart);stroke-width:4;stroke-linecap:round;opacity:0;pointer-events:none}
+.like.pop svg:first-child{animation:heart-pop .7s}.like.pop .sparks{animation:sparks .55s ease-out}
+.like:active span{transform:scale(.88)}
+@keyframes heart-pop{0%{transform:scale(0)}35%{transform:scale(1.25)}65%{transform:scale(1);filter:brightness(1.25)}}
+@keyframes sparks{0%{opacity:1;transform:scale(0)}50%{opacity:1}to{opacity:0;transform:scale(1.35)}}
+.has-like{position:relative}.has-like>a{display:block}
+.has-like .like{position:absolute;z-index:1;top:8px;right:8px;border-radius:50%;background:#ffffffe6}
+.like.with-text{justify-self:center;display:flex;align-items:center;gap:10px;width:auto;height:44px;padding:0 14px;font:400 19px/1 var(--label)}
+@media(max-width:760px){.has-like .like{top:6px;right:6px;width:36px;height:36px}.has-like .like span{width:18px;height:18px}}
+/* with a mouse the heart shows only on the card under the cursor (or reached by keyboard). Touch screens have no cursor, so it stays */
+@media(hover:hover) and (pointer:fine){.has-like .like{opacity:0;transition:opacity .2s}.has-like:hover .like,.has-like .like:focus-visible{opacity:1}}
+
+/* phones and tablets: the header is as clear as the photo allows, with only a breath of shade behind the icons */
+@media(max-width:1250px){
+  .slide:after{background:linear-gradient(#1a151873,#1a15184d 9%,#1a151800 24%),linear-gradient(75deg,#0f1729b3,#0f172900 55%)}
+  .dark-slide:after{background:linear-gradient(#00000073,#0000004d 9%,#0000 24%),linear-gradient(75deg,#0000008c,#0000 50%)}
+  .home #header.solid:not(.past){background:color-mix(in srgb,var(--tint,var(--midnight)) 44%,transparent)}
+  .bar{padding-top:13px;padding-bottom:13px}
+  .home #header:not(.past) .bar :is(svg,img){filter:drop-shadow(0 1px 2px #0000006b)}
+}

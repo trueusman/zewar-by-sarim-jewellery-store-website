@@ -4,15 +4,51 @@ import { SHOP } from "../data/shop.js";
 const SLIDES = SHOP.heroSlides;
 const WIPE = 1400;  // a little longer than the "wipe" animation in index.css
 
-/* Slides change when the line above the current name has filled up (the "fill" animation
-   in index.css sets the time). With reduced motion there is no line, so they stay put. */
+/* The opening: once per page load the first photo opens inside the star of the logo (.star in index.css).
+   "wait" until the photo is here, "play", then "settled" until the next slide has taken over,
+   so nothing on the first slide starts again. */
+let opened = false;
+const wantsOpening = () => !opened && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Slides change when the unseen "hero-clock" ends its "fill" animation (index.css
+   sets the time). With reduced motion it does not run, so they stay put. */
 export default function Hero() {
   const [{ now, before }, setSlide] = useState({ now: 0, before: null });
-  const [paused, setPaused] = useState(false);
   const [loadAll, setLoadAll] = useState(false);
+  const [opening, setOpening] = useState(() => wantsOpening() && "wait");
   const hero = useRef();
   const wanted = useRef(0);
   const touch = useRef(null);
+
+  /* a photo that takes too long simply appears */
+  useEffect(() => {
+    opened = true;
+    if (opening !== "wait") return;
+    const timer = setTimeout(() => setOpening(false), 5000);
+    return () => clearTimeout(timer);
+  }, [opening]);
+
+  /* the header takes the colour of the photo below it; until the first photo is open it stays navy */
+  const tint = opening === "wait" || opening === "play" ? "" : SLIDES[now].tint ?? "";
+  useEffect(() => {
+    const page = document.documentElement.style;
+    page.setProperty("--tint", tint || "var(--midnight)");
+    return () => page.removeProperty("--tint");
+  }, [tint]);
+
+  /* the header is see-through here, so the words fade out before they pass below it (--hide is used in index.css) */
+  useEffect(() => {
+    const fade = () => {
+      if (window.scrollY > hero.current.offsetHeight) return;
+      const edge = document.getElementById("header").offsetHeight + 16;
+      const copies = [...hero.current.querySelectorAll(".hero-copy")];
+      const hidden = copies.map(copy => Math.max(0, edge - copy.getBoundingClientRect().top));
+      copies.forEach((copy, i) => copy.style.setProperty("--hide", `${hidden[i]}px`));
+    };
+    fade();
+    window.addEventListener("scroll", fade, { passive: true });
+    return () => window.removeEventListener("scroll", fade);
+  }, []);
 
   /* the first photo gets the connection to itself */
   useEffect(() => {
@@ -22,7 +58,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (before === null) return;
-    const timer = setTimeout(() => setSlide(s => ({ ...s, before: null })), WIPE);
+    const timer = setTimeout(() => { setSlide(s => ({ ...s, before: null })); setOpening(false); }, WIPE);
     return () => clearTimeout(timer);
   }, [now, before]);
 
@@ -46,14 +82,21 @@ export default function Hero() {
   };
 
   return (
-    <section className={`hero${paused ? " paused" : ""}`} ref={hero} aria-label="Featured"
+    <section className={`hero${opening ? ` opening ${opening}` : ""}`} ref={hero} aria-label="Featured"
       onTouchStart={e => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }} onTouchEnd={swipeEnd}>
-      {SLIDES.map(({ image, dark, title, sub, button, link }, i) => {
+      {SLIDES.map(({ image, dark, mono, tint: shade, title, sub, button, link }, i) => {
         const Title = i === 0 ? "h1" : "h2";
         const state = i === now ? (before === null && now === 0 ? " on first" : " on") : i === before ? " was" : "";
         return (
-          <div key={link} className={`slide${state}`} aria-hidden={i !== now || undefined}>
-            <div className={`hero-art${dark ? " dark-photo" : ""}`}>{(i === 0 || loadAll) && <img src={image} alt="" />}</div>
+          <div key={link} className={`slide${dark ? " dark-slide" : ""}${state}`} style={dark ? { "--shade": shade } : undefined} aria-hidden={i !== now || undefined}>
+            <div className={`hero-art${dark ? " dark-photo" : ""}`}>
+              {(i === 0 || loadAll) && <img className={mono ? "mono" : undefined} src={image} alt="" onLoad={i === 0 ? () => setOpening(o => o === "wait" ? "play" : o) : undefined} onError={i === 0 ? () => setOpening(false) : undefined} />}
+              {i === 0 && opening === "play" && (
+                <div className="star" aria-hidden="true" onAnimationEnd={e => { if (e.target === e.currentTarget) setOpening("settled"); }}>
+                  <div><img src={image} alt="" /></div>
+                </div>
+              )}
+            </div>
             <div className="hero-copy">
               <Title className="title">{title.map(line => <span key={line}><b>{line}</b></span>)}</Title>
               <p className="sub">{sub[0]}<br />{sub[1]}</p>
@@ -62,16 +105,7 @@ export default function Hero() {
           </div>
         );
       })}
-      <div className="hero-tabs">
-        {SLIDES.map(({ name }, i) => (
-          <button key={name} type="button" className={i === now ? "on" : ""} aria-current={i === now || undefined} onClick={() => go(i)}>
-            <i onAnimationEnd={() => go(now + 1)} />{name}
-          </button>
-        ))}
-        <button type="button" className="hero-pause" aria-label={paused ? "Play slides" : "Pause slides"} onClick={() => setPaused(!paused)}>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={paused ? "M8 5v14l11-7z" : "M7 5h3v14H7zm7 0h3v14h-3z"} /></svg>
-        </button>
-      </div>
+      <i key={now} className="hero-clock" onAnimationEnd={() => go(now + 1)} />
     </section>
   );
 }

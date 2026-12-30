@@ -1,4 +1,4 @@
-import { PRODUCTS } from "./data/shop.js";
+import { PRODUCTS, NEW_ARRIVALS } from "./data/shop.js";
 
 /* EDIT HERE to add search words. Each line is one meaning: every word on it finds the same pieces.
    English and Roman Urdu; plurals and small spelling mistakes are handled below. */
@@ -18,7 +18,7 @@ const WORDS = {
   blue: "blue blu neela neeli neelay nila sapphire safire neelam firoza feroza turquoise",
   red: "red laal lal surkh aqeeq aqiq akik agate yaqoot ruby marjan",
   yellow: "yellow peela peeli zard pukhraj",
-  white: "white safed safaid sufaid moonstone opal pearl moti",
+  white: "white safed safaid sufaid moonstone opal",
   light: "light halka halke halki sky pastel jade",
   green: "green hara hari haray sabz emerald zamurd zamurrud zamarud panna",
   pink: "pink gulabi rose",
@@ -29,6 +29,8 @@ const WORDS = {
   flower: "flower flowar phool phul floral",
   leaf: "leaf leave vine patta patti pattay bel",
   snake: "snake snak saanp sanp naag cobra serpent",
+  turkish: "turkish turki turky turkey turk ottoman osmani usmani sultan istanbul",
+  pearl: "pearl moti motiyon",
   sword: "sword talwar talwaar zulfiqar",
   dragon: "dragon dragan azdaha ajdaha",
   octopus: "octopus octopas",
@@ -84,7 +86,7 @@ const INDEX = PRODUCTS.map(product => {
     ...KIND[product.type].split(" "), "silver",
     product.collection === "men" ? "men" : "women",
     ...(product.type === "set" ? ["engagement"] : []),
-    ...(product.isNew ? ["new"] : []), ...(product.sale ? ["sale"] : []),
+    ...(product.isNew || NEW_ARRIVALS.includes(product.id) ? ["new"] : []), ...(product.sale ? ["sale"] : []),
     ...(product.tags ?? "").split(" ").filter(Boolean)
   ]);
   for (const word of name) for (const meaning of meanings.get(word) ?? [word]) facts.add(meaning);

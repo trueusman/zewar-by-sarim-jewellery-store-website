@@ -5,6 +5,8 @@ const Icon = ({ children }) => (
 export const MenuIcon = () => <Icon><path d="M4 8h16M4 16h16" /></Icon>;
 export const CloseIcon = () => <Icon><path d="M5 5l14 14M19 5L5 19" /></Icon>;
 export const SearchIcon = () => <Icon><circle cx="11" cy="11" r="6" /><path d="M16 16l5 5" /></Icon>;
+export const HeartIcon = () => <Icon><path d="M12 20S4 15.2 4 9.4A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8 2.2C20 15.2 12 20 12 20z" /></Icon>;
+export const ArrowIcon = () => <Icon><path d="M4 12h16m-6-6 6 6-6 6" /></Icon>;
 export const BagIcon = () => <Icon><path d="M5 8h14l1 13H4L5 8zM9 8V6a3 3 0 016 0v2" /></Icon>;
 export const WhatsAppIcon = () => (
   <svg className="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { findProduct } from "./utils.js";
 
 /* "#/p/pink-ring" -> { page: "p", arg: "pink-ring" } */
@@ -19,14 +19,15 @@ export function useRoute() {
   return route;
 }
 
-export function useScrolled(limit = 40) {
+/* limit: how many pixels, or a function that measures it      page: checks again when this changes */
+export function useScrolled(limit, page) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > limit);
+    const update = () => setScrolled(window.scrollY > (typeof limit === "function" ? limit() : limit));
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [limit]);
+  }, [limit, page]);
   return scrolled;
 }
 
@@ -52,6 +53,36 @@ export function useReveal(routeKey) {
     });
     return () => observer.disconnect();
   }, [routeKey]);
+}
+
+/* closes an open list when the visitor clicks or tabs somewhere else */
+export function useOutside(box, open, close) {
+  const latest = useRef(close);
+  latest.current = close;
+  useEffect(() => {
+    if (!open) return;
+    const check = e => { if (!box.current?.contains(e.target)) latest.current(); };
+    document.addEventListener("pointerdown", check);
+    document.addEventListener("focusin", check);
+    return () => {
+      document.removeEventListener("pointerdown", check);
+      document.removeEventListener("focusin", check);
+    };
+  }, [box, open]);
+}
+
+/* the pieces a visitor marked with the heart, newest first; kept on their own device */
+export function useSaved() {
+  const [ids, setIds] = useState(() => {
+    try {
+      const list = JSON.parse(localStorage.getItem("saved"));
+      return Array.isArray(list) ? list.filter(findProduct) : [];
+    } catch { return []; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("saved", JSON.stringify(ids)); } catch { /* storage is blocked */ }
+  }, [ids]);
+  return { ids, toggle: id => setIds(list => list.includes(id) ? list.filter(x => x !== id) : [id, ...list]) };
 }
 
 function savedBag() {
