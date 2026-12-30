@@ -53,56 +53,26 @@ export function hitSound(audio, hit, at = audio.currentTime + .005) {
   if (hit === 3) bells(audio, out, at + .28);
 }
 
-/* ---------- The Snap Edit: a small score of our own, also made by the browser ---------- */
-/* a big hall: the echo of every sound below */
-function hall(audio, out) {
-  const echo = audio.createConvolver(), wet = audio.createGain(), soft = audio.createBiquadFilter(), room = audio.createBuffer(2, audio.sampleRate * 2.4, audio.sampleRate);
-  [0, 1].forEach(side => {
-    const data = room.getChannelData(side);
-    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 3.2;
+/* ---------- The Snap Edit: recordings of our own small orchestra (tools/sound makes them) ---------- */
+/* strings, drums and tune run in circles together and come in one after another with the scroll; stones holds five short calls */
+const PARTS = ["strings", "drums", "tune", "stones", "snap"];
+const ROUND = 32 * 60 / 116 / 2, CALL = 1.8;                  // seconds: four bars, and the room each call has in its file
+const SET = .7, HOLD = .787;                                 // HOLD: one held breath before the snap
+const recorded = {};
+let audio, stage, tunes, calls, ending, loops, layers = {}, asked = false;
+
+export function loadMusic() {
+  if (asked) return;
+  asked = true;
+  const reader = new (window.OfflineAudioContext ?? window.webkitOfflineAudioContext)(2, 1, 44100);
+  PARTS.forEach(async part => {
+    try {
+      const data = await (await fetch(`/sound/${part}.mp3`)).arrayBuffer();
+      recorded[part] = await new Promise((done, fail) => reader.decodeAudioData(data, done, fail));
+    } catch { asked = false; }                               // the next visit to the page tries again
   });
-  echo.buffer = room;
-  wet.gain.value = .32;
-  soft.type = "lowpass";                                          // a warm echo: without this it hisses
-  soft.frequency.value = 1500;
-  echo.connect(soft).connect(wet).connect(out);
-  const both = audio.createGain();
-  both.connect(out);
-  both.connect(echo);
-  return both;
 }
-function drum(audio, out, at, loud) {
-  const skin = audio.createOscillator(), level = audio.createGain();
-  skin.frequency.setValueAtTime(118, at);
-  skin.frequency.exponentialRampToValueAtTime(44, at + .16);
-  level.gain.setValueAtTime(.0001, at);
-  level.gain.exponentialRampToValueAtTime(loud, at + .006);
-  level.gain.exponentialRampToValueAtTime(.0001, at + .85);
-  skin.connect(level).connect(out);
-  skin.start(at);
-  skin.stop(at + .9);
-}
-/* horns or strings: a few slightly different saws behind a filter that opens. rise and last in seconds */
-function horns(audio, out, at, notes, { loud, rise, last, bright }) {
-  const tone = audio.createBiquadFilter(), level = audio.createGain();
-  tone.type = "lowpass";
-  tone.frequency.setValueAtTime(180, at);
-  tone.frequency.exponentialRampToValueAtTime(bright, at + rise);
-  tone.frequency.exponentialRampToValueAtTime(260, at + last);
-  level.gain.setValueAtTime(.0001, at);
-  level.gain.exponentialRampToValueAtTime(loud / notes.length, at + rise);
-  level.gain.exponentialRampToValueAtTime(.0001, at + last);
-  tone.connect(level).connect(out);
-  notes.forEach(note => [-7, 0, 6].forEach(off => {
-    const saw = audio.createOscillator();
-    saw.type = "sawtooth";
-    saw.frequency.value = note;
-    saw.detune.value = off;
-    saw.connect(tone);
-    saw.start(at);
-    saw.stop(at + last + .05);
-  }));
-}
+/* the dry click of the fingers */
 function click(audio, out, at) {
   const noise = audio.createBuffer(1, Math.ceil(audio.sampleRate * .09), audio.sampleRate), data = noise.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audio.sampleRate * .009));
@@ -115,98 +85,108 @@ function click(audio, out, at) {
   fingers.connect(tone).connect(level).connect(out);
   fingers.start(at);
 }
-/* what: 0 to 4 for each stone that sits, "snap" at the end */
-export function snapSound(audio, out, what, at) {
-  if (what === "snap") {
-    click(audio, out, at);
-    drum(audio, out, at + .13, 1);
-    horns(audio, out, at + .13, [73.4, 146.8, 220, 293.7, 370], { loud: 1.5, rise: .09, last: 1.8, bright: 1800 });
-    bells(audio, out, at + .3);
-  } else {
-    drum(audio, out, at, .55);
-    horns(audio, out, at, [[146.8, 293.7], [174.6, 349.2], [196, 392], [220, 440], [261.6, 523.3]][what], { loud: .6, rise: .06, last: 1.5, bright: 1500 });
-  }
-}
-
-/* the music: our own tune, four chords over eight bars, written as steps of an eighth note.
-   It grows with the scroll: low strings, then drums, then the horns with the tune, then everything faster */
-const STEP = 60 / 116 / 2;
-const pitch = n => 440 * 2 ** ((n - 69) / 12);                    // 69 is the A above middle C
-const CHORDS = [[38, 57, 62, 65], [34, 58, 62, 65], [31, 55, 58, 62], [33, 57, 61, 64]];
-const RUN = [1, 2, 3, 2, 1, 3, 2, 3];
-const TUNE = { 0: [69, 4], 4: [74, 3], 7: [72, 1], 8: [70, 6], 14: [69, 2], 16: [67, 4], 20: [70, 2], 22: [69, 2], 24: [64, 4], 28: [69, 4],
-  32: [74, 4], 36: [77, 3], 39: [76, 1], 40: [74, 6], 46: [72, 2], 48: [70, 3], 51: [69, 1], 52: [67, 4], 56: [69, 4], 60: [73, 4] };
-function string(audio, out, at, note, loud, bright) {
-  const tone = audio.createBiquadFilter(), level = audio.createGain();
-  tone.type = "lowpass";
-  tone.frequency.value = bright;
-  level.gain.setValueAtTime(.0001, at);
-  level.gain.exponentialRampToValueAtTime(loud, at + .018);
-  level.gain.exponentialRampToValueAtTime(.0001, at + STEP * 1.25);
-  tone.connect(level).connect(out);
-  [-6, 6].forEach(off => {
-    const saw = audio.createOscillator();
-    saw.type = "sawtooth";
-    saw.frequency.value = pitch(note);
-    saw.detune.value = off;
-    saw.connect(tone);
-    saw.start(at);
-    saw.stop(at + STEP * 1.3);
-  });
-}
-/* one step of the music. p: the scroll, 0 to 1 */
-export function musicStep(audio, out, step, at, p) {
-  const n = step % 64, chord = CHORDS[Math.floor(n / 8) % 4], beat = n % 8;
-  if (beat === 0) horns(audio, out, at, [pitch(chord[0]), pitch(chord[0] + 12)], { loud: .3 + p * .3, rise: .12, last: STEP * 8.4, bright: 380 + p * 500 });
-  string(audio, out, at, chord[RUN[beat]], (beat % 4 ? .13 : .2) + p * .04, 1100 + p * 600);
-  if (p > .66) string(audio, out, at + STEP / 2, chord[RUN[beat]] + 12, .07, 1500);
-  if (p > .2 && (beat === 0 || beat === 3 || (p > .45 && beat === 6))) drum(audio, out, at, beat ? .32 : .5);
-  if (p > .66 && beat % 2) drum(audio, out, at, .26);
-  const sung = p > .4 && TUNE[n];
-  if (sung) horns(audio, out, at, [pitch(sung[0]), pitch(sung[0] - 12)], { loud: .5, rise: .07, last: sung[1] * STEP + .25, bright: 1900 });
-}
-
-const SET = .7, HOLD = .787;                                 // HOLD: one held breath before the snap
-let audio, stage, tunes, step = 0, next = 0;
 /* browsers allow sound only after the visitor has clicked or tapped somewhere on the site */
 function open() {
   if (!navigator.userActivation?.hasBeenActive) return false;
   audio ??= new (window.AudioContext ?? window.webkitAudioContext)();
   if (audio.state !== "running") audio.resume();
   if (!stage) {
-    const out = audio.createGain();
-    out.gain.value = VOLUME;
-    out.connect(audio.createDynamicsCompressor()).connect(audio.destination);  // several sounds at once never crackle
-    stage = hall(audio, out);
+    stage = audio.createGain();
+    stage.gain.value = .75;
+    stage.connect(audio.createDynamicsCompressor()).connect(audio.destination);  // several sounds at once never crackle
     tunes = audio.createGain();
     tunes.gain.value = 0;
     tunes.connect(stage);
-    next = 0;
+    calls = audio.createGain();
+    calls.gain.value = .5;                                    // the snap stays the biggest moment
+    calls.connect(stage);
   }
   return true;
 }
+function play(part, out, at, from, long) {
+  const sound = audio.createBufferSource();
+  sound.buffer = recorded[part];
+  sound.connect(out);
+  sound.start(at, from, long);
+  return sound;
+}
+/* what: 0 to 4 for each stone that sits, "snap" at the end */
 export function playSnap(what) {
   try {
     if (!open()) return;
-    snapSound(audio, stage, what, audio.currentTime + .01);
+    const at = audio.currentTime + .01;
+    if (what !== "snap") {
+      if (recorded.stones) play("stones", calls, at, what * CALL, CALL);
+      return;
+    }
+    quietEnding();
+    click(audio, stage, at);
+    if (!recorded.snap) return;
+    /* past the compressor: the ending may be as loud as it was recorded */
+    ending = audio.createGain();
+    ending.gain.value = .9;
+    ending.connect(audio.destination);
+    play("snap", ending, at + .13);
   } catch { /* no sound here; the picture is enough */ }
 }
+/* scrolled back before the snap: its music goes away softly */
+function quietEnding() {
+  if (!ending) return;
+  const old = ending;
+  ending = null;
+  old.gain.setTargetAtTime(0, audio.currentTime, .12);
+  setTimeout(() => old.disconnect(), 1000);
+}
+function startLoops() {
+  const at = audio.currentTime + .04;
+  layers = {};
+  loops = ["strings", "drums", "tune"].map(part => {
+    const level = audio.createGain();
+    level.gain.value = 0;
+    level.connect(tunes);
+    layers[part] = { level, now: 0 };
+    const sound = play(part, level, at, 0);
+    sound.loop = true;
+    sound.loopStart = .1;                                     // each file holds a little more than its round, so the seam cannot be heard
+    sound.loopEnd = .1 + ROUND * (part === "tune" ? 2 : 1);
+    return sound;
+  });
+}
+function stopLoops() {
+  loops?.forEach(sound => sound.stop());
+  loops = null;
+}
+const rise = (p, from, to) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 /* called many times a second. rest: milliseconds since the last scroll. The music fades in, and out again when the page rests.
-   It stops for good just before the snap: after it only the pieces speak */
+   It stops just before the snap, which has its own music */
 export function followMusic(p, rest) {
   try {
     const on = p <= HOLD && rest < 1100;
     if (!on && !stage) return;
     if (!open()) return;
+    if (p < HOLD) quietEnding();
     const now = audio.currentTime;
-    tunes.gain.setTargetAtTime(on ? 1.25 : 0, now, on ? .15 : p > HOLD ? .08 : .5);
-    if (!on && tunes.gain.value < .01) { next = 0; return; }      // silent: nothing more is written until the next scroll
-    if (next < now) { next = now + .04; step -= step % 8; }       // starts again at the beginning of a bar
-    for (; next < now + .18; next += STEP) musicStep(audio, tunes, step++, next, p >= SET ? .6 : p);  // all stones sit: the same music, a little calmer
+    tunes.gain.setTargetAtTime(on ? 1 : 0, now, on ? .15 : p > HOLD ? .06 : .5);
+    if (!on) {
+      if (tunes.gain.value < .01) stopLoops();                // silent: the next scroll starts again at the first bar
+      return;
+    }
+    if (!loops) {
+      if (!recorded.strings || !recorded.drums || !recorded.tune) return;
+      startLoops();
+    }
+    const calmer = p >= SET;                                  // all stones sit: the same music, a little calmer
+    const wanted = { strings: .75 + rise(p, 0, .4) * .25, drums: rise(p, .14, .3) * (calmer ? .6 : 1), tune: rise(p, .3, .46) * (calmer ? .7 : 1) };
+    for (const part in wanted) {
+      const layer = layers[part];
+      if (Math.abs(layer.now - wanted[part]) < .01) continue;
+      layer.now = wanted[part];
+      layer.level.gain.setTargetAtTime(layer.now, now, .25);
+    }
   } catch { /* no sound here */ }
 }
 /* stops what is still sounding, when the visitor leaves or turns the sound off */
-export function hushSnap() { stage?.disconnect(); stage = tunes = null; step = 0; }
+export function hushSnap() { quietEnding(); try { stopLoops(); } catch { /* already silent */ } stage?.disconnect(); stage = tunes = calls = null; }
 export function playHit(hit) {
   try {
     audio ??= new (window.AudioContext ?? window.webkitAudioContext)();

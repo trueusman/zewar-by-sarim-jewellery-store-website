@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useBag, useReveal, useRoute, useSaved } from "./hooks.js";
+import { useBag, useRest, useReveal, useRoute, useSaved } from "./hooks.js";
 import { collectionName, findProduct, inCollection } from "./utils.js";
 import { COLLECTIONS, SHOP } from "./data/shop.js";
 import { flyToBag } from "./motion.js";
@@ -42,6 +42,7 @@ export default function App() {
   }, [page, arg]);
 
   useReveal(`${page}/${arg}`);
+  useRest(`${page}/${arg}`);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 

@@ -10,7 +10,7 @@ function heroPhoto() {
 }
 
 /* Hides the loading screen (its markup is in index.html) once the logo has drawn
-   and the hero photo is ready, or after 4 seconds on a slow connection.
+   and the hero photo is ready, or after 4.5 seconds on a slow connection.
    It shows once per visit, not on every refresh. */
 export async function hideSplash() {
   const root = document.documentElement;
@@ -18,7 +18,7 @@ export async function hideSplash() {
   if (!splash) return;
   if (!root.classList.contains("splash-seen")) {
     root.classList.add("splash-on");
-    await Promise.race([Promise.all([wait(2100), wait(50).then(heroPhoto)]), wait(4000)]);
+    await Promise.race([Promise.all([wait(2600), wait(50).then(heroPhoto)]), wait(4500)]);
     splash.classList.add("done");
     root.classList.remove("splash-on");
     try { sessionStorage.setItem("splash", "1"); } catch { /* storage is blocked */ }

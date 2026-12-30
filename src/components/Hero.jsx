@@ -5,7 +5,7 @@ import { useLight } from "../light.js";
 const SLIDES = SHOP.heroSlides;
 const WIPE = 1400;  // a little longer than the "wipe" animation in index.css
 
-/* The opening: once per page load the first photo opens inside the star of the logo (.star in index.css).
+/* The opening: once per page load the first photo opens inside the ring of the logo (.ring-open in index.css).
    "wait" until the photo is here, "play", then "settled" until the next slide has taken over,
    so nothing on the first slide starts again. */
 let opened = false;
@@ -95,7 +95,7 @@ export default function Hero() {
             <div className={`hero-art${dark ? " dark-photo" : ""}`}>
               {(i === 0 || loadAll) && <img className={mono ? "mono" : undefined} src={image} alt="" onLoad={i === 0 ? () => setOpening(o => o === "wait" ? "play" : o) : undefined} onError={i === 0 ? () => setOpening(false) : undefined} />}
               {i === 0 && opening === "play" && (
-                <div className="star" aria-hidden="true" onAnimationEnd={e => { if (e.target === e.currentTarget) setOpening("settled"); }}>
+                <div className="ring-open" aria-hidden="true" onAnimationEnd={e => { if (e.target === e.currentTarget) setOpening("settled"); }}>
                   <div><img src={image} alt="" /></div>
                 </div>
               )}

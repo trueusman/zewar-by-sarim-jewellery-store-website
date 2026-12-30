@@ -136,16 +136,27 @@ export function gemPainter() {
   const at = name => gl.getUniformLocation(program, name);
   const [planes, count, turn, absorb, zoom] = ["planes", "count", "turn", "absorb", "zoom"].map(at);
 
+  const paint = ({ cut, color, tilt = .3 }, left, size, angle, lean) => {
+    gl.viewport(left, 0, size, size);
+    gl.uniform4fv(planes, CUTS[cut].flat());
+    gl.uniform1i(count, CUTS[cut].length);
+    gl.uniformMatrix3fv(turn, false, spin(-tilt, angle, lean));
+    gl.uniform3fv(absorb, color);
+    gl.uniform1f(zoom, 1.24);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
   return {
-    draw({ cut, color, tilt = .3 }, size, angle, lean = 0) {
+    draw(stone, size, angle, lean = 0) {
       if (canvas.width !== size) canvas.width = canvas.height = size;
-      gl.viewport(0, 0, size, size);
-      gl.uniform4fv(planes, CUTS[cut].flat());
-      gl.uniform1i(count, CUTS[cut].length);
-      gl.uniformMatrix3fv(turn, false, spin(-tilt, angle, lean));
-      gl.uniform3fv(absorb, color);
-      gl.uniform1f(zoom, 1.24);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      paint(stone, 0, size, angle, lean);
+      return canvas;
+    },
+    /* several stones in one go, side by side in cells of the same width: much lighter than one picture per stone.
+       Each [stone, size, angle] stands at the lower left of its cell */
+    row(list, cell) {
+      if (canvas.width !== cell * list.length) { canvas.width = cell * list.length; canvas.height = cell; }
+      list.forEach((item, i) => item && paint(item[0], i * cell, item[1], item[2], 0));
       return canvas;
     },
     get lost() { return gl.isContextLost(); },

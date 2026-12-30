@@ -64,6 +64,15 @@ export function useReveal(routeKey) {
   }, [routeKey]);
 }
 
+/* sections the visitor cannot see get data-away: their animations rest (index.css), so scrolling stays light on phones */
+export function useRest(routeKey) {
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => target.toggleAttribute("data-away", !isIntersecting)), { rootMargin: "80px" });
+    document.querySelectorAll("main > *, footer > *").forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, [routeKey]);
+}
+
 /* closes an open list when the visitor clicks or tabs somewhere else */
 export function useOutside(box, open, close) {
   const latest = useRef(close);

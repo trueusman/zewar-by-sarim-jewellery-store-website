@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
 import { isLight } from "../light.js";
 import { calm } from "../motion.js";
-import { followMusic, hushSnap, playSnap } from "../sound.js";
+import { followMusic, hushSnap, loadMusic, playSnap } from "../sound.js";
 import { SoundIcon } from "./Icons.jsx";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 
+const SPRING = 7;  // lower: softer and later behind the scroll
 const photo = image => `/images/snap/p/${image}.webp`;
 
 /* a piece from the shop opens its page; one that is only shown here opens WhatsApp */
@@ -59,7 +60,7 @@ export default function SnapEdit() {
   useEffect(() => {
     if (still) return;
     const section = box.current, canvas = section.querySelector("canvas"), pieces = section.querySelector(".snap-pieces"), title = section.querySelector(".snap-title");
-    let scene, frame = 0, gone = false, loading = false, at = null, snapped = 0, last = 0, cues = [], place = null, moved = -1e9;
+    let scene, frame = 0, gone = false, loading = false, at = null, speed = 0, snapped = 0, last = 0, cues = [], place = null, moved = -1e9, unpacked = false;
 
     const scroll = () => {
       const { top, height } = section.getBoundingClientRect();
@@ -82,11 +83,15 @@ export default function SnapEdit() {
     };
     const tick = now => {
       frame = requestAnimationFrame(tick);
-      const goal = scroll(), dt = Math.min(.05, (now - last) / 1000);
+      const goal = scroll(), dt = Math.min(.1, (now - last) / 1000);
       last = now;
       const was = at;
-      at = at === null ? goal : at + (goal - at) * Math.min(1, dt * 9);
-      if (Math.abs(goal - at) < .0004) at = goal;
+      /* follows the scroll like a soft spring: it speeds up and slows down gently, so single turns of the mouse wheel cannot be seen */
+      if (at === null) at = goal;
+      const off = at - goal, pull = (speed + SPRING * off) * dt, fade = Math.exp(-SPRING * dt);
+      at = goal + (off + pull) * fade;
+      speed = (speed - SPRING * pull) * fade;
+      if (Math.abs(goal - at) < .0002 && Math.abs(speed) < .002) { at = goal; speed = 0; }
       if (at >= scene.SNAP && !snapped) {
         snapped = now;
         section.classList.add("snapped");
@@ -100,6 +105,8 @@ export default function SnapEdit() {
       if (place !== null && goal !== place) moved = now;
       place = goal;
       if (!silent.current) followMusic(at, now < sample.current ? 0 : now - moved);
+      /* the photos are unpacked before the snap brings them all up at once */
+      if (at > .55 && !unpacked) { unpacked = true; pieces.querySelectorAll("img").forEach(img => { img.loading = "eager"; img.decode().catch(() => {}); }); }
       title.style.opacity = Math.max(0, 1 - at / .1);
       scene.draw(at, now / 1000, snapped ? (now - snapped) / 1000 : -1);
     };
@@ -108,10 +115,11 @@ export default function SnapEdit() {
       loading = true;
       const module = await import("../snap.js").catch(() => null);
       if (!module || gone) return;
-      scene = { ...module.snapScene(canvas, innerWidth < 700 || isLight()), SNAP: module.SNAP };
+      scene = { ...module.snapScene(canvas, innerWidth < 700 || isLight(), isLight()), SNAP: module.SNAP };
       cues = [...module.SEATED.map((p, i) => [p, i]), [module.SNAP, "snap"]];
       measure();
       watch.observe(section);
+      isLight() ? scene.ready.then(loadMusic) : loadMusic();  // on slow internet the pictures come first
     }, { rootMargin: "1200px" });
     const watch = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
@@ -131,7 +139,7 @@ export default function SnapEdit() {
       <a className="snap-back" href="#/">Back to the shop</a>
       <h2>{title}</h2>
       <p>{line}</p>
-      <img className="snap-hand" src="/images/snap/s/hand13.webp" alt="" loading="lazy" width="380" height="535" />
+      <img className="snap-hand" src="/images/snap/s/hand39.webp" alt="" loading="lazy" width="380" height="535" />
       <Pieces />
     </section>
   );

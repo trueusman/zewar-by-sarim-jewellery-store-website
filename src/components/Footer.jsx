@@ -13,8 +13,8 @@ const STEPS = [
 ];
 const SHOP_LINKS = [["c/all", "Shop All"], ["c/new", "New Arrivals"], ["c/sale", "Monthly Sale"], ["c/colour", "The Colour edit"], ["saved", "Saved"], ["search", "Search"]];
 
-/* the star of the logo */
-const Star = () => <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 7h20v20H7zM17 2.9 31.1 17 17 31.1 2.9 17z" /></svg>;
+/* the ring of the logo */
+const Ring = () => <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M13.2 9.6a11 11 0 1 0 7.6 0M12.5 1.8h9L25 6l-8 8.500L9 6zM9 6h16M14 6l3 8.500L20 6" /></svg>;
 
 const Links = ({ title, links }) => (
   <nav aria-label={title}>
@@ -29,7 +29,7 @@ export default function Footer({ onPlay }) {
     <footer>
       <div className="promise">
         <h2>How it works</h2>
-        <div>{STEPS.map(([title, text]) => <div key={title}><Star /><h3>{title}</h3><p>{text}</p></div>)}</div>
+        <div>{STEPS.map(([title, text]) => <div key={title}><Ring /><h3>{title}</h3><p>{text}</p></div>)}</div>
       </div>
       <div className="foot">
         <div className="foot-brand">
