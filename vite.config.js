@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import productPages from "./product-pages.js";
+import googlePages from "./google-pages.js";
+import panelLive from "./panel-live.js";
 
-export default defineConfig({ base: "./", plugins: [react(), productPages()] });
+export default defineConfig({ plugins: [react(), googlePages(), panelLive()] });

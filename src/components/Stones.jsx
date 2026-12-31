@@ -116,7 +116,7 @@ export default function Stones() {
   return (
     <nav className="stones" aria-label="Pieces by stone colour" ref={box}>
       {STONES.map(({ name }) => (
-        <a key={name} href={`#/search/${encodeURIComponent(`ladies ${name.toLowerCase()} stone`)}`} aria-label={`${name} stones`}>
+        <a key={name} href={`/search/${encodeURIComponent(`ladies ${name.toLowerCase()} stone`)}`} aria-label={`${name} stones`}>
           <span className="stone"><img src={`/images/stones/${name.toLowerCase()}.webp`} alt="" loading="lazy" width="320" height="320" /><canvas aria-hidden="true" /><i className="sparks" aria-hidden="true"><b /><b /><b /><b /></i></span>
           {name}
         </a>

@@ -1,14 +1,9 @@
-import { SHOP, COLLECTIONS, PRODUCTS, NEW_ARRIVALS, SIZES } from "./data/shop.js";
+import { SHOP, COLLECTIONS, LISTS, PRODUCTS, NEW_ARRIVALS, SIZES } from "./data/shop.js";
 
 export const waLink = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 export const external = { target: "_blank", rel: "noopener noreferrer" };
 
-export const NAV = [
-  { id: "all", name: "Shop All" },
-  { id: "new", name: "New Arrivals" },
-  { id: "sale", name: "Monthly Sale" },
-  ...COLLECTIONS
-];
+export const NAV = [...LISTS.filter(list => list.id !== "colour"), ...COLLECTIONS];
 
 export const findProduct = id => PRODUCTS.find(p => p.id === id);
 
@@ -42,8 +37,7 @@ export const weightText = ({ type, grams, fixedGrams = 0, weight }, size) => {
   return `${roundGrams(from * (1 - SPREAD))} to ${roundGrams(to * (1 + SPREAD))} g`;
 };
 
-export const collectionName = id =>
-  id === "colour" ? "The Colour edit" : NAV.find(c => c.id === id)?.name ?? "Collection";
+export const collectionName = id => [...LISTS, ...COLLECTIONS].find(c => c.id === id)?.name ?? "Collection";
 
 export const itemLabel = ({ id, size }) => findProduct(id).name + (size ? ` (size ${size})` : "");
 

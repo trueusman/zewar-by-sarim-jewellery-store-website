@@ -50,7 +50,7 @@ const Review = ({ text, name, city, rating, sample, product: id, copy, open, onT
         {long && <button type="button" aria-expanded={open} tabIndex={copy ? -1 : undefined} onClick={onToggle}>{open ? "Read less" : "Read more"}</button>}
       </div>
       <figcaption>
-        {product && <a className="pic" href={`#/p/${id}`} aria-label={product.name} tabIndex={copy ? -1 : undefined}><ProductImage product={product} /></a>}
+        {product && <a className="pic" href={`/p/${id}`} aria-label={product.name} tabIndex={copy ? -1 : undefined}><ProductImage product={product} /></a>}
         <div>
           <cite>{name}</cite>
           <span>{[city, product?.name].filter(Boolean).join(", ")}</span>

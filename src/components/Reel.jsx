@@ -15,7 +15,7 @@ export default function Reel() {
       </div>
       <div className="stage" ref={stage}>
         {inCollection("all").map(p => (
-          <a key={p.id} href={`#/p/${p.id}`} aria-label={p.name}>
+          <a key={p.id} href={`/p/${p.id}`} aria-label={p.name}>
             <div className="plate"><ProductImage product={p} /></div>
             <i className="shadow" />
           </a>

@@ -37,7 +37,7 @@ const Collections = () => {
       <SectionHead title="Shop by collection"><button type="button" onClick={toggle}>{paused ? "Play" : "Pause"}</button></SectionHead>
       <div className="rounds" ref={stage}>
         {[0, 1, 2].flatMap(copy => TILES.map(({ id, name, product }) => (
-          <a key={id + copy} href={`#/c/${id}`} aria-hidden={copy > 0 || undefined} tabIndex={copy > 0 ? -1 : undefined}>
+          <a key={id + copy} href={`/c/${id}`} aria-hidden={copy > 0 || undefined} tabIndex={copy > 0 ? -1 : undefined}>
             <div>
               <div className="pic"><ProductImage product={product} /></div>
               <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" pathLength="1" /></svg>
@@ -56,7 +56,7 @@ const ColourEdit = () => (
       <h2>The Colour edit</h2>
       <p>Blue, green, pink and purple stones, for the days that need a little more.</p>
       <Stones />
-      <a className="btn line" href="#/c/colour">View the edit</a>
+      <a className="btn line" href="/c/colour">View the edit</a>
     </div>
     <div className="edit-items">
       {inCollection("colour").slice(0, 3).map(p => <ProductCard key={p.id} product={p} />)}
@@ -66,7 +66,7 @@ const ColourEdit = () => (
 
 /* the way into The Snap Edit, which is a page of its own */
 const SnapDoor = () => (
-  <a className="snap-door" href="#/snap">
+  <a className="snap-door" href="/snap">
     <img src="/images/snap/s/hand0.webp" alt="" loading="lazy" width="380" height="535" />
     <span><b>{SHOP.snap.title}</b>Five stones, one glove, one snap.<i className="btn line">Start</i></span>
   </a>

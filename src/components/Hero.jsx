@@ -103,7 +103,7 @@ export default function Hero() {
             <div className="hero-copy">
               <Title className="title">{title.map(line => <span key={line}><b>{line}</b></span>)}</Title>
               <p className="sub">{sub[0]}<br />{sub[1]}</p>
-              <a className="btn light" href={`#/c/${link}`}>{button}</a>
+              <a className="btn light" href={`/c/${link}`}>{button}</a>
             </div>
           </div>
         );

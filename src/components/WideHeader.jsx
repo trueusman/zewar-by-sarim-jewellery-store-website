@@ -14,7 +14,7 @@ export default function WideHeader({ page, arg, bagCount, savedCount, onOpen }) 
   const [open, setOpen] = useState(false);
   const list = useRef();
   const current = page === "c" ? arg : "";
-  const link = ({ id, name }) => <a key={id} href={`#/c/${id}`} aria-current={id === current ? "page" : undefined}>{name}</a>;
+  const link = ({ id, name }) => <a key={id} href={`/c/${id}`} aria-current={id === current ? "page" : undefined}>{name}</a>;
 
   useEffect(() => setOpen(false), [page, arg]);
   useOutside(list, open, () => setOpen(false));
@@ -28,7 +28,7 @@ export default function WideHeader({ page, arg, bagCount, savedCount, onOpen }) 
 
   return (
     <div className="wide">
-      <a className="wide-brand" href="#/" aria-label={`${SHOP.name}, home`}>
+      <a className="wide-brand" href="/" aria-label={`${SHOP.name}, home`}>
         <img src={SHOP.logoMark} alt="" /><img src={SHOP.logoText} alt="" />
       </a>
       <nav aria-label="Main">
@@ -42,13 +42,13 @@ export default function WideHeader({ page, arg, bagCount, savedCount, onOpen }) 
           <div className="drop-list"><div>{LIST.map(link)}</div></div>
         </div>
         {REST.map(link)}
-        <a href="#/snap" aria-current={page === "snap" ? "page" : undefined}>{SHOP.snap.title}</a>
+        <a href="/snap" aria-current={page === "snap" ? "page" : undefined}>{SHOP.snap.title}</a>
       </nav>
       <SearchBox key={page + arg} className="wide-search" initial={page === "search" ? arg : ""} placeholder="Search jewellery..." 
         after={<button className="go" aria-label="Search"><SearchIcon /></button>} />
       <div className="wide-icons">
-        <a href="#/saved" aria-label={`Saved pieces, ${savedCount}`}><HeartIcon />{savedCount > 0 && <b>{savedCount}</b>}</a>
-        <a href="#/contact" aria-label="Contact"><WhatsAppIcon /></a>
+        <a href="/saved" aria-label={`Saved pieces, ${savedCount}`}><HeartIcon />{savedCount > 0 && <b>{savedCount}</b>}</a>
+        <a href="/contact" aria-label="Contact"><WhatsAppIcon /></a>
         <button type="button" aria-label={`Enquiry bag, ${bagCount} items`} onClick={() => onOpen("bag")}><BagIcon />{bagCount > 0 && <b>{bagCount}</b>}</button>
       </div>
     </div>

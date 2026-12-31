@@ -10,7 +10,7 @@ const inView = el => {
 /* the photo of a piece on this page: the big one on its own page, or the one on a card */
 const photoOf = (id, own) => own
   ? [...document.querySelectorAll(".product .big")].find(inView)
-  : [...document.querySelectorAll("main .card a")].filter(a => a.getAttribute("href") === `#/p/${id}`).map(a => a.querySelector(".pic")).find(inView);
+  : [...document.querySelectorAll("main .card a")].filter(a => a.getAttribute("href") === `/p/${id}`).map(a => a.querySelector(".pic")).find(inView);
 
 /* Moves from one page to the next: pages fade into each other, and between a card and its product page
    the photo itself grows or shrinks into place (the "piece" rules in index.css).

@@ -10,7 +10,7 @@ export default function ProductSlider({ title, collection }) {
 
   return (
     <section className="wrap">
-      <SectionHead title={title} link={`#/c/${collection}`} />
+      <SectionHead title={title} link={`/c/${collection}`} />
       <div className="slider">
         <button type="button" className="arrow prev" aria-label="Previous" onClick={() => slide(-1)}>‹</button>
         <div className="track" ref={track}>

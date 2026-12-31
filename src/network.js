@@ -23,7 +23,7 @@ function retryFailedPhotos() {
 
 /* On localhost our own files load even without internet, so ask the live site instead. */
 const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
-const CHECK_URL = isLocal ? `${SHOP.siteUrl}/${SHOP.logoMark}` : SHOP.logoMark;
+const CHECK_URL = isLocal ? SHOP.siteUrl + SHOP.logoMark : SHOP.logoMark;
 
 const wait = ms => new Promise(done => setTimeout(done, ms));
 

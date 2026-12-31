@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
   const second = product.views?.[0];
   return (
     <div className="card has-like">
-      <a href={`#/p/${product.id}`} onPointerEnter={e => { if (e.pointerType === "mouse") setNear(true); }}>
+      <a href={`/p/${product.id}`} onPointerEnter={e => { if (e.pointerType === "mouse") setNear(true); }}>
         <div className="pic">
           {product.sale && <span className="tag">Sale</span>}
           <ProductImage product={product} />

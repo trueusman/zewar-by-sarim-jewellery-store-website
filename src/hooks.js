@@ -1,30 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { changePage } from "./motion.js";
+import { onMove, readRoute } from "./router.js";
 import { findProduct } from "./utils.js";
 
-/* "#/p/pink-ring" -> { page: "p", arg: "pink-ring" } */
-function readHash() {
-  const [, page = "", ...rest] = window.location.hash.split("/");
-  let arg = rest.join("/");
-  try { arg = decodeURIComponent(arg); } catch { /* keep the raw text */ }
-  return { page, arg };
-}
-
 export function useRoute() {
-  const [route, setRoute] = useState(readHash);
+  const [route, setRoute] = useState(readRoute);
   const shown = useRef(route);
-  useEffect(() => {
-    const update = e => {
-      const from = shown.current, to = readHash();
-      if (from.page === to.page && from.arg === to.arg) return;
-      shown.current = to;
-      /* the search icon announces its own move and draws it at once (Header.jsx) */
-      if (e.isTrusted) changePage(from, to, () => setRoute(readHash()));
-      else setRoute(to);
-    };
-    window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
-  }, []);
+  useEffect(() => onMove(atOnce => {
+    const from = shown.current, to = readRoute();
+    if (from.page === to.page && from.arg === to.arg) return;
+    shown.current = to;
+    if (atOnce) setRoute(to);
+    else changePage(from, to, () => setRoute(readRoute()));
+  }), []);
   return route;
 }
 

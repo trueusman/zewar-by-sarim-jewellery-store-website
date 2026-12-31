@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import { NEW_ARRIVALS, SHOP } from "../data/shop.js";
 import { useOutside } from "../hooks.js";
+import { go as goTo, searchLink } from "../router.js";
 import { searchProducts } from "../search.js";
 import { findProduct } from "../utils.js";
 import ProductImage from "./ProductImage.jsx";
 
 const TRENDING = ["Turkish necklace", "Men stone rings", "Blue stone", "Locket sets", "Earrings"];
-const link = text => `#/search/${encodeURIComponent(text)}`;
 
 /* A search field with a list below it: trending searches first, then matching pieces while typing.
    quiet: the list only opens while typing      onGo: runs when the visitor opens something */
@@ -24,7 +24,7 @@ export default function SearchBox({ className, initial = "", placeholder, quiet,
   const submit = e => {
     e.preventDefault();
     if (!text) return box.current.querySelector("input").focus();
-    window.location.hash = link(text);
+    goTo(searchLink(text));
     go();
   };
   /* for a clear button: <button type="reset"> in before or after */
@@ -57,23 +57,23 @@ export default function SearchBox({ className, initial = "", placeholder, quiet,
         <div className="found-list" onClick={e => { if (e.target.closest("a")) go(); }}>
           {!searching && <>
             <h2>Trending searches</h2>
-            <p className="trending">{TRENDING.map(word => <a key={word} href={link(word.toLowerCase())}>{word}</a>)}</p>
+            <p className="trending">{TRENDING.map(word => <a key={word} href={searchLink(word.toLowerCase())}>{word}</a>)}</p>
           </>}
           <div role="status">
             {exact ? <h2>{searching ? "Pieces" : "New in"}</h2> : <>
               <h2>"{text}" is not available</h2>
-              {other && <a className="all" href={link(other.query)}>See {other.label} pieces</a>}
+              {other && <a className="all" href={searchLink(other.query)}>See {other.label} pieces</a>}
               {items.length > 0 && <p>The closest pieces we have:</p>}
             </>}
           </div>
           {items.slice(0, searching ? 4 : 3).map(p => (
-            <a key={p.id} className="hit" href={`#/p/${p.id}`}>
+            <a key={p.id} className="hit" href={`/p/${p.id}`}>
               <span className="thumb"><ProductImage product={p} /></span>
               <span><b>{p.name}</b><i>{SHOP.priceText}</i></span>
             </a>
           ))}
-          {searching && exact && items.length > 4 && <a className="all" href={link(text)}>See all</a>}
-          {items.length === 0 && !other && <a className="all" href="#/c/all">See all jewellery</a>}
+          {searching && exact && items.length > 4 && <a className="all" href={searchLink(text)}>See all</a>}
+          {items.length === 0 && !other && <a className="all" href="/c/all">See all jewellery</a>}
         </div>
       )}
     </form>

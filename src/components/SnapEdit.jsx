@@ -13,7 +13,7 @@ const photo = image => `/images/snap/p/${image}.webp`;
 const Piece = ({ image, name, link, show }) => {
   const inside = <><img src={show ? photo(image) : undefined} alt="" loading="lazy" width="480" height="480" /><b>{name}</b><i>{link ? "See this piece" : "Ask on WhatsApp"}</i></>;
   return link
-    ? <a href={`#/p/${link}`}>{inside}</a>
+    ? <a href={`/p/${link}`}>{inside}</a>
     : <WhatsAppLink text={`Hi! I saw the ${name} in ${SHOP.snap.title}. Can you make one like this for me?`} aria-label={`${name}, ask on WhatsApp`}>{inside}</WhatsAppLink>;
 };
 
@@ -26,7 +26,21 @@ const Pieces = ({ show = true }) => (
   </div>
 );
 
-/* its own page, #/snap. Five stones, a glove and one snap, moved by the scroll (snap.js draws it). The music is on at every
+/* shows how to go on: a finger that swipes up on phones, a turning mouse wheel on computers (index.css picks one) */
+const Hint = () => (
+  <div className="snap-hint">
+    <span className="by-touch">
+      <svg viewBox="0 0 48 84" aria-hidden="true"><path className="trail" pathLength="1" d="M0 64V10m-6 7 6-7 6 7" /><g className="finger" transform="translate(4 34)"><path d="M12 19V8a4 4 0 0 1 8 0v11m0-1a4 4 0 0 1 8 0v2a4 4 0 0 1 8 0v2a4 4 0 0 1 8 0v7c0 9-6 16-15 16h-4c-5 0-9-2-12-5l-7-7.500a4 4 0 0 1 6-5.500l3 3V8" /></g></svg>
+      Swipe up slowly
+    </span>
+    <span className="by-mouse">
+      <svg viewBox="0 0 48 76" aria-hidden="true"><rect x="10" y="4" width="28" height="46" rx="14" /><path className="wheel" d="M24 14v8" /><path className="arrow" d="m17 60 7 7 7-7" /></svg>
+      Scroll down slowly
+    </span>
+  </div>
+);
+
+/* its own page, /snap. Five stones, a glove and one snap, moved by the scroll (snap.js draws it). The music is on at every
    visit. Slow internet gets the small pictures; visitors who asked for less movement get a still picture with the same pieces. */
 export default function SnapEdit() {
   const [quiet, setQuiet] = useState(false);
@@ -62,7 +76,7 @@ export default function SnapEdit() {
 
   useEffect(() => {
     if (still) return;
-    const section = box.current, canvas = section.querySelector("canvas"), pieces = section.querySelector(".snap-pieces"), title = section.querySelector(".snap-title");
+    const section = box.current, canvas = section.querySelector("canvas"), pieces = section.querySelector(".snap-pieces"), title = section.querySelector(".snap-title"), hint = section.querySelector(".snap-hint");
     let scene, frame = 0, gone = false, loading = false, at = null, speed = 0, snapped = 0, last = 0, cues = [], place = null, moved = -1e9, unpacked = false;
 
     const scroll = () => {
@@ -110,6 +124,9 @@ export default function SnapEdit() {
       if (!silent.current) followMusic(at, now < sample.current ? 0 : now - moved);
       /* the photos are unpacked before the snap brings them all up at once */
       if (at > .55 && photosRef.current && !unpacked) { unpacked = true; pieces.querySelectorAll("img").forEach(img => { img.loading = "eager"; img.decode().catch(() => {}); }); }
+      /* the hint: at the beginning, and again for a visitor who stops on the way to the snap */
+      hint.classList.toggle("on", at < scene.SNAP - .02 && now - moved > 2600);
+      hint.classList.toggle("midway", at > .12);
       title.style.opacity = Math.max(0, 1 - at / .1);
       scene.draw(at, now / 1000, snapped ? (now - snapped) / 1000 : -1);
     };
@@ -140,8 +157,8 @@ export default function SnapEdit() {
   const { title, line, end } = SHOP.snap;
   if (still) return (
     <section className="snap still">
-      <a className="snap-back" href="#/">Back to the shop</a>
-      <h2>{title}</h2>
+      <a className="snap-back" href="/">Back to the shop</a>
+      <h1>{title}</h1>
       <p>{line}</p>
       <img className="snap-hand" src="/images/snap/s/hand39.webp" alt="" loading="lazy" width="380" height="535" />
       <Pieces />
@@ -151,9 +168,10 @@ export default function SnapEdit() {
     <section className="snap" ref={box} aria-label={title}>
       <div className="snap-stage">
         <canvas aria-hidden="true" />
-        <div className="snap-title"><h2>{title}</h2><p>{line} Scroll to begin.</p></div>
-        <a className="snap-back" href="#/">Back to the shop</a>
+        <div className="snap-title"><h1>{title}</h1><p>{line}</p></div>
+        <a className="snap-back" href="/">Back to the shop</a>
         <button type="button" className="snap-sound" onClick={switchSound}><SoundIcon off={!playing} />{playing ? "Turn music off" : "Play music"}</button>
+        <Hint />
         <p className="snap-end" aria-hidden="true">{end}</p>
         <Pieces show={photos} />
       </div>

@@ -65,7 +65,7 @@ export default function Gallery() {
         {SETS.map(({ id, photos }, k) => (
           <div key={id} className={k === set ? "mosaic now" : "mosaic"} inert={k === set ? undefined : ""}>
             {fetched.current.has(k) && photos.map(({ image, focus, closed, label, link = id }, i) => (
-              <a key={label} href={`#/p/${link}`} className={i === open && k === set ? "open" : undefined} style={{ "--i": i }}
+              <a key={label} href={`/p/${link}`} className={i === open && k === set ? "open" : undefined} style={{ "--i": i }}
                 onPointerEnter={e => { if (e.pointerType === "mouse") hold(i); }}
                 onFocus={e => { if (e.target.matches(":focus-visible")) hold(i); }}>
                 <img src={image} srcSet={sizesOf(image)} sizes={`(min-width: 761px) 56vw, ${i ? 50 : 100}vw`} alt="" loading={k ? undefined : "lazy"}

@@ -2,3 +2,5 @@ node_modules
 dist
 .vercel
 .env*
+src/data/pieces.js
+public/pieces

@@ -2,6 +2,7 @@ import { flushSync } from "react-dom";
 import { SHOP } from "../data/shop.js";
 import { useScrolled } from "../hooks.js";
 import { calm } from "../motion.js";
+import { go } from "../router.js";
 import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import NetworkNotice from "./NetworkNotice.jsx";
 import WideHeader from "./WideHeader.jsx";
@@ -16,8 +17,7 @@ function toSearch(e) {
   e.preventDefault();
   const here = document.querySelector(".search");
   if (!here) {
-    window.location.hash = "#/search";
-    flushSync(() => window.dispatchEvent(new Event("hashchange")));
+    flushSync(() => go("/search", true));
   }
   document.querySelector(".search input").focus({ preventScroll: true });
   if (here) return window.scrollTo({ top: 0, behavior: calm() ? "instant" : "smooth" });
@@ -36,14 +36,14 @@ export default function Header({ page, arg, bagCount, savedCount, onOpen }) {
       <div className="bar">
         <div>
           <button type="button" aria-label="Menu" onClick={() => onOpen("menu")}><MenuIcon /></button>
-          <a href="#/search" aria-label="Search" onClick={toSearch}><SearchIcon /></a>
+          <a href="/search" aria-label="Search" onClick={toSearch}><SearchIcon /></a>
         </div>
-        <a className="brand" href="#/">
+        <a className="brand" href="/">
           <img className="mark" src={SHOP.logoMark} alt="" />
           <img className="word" src={SHOP.logoText} alt={SHOP.name} />
         </a>
         <div>
-          <a href="#/contact" aria-label="Contact"><WhatsAppIcon /></a>
+          <a href="/contact" aria-label="Contact"><WhatsAppIcon /></a>
           <button type="button" aria-label={`Enquiry bag, ${bagCount} items`} onClick={() => onOpen("bag")}>
             <BagIcon /><b id="count">{bagCount || ""}</b>
           </button>

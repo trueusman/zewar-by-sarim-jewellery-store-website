@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--rules-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zewar by Sarim</title>
-<link rel="icon" href="./images/icon.png">
+<link rel="icon" href="/images/icon.png">
 <meta name="theme-color" content="#0f1729">
-<meta name="description" content="Zewar by Sarim. Silver necklaces, earrings, bracelets, rings and locket sets. Message us on WhatsApp for prices and orders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&family=Marcellus+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
 #splash .glint{fill:#fff;stroke:none;transform-origin:1104px 60px;animation:splash-glint .8s 1.4s ease-in-out both}
 #splash img{opacity:0;will-change:opacity}
 #splash .mark img.in{animation:splash-lit 1.4s 1.3s ease-in-out forwards}
-#splash .shine{background:linear-gradient(110deg,#fff0 40%,#fff 48%,#fff 52%,#fff0 60%) 130% 0/300% 100% no-repeat;-webkit-mask:url(./images/logo-mark.png) center/100% 100%;mask:url(./images/logo-mark.png) center/100% 100%;opacity:0;animation:splash-shine 1s 1.65s ease-in-out forwards}
+#splash .shine{background:linear-gradient(110deg,#fff0 40%,#fff 48%,#fff 52%,#fff0 60%) 130% 0/300% 100% no-repeat;-webkit-mask:url(/images/logo-mark.png) center/100% 100%;mask:url(/images/logo-mark.png) center/100% 100%;opacity:0;animation:splash-shine 1s 1.65s ease-in-out forwards}
 #splash .word{width:180px;height:auto}
 #splash .word.in{animation:splash-word .9s 1.05s cubic-bezier(.22,.8,.25,1) forwards}
 @keyframes splash-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -41,9 +41,13 @@
 @keyframes splash-leave{to{opacity:0;visibility:hidden}}
 @keyframes splash-out{to{opacity:0;visibility:hidden}}
 .splash-seen #splash{display:none}
+/* the plain page for Google (google-pages.js): visitors do not see it while the real one starts */
+.scripts .plain{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#splash svg,#splash .shine{display:none}#splash img{animation:none!important;opacity:1}}
 </style>
-<script>try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("splash-seen")}catch(e){}</script>
+<script>document.documentElement.classList.add("scripts");try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("splash-seen")}catch(e){}
+/* the parts of the logo come in once their pictures are here */
+document.addEventListener("load",e=>{if(e.target.closest&&e.target.closest("#splash"))e.target.classList.add("in")},true)</script>
 <noscript><style>#splash{display:none}</style></noscript>
 </head>
 <body>
@@ -56,10 +60,10 @@
       <path class="gem" d="M860 82 905 22H1060L1104 82 983 205 860 82H1104"/></g>
       <path class="glint" d="M1104-60Q1112 52 1224 60 1112 68 1104 180 1096 68 984 60 1096 52 1104-60Z"/>
     </g></svg>
-    <img src="./images/logo-mark.png" alt="" onload="this.classList.add('in')">
+    <img src="/images/logo-mark.png" alt="">
     <span class="shine"></span>
   </div>
-  <img class="word" src="./images/logo-text.png" alt="" onload="this.classList.add('in')">
+  <img class="word" src="/images/logo-text.png" alt="">
   </div>
 </div>
 <div id="root"></div>

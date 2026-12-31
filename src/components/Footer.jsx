@@ -19,7 +19,7 @@ const Ring = () => <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M13.2 9.
 const Links = ({ title, links }) => (
   <nav aria-label={title}>
     <h3>{title}</h3>
-    {links.map(([to, name]) => <a key={to} href={`#/${to}`}>{name}</a>)}
+    {links.map(([to, name]) => <a key={to} href={`/${to}`}>{name}</a>)}
   </nav>
 );
 
@@ -33,7 +33,7 @@ export default function Footer({ onPlay }) {
       </div>
       <div className="foot">
         <div className="foot-brand">
-          <a href="#/"><img src={SHOP.logoFull} alt={`${SHOP.name}, home`} /></a>
+          <a href="/"><img src={SHOP.logoFull} alt={`${SHOP.name}, home`} /></a>
           <p>Silver jewellery, made to order in Karachi.</p>
           {onPlay && <button className="btn line" onClick={onPlay}>{prize ? `Your ${prize.percent}% discount` : "Crack the stone"}</button>}
         </div>
