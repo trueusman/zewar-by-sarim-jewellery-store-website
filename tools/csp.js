@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { SHOP } from "./src/data/shop.js";
+import { SHOP } from "../src/data/shop.js";
 
 /* The rule that says where scripts, photos and data may come from: this site, Google Fonts, the photo sites and
    Elfsight (the Google reviews). Anything else is blocked by the browser.

@@ -1,5 +1,6 @@
-import { searchLink } from "../router.js";
-import { searchProducts } from "../search.js";
+/* /search/<words>: the results. The rules and search words are in lib/search.js */
+import { searchLink } from "../lib/router.js";
+import { searchProducts } from "../lib/search.js";
 import SearchBox from "../components/SearchBox.jsx";
 import Listing from "./Listing.jsx";
 

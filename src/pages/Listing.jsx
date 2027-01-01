@@ -1,3 +1,4 @@
+/* A page with a grid of pieces: collections, Shop All, Saved, and "Page not found" */
 import ProductCard from "../components/ProductCard.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 

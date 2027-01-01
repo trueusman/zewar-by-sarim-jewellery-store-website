@@ -1,8 +1,9 @@
+/* The top of every page. Phones and tablets get the bar here, wide screens get WideHeader.jsx */
 import { flushSync } from "react-dom";
 import { SHOP } from "../data/shop.js";
-import { useScrolled } from "../hooks.js";
-import { calm } from "../motion.js";
-import { go } from "../router.js";
+import { useScrolled } from "../lib/hooks.js";
+import { calm } from "../effects/motion.js";
+import { go } from "../lib/router.js";
 import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import NetworkNotice from "./NetworkNotice.jsx";
 import WideHeader from "./WideHeader.jsx";

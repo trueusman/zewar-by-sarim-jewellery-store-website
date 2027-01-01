@@ -1,4 +1,4 @@
-import { PRODUCTS, NEW_ARRIVALS } from "./data/shop.js";
+import { PRODUCTS, NEW_ARRIVALS } from "../data/shop.js";
 
 /* EDIT HERE to add search words. Each line is one meaning: every word on it finds the same pieces.
    English and Roman Urdu; plurals and small spelling mistakes are handled below. */

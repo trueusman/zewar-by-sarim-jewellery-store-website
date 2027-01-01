@@ -1,6 +1,7 @@
+/* /contact: WhatsApp, address, hours and map */
 import { SHOP } from "../data/shop.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
-import { external, waLink } from "../utils.js";
+import { external, waLink } from "../lib/utils.js";
 import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export default function Contact() {

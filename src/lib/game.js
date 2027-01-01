@@ -1,6 +1,6 @@
 /* The stone game's rules: which discount a visitor finds, and that they get only one. The numbers are in data/shop.js. */
 import { createContext, useState } from "react";
-import { SHOP } from "./data/shop.js";
+import { SHOP } from "../data/shop.js";
 
 export const Prize = createContext(null);  // the discount that can still be used, or null
 

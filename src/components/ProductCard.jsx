@@ -1,3 +1,4 @@
+/* One piece in a list: photo, name, "DM for price" and the heart */
 import { useState } from "react";
 import { SHOP } from "../data/shop.js";
 import HeartButton from "./HeartButton.jsx";

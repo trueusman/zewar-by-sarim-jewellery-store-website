@@ -1,6 +1,6 @@
 import { useContext } from "react";
-import { Prize } from "../game.js";
-import { discountText, external, waLink } from "../utils.js";
+import { Prize } from "../lib/game.js";
+import { discountText, external, waLink } from "../lib/utils.js";
 
 /* A link that opens WhatsApp with a message. A discount from the stone game is written under it by itself,
    so it counts for whatever the customer asks about, also days later. */

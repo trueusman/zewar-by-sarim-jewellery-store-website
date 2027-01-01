@@ -1,3 +1,4 @@
+/* The small line icons of the site */
 const Icon = ({ children }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">{children}</svg>
 );

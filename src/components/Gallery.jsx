@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { findProduct } from "../utils.js";
-import { useLight } from "../light.js";
-import { calm } from "../motion.js";
+import { findProduct } from "../lib/utils.js";
+import { useLight } from "../effects/light.js";
+import { calm } from "../effects/motion.js";
 import SectionHead from "./SectionHead.jsx";
 
 /* a set goes away with its product; a photo of a product that is gone leads to the set */

@@ -1,7 +1,8 @@
+/* The enquiry bag: the pieces a visitor wants the price of, sent in one WhatsApp message */
 import { useContext } from "react";
-import { Prize } from "../game.js";
+import { Prize } from "../lib/game.js";
 import { SHOP } from "../data/shop.js";
-import { findProduct, itemLabel, priceRequest } from "../utils.js";
+import { findProduct, itemLabel, priceRequest } from "../lib/utils.js";
 import Drawer from "./Drawer.jsx";
 import { CloseIcon, WhatsAppIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";

@@ -1,9 +1,9 @@
 import { unwatchFile, watchFile } from "node:fs";
-import { bringPieces } from "./tools/pieces.mjs";
+import { bringPieces } from "./pieces.mjs";
 
 /* ONLY ON THIS COMPUTER: the panel next door (../zewar-admin) touches this file when something was saved, and the local
    website gets the pieces again. Online, saving in the panel starts a new build instead. */
-const SAVED = new URL("../zewar-admin/.local/saved", import.meta.url).pathname;
+const SAVED = new URL("../../zewar-admin/.local/saved", import.meta.url).pathname;
 
 export default function panelLive() {
   return {

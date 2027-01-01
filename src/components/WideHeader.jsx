@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { COLLECTIONS, SHOP } from "../data/shop.js";
-import { useOutside } from "../hooks.js";
+import { useOutside } from "../lib/hooks.js";
 import { BagIcon, HeartIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";
 import SearchBox from "./SearchBox.jsx";
 

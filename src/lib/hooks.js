@@ -1,5 +1,6 @@
+/* Shared React hooks: the page address, scrolling, and the saved pieces and bag kept on the visitor's device */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { changePage } from "./motion.js";
+import { changePage } from "../effects/motion.js";
 import { onMove, readRoute } from "./router.js";
 import { findProduct } from "./utils.js";
 

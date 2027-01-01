@@ -22,7 +22,7 @@ export const NEW_ARRIVALS = [
    grams: the weight in the usual size (see SIZES). From similar pieces on other shops, NOT weighed: replace with the client's real weights
    weight: "5 to 6 g" is the client's own weight for every size; it is shown instead of grams
    fixedGrams: the part that weighs the same in every size, such as a pendant on a chain (optional)
-   tags: "gold stone" are extra search words that the name does not say (optional). All search words are in src/search.js
+   tags: "gold stone" are extra search words that the name does not say (optional). All search words are in src/lib/search.js
    description: "..." is optional and goes above the general text
    wear: "..." is the "How to wear it" text (optional)                 */
 export const PRODUCTS = [

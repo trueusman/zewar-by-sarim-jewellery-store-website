@@ -1,5 +1,6 @@
+/* A row of pieces on the homepage that moves with arrows or a finger */
 import { useRef } from "react";
-import { inCollection } from "../utils.js";
+import { inCollection } from "../lib/utils.js";
 import ProductCard from "./ProductCard.jsx";
 import SectionHead from "./SectionHead.jsx";
 

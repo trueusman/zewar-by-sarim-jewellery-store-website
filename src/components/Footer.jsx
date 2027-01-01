@@ -1,7 +1,8 @@
+/* The bottom of every page: how it works, links, address and hours */
 import { useContext } from "react";
-import { Prize } from "../game.js";
+import { Prize } from "../lib/game.js";
 import { COLLECTIONS, SHOP } from "../data/shop.js";
-import { external } from "../utils.js";
+import { external } from "../lib/utils.js";
 import { WhatsAppIcon } from "./Icons.jsx";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 

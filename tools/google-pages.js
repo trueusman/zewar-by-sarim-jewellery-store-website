@@ -1,7 +1,8 @@
+/* Writes one finished HTML page for every address, so Google and WhatsApp can read them (runs in npm run build) */
 import { policy } from "./csp.js";
-import { COLLECTIONS, LISTS, PRODUCTS, SHOP } from "./src/data/shop.js";
-import { pageInfo } from "./src/seo.js";
-import { alsoLike, collectionName, findProduct, inCollection, weightText } from "./src/utils.js";
+import { COLLECTIONS, LISTS, PRODUCTS, SHOP } from "../src/data/shop.js";
+import { pageInfo } from "../src/lib/seo.js";
+import { alsoLike, collectionName, findProduct, inCollection, weightText } from "../src/lib/utils.js";
 
 const esc = text => String(text).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const full = path => new URL(path, SHOP.siteUrl).href;

@@ -1,7 +1,8 @@
+/* /p/<id>: one piece with its photos, sizes, weight and the WhatsApp button */
 import { useContext, useState } from "react";
-import { Prize } from "../game.js";
+import { Prize } from "../lib/game.js";
 import { SHOP } from "../data/shop.js";
-import { alsoLike, dayText, findProduct, priceRequest, weightText } from "../utils.js";
+import { alsoLike, dayText, findProduct, priceRequest, weightText } from "../lib/utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import HeartButton from "../components/HeartButton.jsx";
 import ProductCard from "../components/ProductCard.jsx";

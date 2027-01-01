@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { calm } from "../motion.js";
-import { SKETCHES } from "../sketches.js";
+import { calm } from "../effects/motion.js";
+import { SKETCHES } from "../effects/sketches.js";
 import { WhatsAppIcon } from "./Icons.jsx";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 

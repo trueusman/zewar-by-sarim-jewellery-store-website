@@ -1,3 +1,4 @@
+/* A photo of a piece, with a grey place until it has loaded */
 import { useState } from "react";
 
 export default function ProductImage({ product, src = product.image }) {

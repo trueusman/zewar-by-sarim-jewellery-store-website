@@ -1,3 +1,4 @@
+/* Movement between pages, and the photo that flies into the bag */
 import { flushSync } from "react-dom";
 
 const EASE = "cubic-bezier(.22,.8,.25,1)";

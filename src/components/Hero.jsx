@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { useLight } from "../light.js";
+import { useLight } from "../effects/light.js";
 
 const SLIDES = SHOP.heroSlides;
 const WIPE = 1400;  // a little longer than the "wipe" animation in index.css

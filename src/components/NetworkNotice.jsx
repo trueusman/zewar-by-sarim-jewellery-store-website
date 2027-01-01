@@ -1,5 +1,6 @@
+/* The line that says the internet is slow or gone (lib/network.js measures it) */
 import { useEffect, useState } from "react";
-import { useNetwork } from "../network.js";
+import { useNetwork } from "../lib/network.js";
 import { CloseIcon } from "./Icons.jsx";
 
 const MESSAGES = {

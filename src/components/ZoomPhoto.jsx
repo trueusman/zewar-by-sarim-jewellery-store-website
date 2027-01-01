@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLight } from "../light.js";
+import { useLight } from "../effects/light.js";
 import { SearchIcon } from "./Icons.jsx";
 import ProductImage from "./ProductImage.jsx";
 

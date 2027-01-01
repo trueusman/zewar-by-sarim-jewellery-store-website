@@ -1,4 +1,5 @@
-import { SHOP, COLLECTIONS, LISTS, PRODUCTS, NEW_ARRIVALS, SIZES } from "./data/shop.js";
+/* Small helpers about pieces and WhatsApp: finding pieces, weight in words, and the text of a message */
+import { SHOP, COLLECTIONS, LISTS, PRODUCTS, NEW_ARRIVALS, SIZES } from "../data/shop.js";
 
 export const waLink = text => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 export const external = { target: "_blank", rel: "noopener noreferrer" };

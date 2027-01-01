@@ -1,5 +1,5 @@
-import { canGoBack } from "../history.js";
-import { findProduct } from "../utils.js";
+import { canGoBack } from "../lib/history.js";
+import { findProduct } from "../lib/utils.js";
 
 /* Goes to the page the visitor came from. If they opened this page directly, for example
    from a WhatsApp link, it goes to the product's collection or the home page instead. */

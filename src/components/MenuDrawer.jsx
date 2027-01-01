@@ -1,7 +1,8 @@
+/* The menu on phones and tablets: search, saved pieces, lists and a photo for each collection */
 import { useContext } from "react";
-import { Prize } from "../game.js";
+import { Prize } from "../lib/game.js";
 import { COLLECTIONS, SHOP } from "../data/shop.js";
-import { external, inCollection, NAV } from "../utils.js";
+import { external, inCollection, NAV } from "../lib/utils.js";
 import Drawer from "./Drawer.jsx";
 import { Saved } from "./HeartButton.jsx";
 import { ArrowIcon, CloseIcon, HeartIcon, SearchIcon, WhatsAppIcon } from "./Icons.jsx";

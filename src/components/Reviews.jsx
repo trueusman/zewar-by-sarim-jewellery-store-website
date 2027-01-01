@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { useDrift } from "../drift.js";
-import { external, findProduct, waLink } from "../utils.js";
+import { useDrift } from "../effects/drift.js";
+import { external, findProduct, waLink } from "../lib/utils.js";
 import { WhatsAppIcon } from "./Icons.jsx";
 import GoogleReviews from "./GoogleReviews.jsx";
 import ProductImage from "./ProductImage.jsx";

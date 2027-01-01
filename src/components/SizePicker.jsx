@@ -1,5 +1,6 @@
+/* The sizes of a piece (SIZES in data/shop.js). A kind without sizes shows nothing */
 import { SHOP, SIZES } from "../data/shop.js";
-import { weightText } from "../utils.js";
+import { weightText } from "../lib/utils.js";
 
 const FEW = 8;  // up to this many sizes are shown as buttons, more go in a menu
 

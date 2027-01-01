@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { useLight } from "../light.js";
+import { useLight } from "../effects/light.js";
 import look from "../google-reviews.css?inline";
 
 const SCRIPT = "https://elfsightcdn.com/platform.js";

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { useLight } from "../light.js";
-import { calm } from "../motion.js";
+import { useLight } from "../effects/light.js";
+import { calm } from "../effects/motion.js";
 
 /* Four real-looking stones that turn in "The Colour edit" (gems.js draws them). Each opens the pieces in its colour.
    color: how much red, green and blue light the stone swallows. The pictures in public/images/stones show
@@ -104,7 +104,7 @@ export default function Stones() {
       if (!seen) return stop();
       if (!painter && !loading) {
         loading = true;
-        const { gemPainter } = await import("../gems.js").catch(() => ({}));
+        const { gemPainter } = await import("../effects/gems.js").catch(() => ({}));
         painter = gone ? null : gemPainter?.();
       }
       if (painter && seen && !gone && !heavy && !frame) frame = requestAnimationFrame(tick);

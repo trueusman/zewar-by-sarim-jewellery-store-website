@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { findProduct } from "../utils.js";
+import { findProduct } from "../lib/utils.js";
 
 /* the saved pieces, given by App.jsx: { ids, toggle } */
 export const Saved = createContext({ ids: [], toggle: () => {} });

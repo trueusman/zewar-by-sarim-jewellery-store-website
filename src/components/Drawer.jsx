@@ -1,3 +1,4 @@
+/* The panel that slides in from a side: the menu, the enquiry bag and the stone game stand in it */
 import { useEffect, useRef } from "react";
 import { CloseIcon } from "./Icons.jsx";
 

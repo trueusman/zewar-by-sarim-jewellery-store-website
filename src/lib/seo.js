@@ -1,6 +1,6 @@
 /* What Google shows for every page: the blue title and the lines below it. Used by the site and by google-pages.js.
    Collection titles and texts are in data/shop.js. */
-import { COLLECTIONS, LISTS, SHOP } from "./data/shop.js";
+import { COLLECTIONS, LISTS, SHOP } from "../data/shop.js";
 import { findProduct, weightText } from "./utils.js";
 
 const titled = text => `${text} | ${SHOP.name}`;

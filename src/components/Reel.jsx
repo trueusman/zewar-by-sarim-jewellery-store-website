@@ -1,6 +1,6 @@
-import { chainScene } from "../chain.js";
-import { useDrift } from "../drift.js";
-import { inCollection } from "../utils.js";
+import { chainScene } from "../effects/chain.js";
+import { useDrift } from "../effects/drift.js";
+import { inCollection } from "../lib/utils.js";
 import ProductImage from "./ProductImage.jsx";
 
 /* the product photos hanging from one long moving silver chain */

@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import { NEW_ARRIVALS, SHOP } from "../data/shop.js";
-import { useOutside } from "../hooks.js";
-import { go as goTo, searchLink } from "../router.js";
-import { searchProducts } from "../search.js";
-import { findProduct } from "../utils.js";
+import { useOutside } from "../lib/hooks.js";
+import { go as goTo, searchLink } from "../lib/router.js";
+import { searchProducts } from "../lib/search.js";
+import { findProduct } from "../lib/utils.js";
 import ProductImage from "./ProductImage.jsx";
 
 const TRENDING = ["Turkish necklace", "Men stone rings", "Blue stone", "Locket sets", "Earrings"];

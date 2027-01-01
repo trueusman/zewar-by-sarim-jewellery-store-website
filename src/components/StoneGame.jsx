@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { calm } from "../motion.js";
-import { rockPainter, VIEW } from "../rock.js";
-import { playHit } from "../sound.js";
-import { dayText, discountText, external, waLink } from "../utils.js";
+import { calm } from "../effects/motion.js";
+import { rockPainter, VIEW } from "../effects/rock.js";
+import { playHit } from "../effects/sound.js";
+import { dayText, discountText, external, waLink } from "../lib/utils.js";
 import { CloseIcon, SoundIcon, WhatsAppIcon } from "./Icons.jsx";
 
 const HINTS = ["Tap the stone three times to open it.", "It is cracking. Tap again.", "One more tap."];

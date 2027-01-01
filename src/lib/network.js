@@ -1,6 +1,7 @@
+/* Finds out whether the visitor's internet is fine, slow or gone */
 import { useEffect, useState } from "react";
-import { SHOP } from "./data/shop.js";
-import { reportSlow } from "./light.js";
+import { SHOP } from "../data/shop.js";
+import { reportSlow } from "../effects/light.js";
 
 const PATIENCE = 5000;  // how long a visible photo may take before we check the internet
 const RECHECK = 5000;   // pause between two checks

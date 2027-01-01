@@ -1,3 +1,4 @@
+/* The loading screen */
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
 function heroPhoto() {

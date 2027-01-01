@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOP } from "../data/shop.js";
-import { isLight } from "../light.js";
-import { calm } from "../motion.js";
-import { followMusic, hushSnap, loadMusic, playSnap } from "../sound.js";
-import { findProduct } from "../utils.js";
+import { isLight } from "../effects/light.js";
+import { calm } from "../effects/motion.js";
+import { followMusic, hushSnap, loadMusic, playSnap } from "../effects/sound.js";
+import { findProduct } from "../lib/utils.js";
 import { SoundIcon } from "./Icons.jsx";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 
@@ -139,7 +139,7 @@ export default function SnapEdit() {
     const near = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting || loading) return;
       loading = true;
-      const module = await import("../snap.js").catch(() => null);
+      const module = await import("../effects/snap.js").catch(() => null);
       if (!module || gone) return;
       scene = { ...module.snapScene(canvas, innerWidth < 700 || isLight(), isLight()), SNAP: module.SNAP };
       cues = [...module.SEATED.map((p, i) => [p, i]), [module.SNAP, "snap"]];

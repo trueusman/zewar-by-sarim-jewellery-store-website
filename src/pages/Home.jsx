@@ -1,6 +1,7 @@
+/* / : the homepage. The order of its sections is at the end of this file */
 import { SHOP, COLLECTIONS } from "../data/shop.js";
-import { useDrift } from "../drift.js";
-import { inCollection } from "../utils.js";
+import { useDrift } from "../effects/drift.js";
+import { inCollection } from "../lib/utils.js";
 import { WhatsAppIcon } from "../components/Icons.jsx";
 import CustomDesign from "../components/CustomDesign.jsx";
 import Gallery from "../components/Gallery.jsx";

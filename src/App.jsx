@@ -1,11 +1,13 @@
+/* The frame around every page: header, menu, bag, footer, and the page that fits the address.
+   New page: add it to "pages" below, to pageInfo in lib/seo.js, and (if Google should see it) to LISTED in tools/google-pages.js */
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useBag, useRest, useReveal, useRoute, useSaved } from "./hooks.js";
-import { collectionName, findProduct, inCollection } from "./utils.js";
+import { useBag, useRest, useReveal, useRoute, useSaved } from "./lib/hooks.js";
+import { collectionName, findProduct, inCollection } from "./lib/utils.js";
 import { COLLECTIONS, SHOP } from "./data/shop.js";
-import { pageInfo } from "./seo.js";
-import { flyToBag } from "./motion.js";
-import { arrive } from "./history.js";
-import { Prize, useGame } from "./game.js";
+import { pageInfo } from "./lib/seo.js";
+import { flyToBag } from "./effects/motion.js";
+import { arrive } from "./lib/history.js";
+import { Prize, useGame } from "./lib/game.js";
 import BackLink from "./components/BackLink.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
