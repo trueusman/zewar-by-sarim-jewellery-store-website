@@ -13,7 +13,7 @@ export { NEW_ARRIVALS, PRODUCTS };
 
 export const SHOP = {
   name: "Zewar by Sarim",
-  siteUrl: "https://zewar-by-sarim.vercel.app",  // the address of the site, without / at the end. Change it when the domain works
+  siteUrl: "https://zewarbysarim.com",  // the address of the site, without / at the end
   onGoogle: false,                 // true lets Google show the site. Turn it on when the photos and weights are the real ones
   about: "Silver necklaces, earrings, bracelets, rings and locket sets from Saddar, Karachi. Made to order. Message us on WhatsApp for the price.",  // the text under our name in Google
   shareImage: "/images/products/vine-set-1.jpg",  // the photo WhatsApp shows with a link to the site

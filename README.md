@@ -1,7 +1,7 @@
 # Zewar by Sarim: website
 
-The jewellery shop website. Live: https://zewar-by-sarim.vercel.app
-The pieces are changed in the admin panel, a separate project: `zewar-admin` (live: https://zewar-admin.vercel.app).
+The jewellery shop website. Live: https://zewarbysarim.com
+The pieces are changed in the admin panel, a separate project: `zewar-admin` (live: https://admin.zewarbysarim.com).
 
 ## Aasan zuban mein (Roman Urdu)
 
