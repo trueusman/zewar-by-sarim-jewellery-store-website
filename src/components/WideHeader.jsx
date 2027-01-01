@@ -6,7 +6,7 @@ import SearchBox from "./SearchBox.jsx";
 
 /* the links in the bar; the others are in the Collections list */
 const FIRST = { id: "new", name: "New In" };
-const REST = [{ id: "sets", name: "Locket Sets" }, { id: "men", name: "Men" }, { id: "sale", name: "Monthly Sale" }];
+const REST = [{ id: "sets", name: "Locket Sets" }, { id: "men", name: "Men" }, { id: "sale", name: "Monthly Sale" }].filter(({ id }) => id === "sale" || COLLECTIONS.some(c => c.id === id));
 const LIST = [{ id: "all", name: "Shop All" }, ...COLLECTIONS.filter(c => !REST.some(r => r.id === c.id))];
 
 /* The one-line header for wide screens. Phones and tablets get the bar in Header.jsx. */

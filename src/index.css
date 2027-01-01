@@ -317,6 +317,9 @@ img.loading{color:transparent;background:linear-gradient(100deg,var(--mist) 35%,
 .zoom.on .now .angle img{transform:scale(2.2)}
 .zoom.on .photos{touch-action:none}
 .zoom-icon{position:absolute;z-index:3;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fffffff0;color:var(--ink);transition:background .25s,color .25s}
+.zoom-icon span{display:none}
+.photos{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.photos img{pointer-events:none}
+@media(hover:none){.zoom-icon{display:flex;align-items:center;gap:8px;width:auto;padding:0 16px 0 13px;border-radius:22px;font:400 16px/1 var(--label)}.zoom-icon span{display:block}}
 .zoom-icon svg{width:20px}.zoom-icon[aria-pressed=true]{background:var(--ink);color:#fff}
 .photos>.count{position:absolute;inset:auto auto 14px 14px;visibility:visible;opacity:1;transform:none;z-index:3;height:36px;padding:0 16px;display:flex;align-items:center;border-radius:18px;background:#fffffff0;color:var(--ink);font:400 16px/1 var(--label);transition:opacity .25s}
 .zoom.on .photos>.count{opacity:0}

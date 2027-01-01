@@ -50,7 +50,7 @@ const Collections = () => {
   );
 };
 
-const ColourEdit = () => (
+const ColourEdit = () => inCollection("colour").length > 0 && (
   <section className="dark-bg edit">
     <div>
       <h2>The Colour edit</h2>

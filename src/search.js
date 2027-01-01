@@ -69,8 +69,10 @@ const KIND = {
   necklace: "necklace chain", set: "set necklace earring pendant",
   bracelet: "bracelet", menBracelet: "bracelet", bangle: "bracelet",
   studs: "earring stud", hoops: "earring hoop", drops: "earring drop",
-  ring: "ring", menRing: "ring", nosePin: "nosepin"
+  ring: "ring", menRing: "ring", nosePin: "nosepin", other: "other"
 };
+
+const kindsOf = ({ type }) => (KIND[type] ?? KIND.other).split(" ");
 
 /* how a kind is written in "We do not keep earrings for men" */
 const PLURAL = { ring: "rings", necklace: "necklaces", chain: "neck chains", pendant: "lockets", earring: "earrings", stud: "earrings", nosepin: "nose pins", hoop: "earrings", drop: "earrings", bracelet: "bracelets", set: "sets" };
@@ -83,7 +85,7 @@ for (const [meaning, words] of Object.entries(WORDS)) for (const word of words.s
 const INDEX = PRODUCTS.map(product => {
   const name = split(product.name).map(single);
   const facts = new Set([
-    ...KIND[product.type].split(" "), "silver",
+    ...kindsOf(product), "silver",
     product.collection === "men" ? "men" : "women",
     ...(product.type === "set" ? ["engagement"] : []),
     ...(product.isNew || NEW_ARRIVALS.includes(product.id) ? ["new"] : []), ...(product.sale ? ["sale"] : []),
@@ -91,7 +93,7 @@ const INDEX = PRODUCTS.map(product => {
   ]);
   for (const word of name) for (const meaning of meanings.get(word) ?? [word]) facts.add(meaning);
   if (facts.has("bracelet")) facts.delete("chain");  // a "Curb Chain Bracelet" is not a chain for the neck
-  return { product, name, facts, kind: KIND[product.type].split(" ")[0] };
+  return { product, name, facts, kind: kindsOf(product)[0] };
 });
 for (const { name } of INDEX) for (const word of name) if (!meanings.has(word)) learn(word, word);
 

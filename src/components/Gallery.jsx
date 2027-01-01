@@ -5,7 +5,9 @@ import { useLight } from "../light.js";
 import { calm } from "../motion.js";
 import SectionHead from "./SectionHead.jsx";
 
-const SETS = SHOP.gallery;
+/* a set goes away with its product; a photo of a product that is gone leads to the set */
+const SETS = SHOP.gallery.filter(set => findProduct(set.id));
+const goal = (link, id) => findProduct(link) ? link : id;
 const STAY = 3500;        // how long one photo stays open; the line in it (.mosaic i in index.css) fills in the same time
 const STAY_PHONE = 7000;  // phones show the whole set at once: how long until the next set
 const wide = () => window.matchMedia("(min-width: 761px)").matches;
@@ -17,7 +19,9 @@ const sizesOf = image => /[?&]w=800\b/.test(image) ? `${image} 800w, ${image.rep
    On wide screens the photos of a set stand side by side with one open; they open one after the other, and after the
    last one the next set comes. The mouse or the keyboard opens the photo it is on and holds everything still.
    On phones a set is a grid, and a finger on it holds it still. */
-export default function Gallery() {
+export default () => SETS.length > 0 && <Gallery />;
+
+function Gallery() {
   const [{ set, open }, show] = useState({ set: 0, open: 0 });
   const [held, setHeld] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
@@ -64,7 +68,7 @@ export default function Gallery() {
         onPointerDown={e => { if (e.pointerType !== "mouse") setHeld(true); }}>
         {SETS.map(({ id, photos }, k) => (
           <div key={id} className={k === set ? "mosaic now" : "mosaic"} inert={k === set ? undefined : ""}>
-            {fetched.current.has(k) && photos.map(({ image, focus, closed, label, link = id }, i) => (
+            {fetched.current.has(k) && photos.map(({ image, focus, closed, label, link: to }, i) => { const link = goal(to, id); return (
               <a key={label} href={`/p/${link}`} className={i === open && k === set ? "open" : undefined} style={{ "--i": i }}
                 onPointerEnter={e => { if (e.pointerType === "mouse") hold(i); }}
                 onFocus={e => { if (e.target.matches(":focus-visible")) hold(i); }}>
@@ -76,7 +80,7 @@ export default function Gallery() {
                 </span>
                 {i === open && k === set && running && <i aria-hidden="true" />}
               </a>
-            ))}
+            ); })}
           </div>
         ))}
       </div>

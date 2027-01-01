@@ -7,7 +7,8 @@
 import { dummy, pexels } from "./photos.js";
 
 /* The pieces come from Sarim's panel: tools/pieces.mjs writes pieces.js before every start and build */
-export { NEW_ARRIVALS, PRODUCTS } from "./pieces.js";
+import { NEW_ARRIVALS, PRODUCTS } from "./pieces.js";
+export { NEW_ARRIVALS, PRODUCTS };
 
 
 export const SHOP = {
@@ -115,7 +116,7 @@ export const SHOP = {
 
 /* note: a line under the title of that page (optional)
    title, about: what Google shows for that page. Use the words customers type, and only say what is true */
-export const COLLECTIONS = [
+const ALL = [
   { id: "necklaces", name: "Necklaces", title: "Silver Necklaces in Karachi, Turkish and Stone",
     note: "Turkish, pearl and stone necklaces in silver. Choose the chain length you like.",
     about: "Silver necklaces (chandi ke haar) in Karachi: Turkish designs, pearls, and green, blue, red and yellow stones. Message us on WhatsApp for the price." },
@@ -133,8 +134,13 @@ export const COLLECTIONS = [
     about: "Silver locket sets with matching earrings in Karachi, plain and with blue, black and clear stones. Message us on WhatsApp for the price." },
   { id: "men", name: "Men", title: "Silver Rings and Bracelets for Men in Karachi",
     note: "Rings and bracelets for men. We do not keep earrings, neck chains or lockets for men.",
-    about: "Silver rings for men (mardana chandi ki angoothi) in Karachi with red, blue, green and black stones, and bracelets. Message us on WhatsApp for the price." }
+    about: "Silver rings for men (mardana chandi ki angoothi) in Karachi with red, blue, green and black stones, and bracelets. Message us on WhatsApp for the price." },
+  { id: "other", name: "Other", title: "More Silver Jewellery in Karachi",
+    note: "More pieces in silver that do not fit in our other collections.",
+    about: "More silver jewellery (chandi ke zewar) from our workshop in Saddar, Karachi, next to our rings, necklaces, earrings and bracelets. WhatsApp for the price." }
 ];
+/* a collection without pieces is not shown anywhere */
+export const COLLECTIONS = ALL.filter(c => PRODUCTS.some(p => p.collection === c.id));
 
 /* the lists that collect pieces from more than one collection */
 export const LISTS = [

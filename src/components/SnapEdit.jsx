@@ -3,11 +3,18 @@ import { SHOP } from "../data/shop.js";
 import { isLight } from "../light.js";
 import { calm } from "../motion.js";
 import { followMusic, hushSnap, loadMusic, playSnap } from "../sound.js";
+import { findProduct } from "../utils.js";
 import { SoundIcon } from "./Icons.jsx";
 import WhatsAppLink from "./WhatsAppLink.jsx";
 
 const SPRING = 7;  // lower: softer and later behind the scroll
 const photo = image => `/images/snap/p/${image}.webp`;
+
+/* A piece whose product was deleted in the panel is left out. The others of its colour move up, so the gap is at the end
+   of that colour's line and every line keeps its colour. */
+const COLOURS = ["blue", "red", "green", "purple", "yellow"], COUNT = COLOURS.length;
+const LINES = COLOURS.map((_, c) => SHOP.snap.pieces.filter((p, i) => i % COUNT === c && (!p.link || findProduct(p.link))));
+const PIECES = SHOP.snap.pieces.map((_, i) => LINES[i % COUNT][Math.floor(i / COUNT)]);
 
 /* a piece from the shop opens its page; one that is only shown here opens WhatsApp */
 const Piece = ({ image, name, link, show }) => {
@@ -18,11 +25,10 @@ const Piece = ({ image, name, link, show }) => {
 };
 
 /* all the pieces together: every colour is one line, a column on wide screens and a row on phones. The list goes blue, red, green, purple, yellow */
-const COLOURS = ["blue", "red", "green", "purple", "yellow"];
 const Pieces = ({ show = true }) => (
   <div className="snap-pieces">
     <div className="snap-heads" aria-hidden="true">{COLOURS.map(name => <span key={name} style={show ? { backgroundImage: `url(/images/snap/${name}.webp)` } : undefined} />)}</div>
-    <ul>{SHOP.snap.pieces.map((piece, i) => <li key={piece.image} style={{ "--n": i * 7 % 15 }}><Piece {...piece} show={show} /></li>)}</ul>
+    <ul>{PIECES.map((piece, i) => <li key={piece?.image ?? i} style={{ "--n": i * 7 % 15 }}>{piece && <Piece {...piece} show={show} />}</li>)}</ul>
   </div>
 );
 
