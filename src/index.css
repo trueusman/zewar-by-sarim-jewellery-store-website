@@ -357,7 +357,7 @@ img.loading{color:transparent;background:linear-gradient(100deg,var(--mist) 35%,
 .review-row{position:relative}.review-row .arrow{display:grid;place-content:center;z-index:2;top:calc(50% - 10px);translate:0 -50%;margin:0}
 .review-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.review-links a:not(.btn){text-decoration:underline;text-underline-offset:4px}
 .visit .btn{margin-top:20px}
-.google-reviews{padding-bottom:20px}.google-reviews[data-missing]{display:none}
+.google-reviews{padding-bottom:20px}.google-reviews[data-missing]{height:0;padding:0;overflow:hidden;visibility:hidden}
 /* the menu on phones and tablets */
 .drawer.menu{scrollbar-width:thin;scrollbar-color:var(--steel) var(--midnight);padding:0;width:min(420px,92vw);background:var(--midnight);color:#fff;overscroll-behavior:contain}
 .drawer.menu[open]{display:flex;flex-direction:column}
